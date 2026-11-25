@@ -202,14 +202,14 @@ final Stage stage16 = Stage(
       duration: 25000.0,
       timeToSolve: 100000.0,
       bypassReservationResources: {"Money", "Wisdom", "Faith"},
-      cost: [Money(value: 300000.0), Wisdom(value: 3000.0), Faith(value: 1000.0)],
+      cost: [Money(value: 300000.0), Wisdom(value: 1500.0), Faith(value: 1000.0)],
       award: [Wisdom(value: 500.0)],
       modifier: [
         MessageModifier(message: "BESTANDEN: Die Einheit des Netzwerks ist gerettet - mit Mühe."),
         RemoveTask(task: "Netzwerk droht zu zerbrechen (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 15000.0), Faith(value: 2000.0)]),
+        SubtractRes(ressources: [Member(value: 5000.0), Faith(value: 2000.0)]),
         MessageModifier(message: "ZERBROCHEN: Ganze Regionen lösen sich vom Netzwerk - der Kontinent zerfällt in Einzelteile."),
         RemoveTask(task: "Netzwerk droht zu zerbrechen (Krise)"),
         AddTask(task: "Netzwerk droht zu zerbrechen (Krise)"),

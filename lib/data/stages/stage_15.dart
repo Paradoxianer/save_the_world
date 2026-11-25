@@ -98,8 +98,9 @@ final Stage stage15 = Stage(
           "Führungskräfte bereichern oder Mittel zweckentfremdet werden, machen die Runde. Nur echte "
           "Transparenz kann das Vertrauen wiederherstellen.",
       duration: 20000.0,
-      timeToSolve: 60000.0,
-      cost: [Wisdom(value: 1500.0), Faith(value: 500.0)],
+      timeToSolve: 90000.0,
+      bypassReservationResources: {"Wisdom", "Faith"},
+      cost: [Wisdom(value: 750.0), Faith(value: 500.0)],
       award: [Wisdom(value: 200.0)],
       modifier: [
         MessageModifier(message: "OFFENGELEGT: Volle Transparenz über alle Mittel stellt das Vertrauen wieder her."),

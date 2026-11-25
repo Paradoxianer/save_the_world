@@ -336,10 +336,23 @@ class SmartPolicy {
     // UND ohne die für den Meilenstein reservierten Ressourcen anzugreifen
     // (_respectsReservation macht für explizit als Task.bypassReservation
     // markierte Aufgaben eine bewusste Ausnahme - siehe Feldkommentar dort).
+    // Für offene, noch nicht bezahlbare Krisen spart der Bot wie ein Spieler:
+    // deren fehlende Ressourcen sind für PRIO 4/5 tabu. Ohne das gab er jede
+    // kleine Weisheits-Portion sofort für billige geerbte Aufgaben aus, und
+    // Krisen mit 150-200 Weisheit liefen hundertfach ab (Stage-10-Diagnose:
+    // 430 verpasste Krisen, Mitglieder 1.800 -> 8). Verdeckt wurde das bis
+    // dahin vom Dauer-Button "Der Heilige Geist möchte wirken".
+    final saveFor = {...reserved};
     if (handleCrises) {
       for (final t in idle.where((x) => x.timeToSolve != double.infinity)) {
         if (_respectsReservation(t, reserved) && affordableWithSoftFloor(t)) {
           sim.startTask(t);
+        } else {
+          for (final c in t.effectiveCost) {
+            final res = Game.ressources[c.name];
+            final floor = _softFloor[c.name] ?? res?.min ?? 0.0;
+            if (res == null || (res.value - c.value) < floor) saveFor.add(c.name);
+          }
         }
       }
     }
@@ -353,7 +366,7 @@ class SmartPolicy {
           return mb.compareTo(ma);
         });
       for (final t in growth) {
-        if (_respectsReservation(t, reserved) && affordableWithSoftFloor(t)) sim.startTask(t);
+        if (_respectsReservation(t, saveFor) && affordableWithSoftFloor(t)) sim.startTask(t);
       }
     }
 
@@ -363,7 +376,7 @@ class SmartPolicy {
     for (final t in idle) {
       if (sim.isRunning(t)) continue;
       if (_spawnsCrisis(t, sim.game.allTasks)) continue;
-      if (_respectsReservation(t, reserved) && affordableWithSoftFloor(t)) sim.startTask(t);
+      if (_respectsReservation(t, saveFor) && affordableWithSoftFloor(t)) sim.startTask(t);
     }
   }
 }

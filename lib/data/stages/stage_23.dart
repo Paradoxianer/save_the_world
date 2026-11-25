@@ -103,14 +103,14 @@ final Stage stage23 = Stage(
           "acht Milliarden Menschen das Recht gegeben, sich zum moralischen Kompass der Welt "
           "aufzuschwingen? Der Anspruch selbst steht infrage.",
       duration: 30000.0,
-      timeToSolve: 80000.0,
-      cost: [Wisdom(value: 10000.0), Faith(value: 5000.0)],
+      timeToSolve: 110000.0,
+      cost: [Wisdom(value: 5000.0), Faith(value: 5000.0)],
       modifier: [
         MessageModifier(message: "DEMUT STATT ANSPRUCH: Dienst statt Status überzeugt mehr als jede Verteidigung."),
         RemoveTask(task: "Wer hat euch dazu ernannt? (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 500000.0), Faith(value: 5000.0)]),
+        SubtractRes(ressources: [Member(value: 100000.0), Faith(value: 5000.0)]),
         MessageModifier(message: "ZURÜCKGEWIESEN: Der Anspruch wirkt überheblich - Millionen wenden sich ab."),
         RemoveTask(task: "Wer hat euch dazu ernannt? (Krise)"),
         AddTask(task: "Wer hat euch dazu ernannt? (Krise)"),

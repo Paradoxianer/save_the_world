@@ -120,15 +120,15 @@ final Stage stage4 = Stage(
       description: "KRISE: Ein einflussreicher Lehrer verbreitet fragwürdige Lehre. Bei dieser Größe wirkt das "
           "schnell und weit - unadressiert kann das in kurzer Zeit viele Mitglieder kosten.",
       duration: 8000.0,
-      timeToSolve: 45000.0,
-      cost: [Wisdom(value: 80.0), Faith(value: 20.0)],
+      timeToSolve: 90000.0,
+      cost: [Wisdom(value: 40.0), Faith(value: 20.0)],
       award: [Wisdom(value: 20.0)],
       modifier: [
         MessageModifier(message: "KORRIGIERT: Die Lehre wurde richtiggestellt, die Einheit im Glauben bewahrt."),
         RemoveTask(task: "Problematische Lehrerschaft"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 25.0), Faith(value: 40.0)]),
+        SubtractRes(ressources: [Member(value: 10.0), Faith(value: 40.0)]),
         MessageModifier(message: "ABWANDERUNG: Viele Mitglieder haben die Gemeinde wegen der Irrlehre verlassen."),
         RemoveTask(task: "Problematische Lehrerschaft"),
         AddTask(task: "Problematische Lehrerschaft"),

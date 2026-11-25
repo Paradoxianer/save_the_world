@@ -109,8 +109,9 @@ final Stage stage14 = Stage(
       name: "Finanzprüfung (Krise)",
       description: "KRISE: Behörden prüfen die Gemeinnützigkeit der Bewegung. Absolute Sorgfalt nötig!",
       duration: 15000.0,
-      timeToSolve: 50000.0,
-      cost: [Wisdom(value: 500.0), Money(value: 5000.0)],
+      timeToSolve: 90000.0,
+      bypassReservationResources: {"Wisdom", "Money"},
+      cost: [Wisdom(value: 250.0), Money(value: 5000.0)],
       award: [Wisdom(value: 100.0)],
       modifier: [
         MessageModifier(message: "BESTANDEN: Die Transparenz hat sich ausgezahlt. Das Vertrauen ist gestärkt."),

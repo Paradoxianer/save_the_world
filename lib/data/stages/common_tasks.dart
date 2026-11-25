@@ -87,10 +87,16 @@ final Task holySpiritWorking = Task(
   duration: 1000.0,
   timeToSolve: 8000.0,
   award: [Faith(value: 50.0), Wisdom(value: 5.0)],
+  // Ohne RemoveTask blieb der "Moment der Gnade" nach dem ersten Auftauchen
+  // für immer als Gratis-Button stehen (Bot-Analyse: 38-41 % aller Klicks ab
+  // Stage 5). Jetzt verschwindet er nach Reaktion oder Fristablauf und kann
+  // über randomTasks später erneut auftreten.
+  modifier: [RemoveTask(task: "Der Heilige Geist möchte wirken")],
   online: [MessageModifier(message: "GEISTLICH: Ein Moment der Gnade! Reagiere sofort.")],
   missed: [
     SubtractRes(ressources: [Faith(value: 20.0)]),
     MessageModifier(message: "Das Wirken Gottes wurde im Alltagsstress übersehen."),
+    RemoveTask(task: "Der Heilige Geist möchte wirken"),
   ],
 );
 

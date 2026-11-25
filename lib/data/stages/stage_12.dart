@@ -102,8 +102,9 @@ final Stage stage12 = Stage(
       name: "Politischer Druck",
       description: "KRISE: Neue Gesetze erschweren die Arbeit. Diplomatische Weisheit ist gefragt.",
       duration: 12000.0,
-      timeToSolve: 50000.0,
-      cost: [Wisdom(value: 800.0), Publicity(value: 500.0)],
+      timeToSolve: 90000.0,
+      bypassReservationResources: {"Wisdom", "Publicity"},
+      cost: [Wisdom(value: 400.0), Publicity(value: 200.0)],
       award: [Wisdom(value: 200.0)],
       modifier: [
         MessageModifier(message: "DIPLOMATISCH GELÖST: Der Druck von außen konnte abgewendet werden."),
@@ -122,8 +123,9 @@ final Stage stage12 = Stage(
           "sich durch die internationale Vernetzung rasend schnell - und beschädigt den Ruf überall, "
           "unverhältnismäßig zur tatsächlichen Größe der Bewegung.",
       duration: 8000.0,
-      timeToSolve: 30000.0,
-      cost: [Wisdom(value: 600.0), Publicity(value: 2000.0)],
+      timeToSolve: 90000.0,
+      bypassReservationResources: {"Wisdom", "Publicity"},
+      cost: [Wisdom(value: 300.0), Publicity(value: 500.0)],
       award: [Wisdom(value: 100.0)],
       modifier: [
         MessageModifier(message: "EINGEDÄMMT: Offene Kommunikation hat verhindert, dass sich der Schaden ausbreitet."),
