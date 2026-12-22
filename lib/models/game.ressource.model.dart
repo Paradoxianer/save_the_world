@@ -221,7 +221,8 @@ class Game {
     gameWonNotifier.removeListener(listener);
   }
 
-  /// Setzt alle AutoExecuteModifier-Instanzen (Timer + Ausbaustand) zurück.
+  /// Setzt alle AutoExecuteModifier-Instanzen (Timer + Ausbaustand) und
+  /// Aufgaben-Sperren zurück.
   /// initStage() referenziert die statischen allStages-Objekte direkt - ein
   /// neues Spiel würde sonst z.B. den Ausbaustand von "Strategische Sitzung
   /// einberufen" aus einem vorherigen Durchlauf im selben App-Prozess erben.
@@ -231,6 +232,9 @@ class Game {
         for (final m in task.myModifier) {
           if (m is AutoExecuteModifier) m.resetActivation();
         }
+        // Gesperrte Aufgaben (DisableTaskModifier) leben auf denselben
+        // statischen Objekten und blieben sonst im neuen Spiel gesperrt.
+        task.enabled = true;
       }
     }
   }
@@ -360,6 +364,16 @@ class Game {
   void removeTask(Task task) {
     tasks.remove(task);
     _snackbarMessage = null;
+    notifier.notify();
+  }
+
+  /// Sperrt oder entsperrt eine Aufgabe überall, wo sie vorkommt. Nach dem
+  /// Laden eines Spielstands sind die Einträge in [tasks] und [allTasks]
+  /// getrennte Kopien - nur [allTasks] zu ändern bliebe dann unsichtbar.
+  void setTaskEnabled(String name, bool enabled) {
+    for (final t in [...tasks, ...allTasks]) {
+      if (t.name == name) t.enabled = enabled;
+    }
     notifier.notify();
   }
 
@@ -580,8 +594,17 @@ class Game {
     }
   }
 
+  /// Entfernt die Aufgaben, die beim Betreten von [stg] übergeben werden.
+  void handOverTasks(int stg) {
+    final names = allStages[stg].handedOverTasks;
+    if (names.isEmpty) return;
+    tasks.removeWhere((t) => names.contains(t.name));
+    notifier.notify();
+  }
+
   void initStage(int stg) {
     allTasks = allStages[stg].allTasks;
+    handOverTasks(stg);
     // Kopie statt Referenz: AddToRandom darf zur Laufzeit ergaenzen, ohne
     // die statische Stage-Definition selbst zu veraendern.
     randomTasks = List<String>.from(allStages[stg].randomTasks);

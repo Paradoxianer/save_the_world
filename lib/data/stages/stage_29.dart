@@ -3,11 +3,10 @@ import 'package:save_the_world_flutter_app/models/addtask.model.dart';
 import 'package:save_the_world_flutter_app/models/faith.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/member.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/message.modifier.dart';
-import 'package:save_the_world_flutter_app/models/money.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/publicity.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/removetask.model.dart';
-import 'package:save_the_world_flutter_app/models/stage.model.dart';
 import 'package:save_the_world_flutter_app/models/setmax.model.dart';
+import 'package:save_the_world_flutter_app/models/stage.model.dart';
 import 'package:save_the_world_flutter_app/models/subtractres.model.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
 import 'package:save_the_world_flutter_app/models/time.ressource.model.dart';
@@ -15,127 +14,87 @@ import 'package:save_the_world_flutter_app/models/wisdome.ressource.model.dart';
 
 final Stage stage29 = Stage(
   level: 29,
-  member: 1280000000,
-  description: "Weltkirche Level 1 - Finale globale Strukturen.",
-  activeTasks: [ "Bibellesen", "Beten",
+  member: 640000000,
+  description: "Fast eine Weltkirche - Gottes Wort in jeder Muttersprache.",
+  activeTasks: [
+    "Bibellesen", "Beten",
     "Schlafen",
-    "Kontrolle loslassen, Gott vertrauen",
-    "Die neue Generation im Bund ausbilden"
+    "Kollekte",
+    "Bibelkreise in der Muttersprache entstehen lassen",
+    "Übersetzer unter den Völkern berufen",
   ],
-  randomTasks: ["Globale Pandemie (Krise)", "Der Heilige Geist möchte wirken"],
+  randomTasks: ["Streit um die richtige Übersetzung (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Stiftungsmittel für Mission an der Basis freigeben",
+    "Die nächste Generation in den Bund hineinrufen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
     basePrayer,
     baseSleep,
+    collectMoney,
     holySpiritWorking,
     Task(
-      name: "Kontrolle loslassen, Gott vertrauen",
-      description: "WARTUNG: Bei dieser Größe lässt sich nichts mehr zentral steuern oder \"stabilisieren\" "
-          "- nur das bewusste Loslassen der Kontrolle und das Vertrauen, dass Gott selbst trägt, was kein "
-          "Mensch mehr überblicken kann.",
-      duration: 20000.0,
-      cost: [Time(value: 10.0), Faith(value: 10000.0)],
-      award: [Faith(value: 15000.0)],
+      name: "Bibelkreise in der Muttersprache entstehen lassen",
+      description: "Wo Menschen Gottes Wort in ihrer Herzenssprache lesen, entstehen Gemeinden, die niemand von "
+          "außen gründen musste.",
+      duration: 30000.0,
+      cost: [Time(value: 10.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00688), Faith(value: 5000.0)],
     ),
     Task(
-      name: "Die neue Generation im Bund ausbilden",
-      description: "BEFÄHIGUNG: Der Bund lebt nur weiter, wenn die neue Generation ihn nicht nur erbt, "
-          "sondern selbst durchlebt - Gebet, Fasten, Lehre und Jüngerschaft neu entdeckt, nicht nur "
-          "überliefert bekommt.",
+      name: "Übersetzer unter den Völkern berufen",
+      description: "BEFÄHIGUNG: Nicht von außen übersetzen, sondern Menschen aus jedem Volk zurüsten, Gottes "
+          "Wort in ihre eigene Sprache zu bringen.",
       duration: 150000.0,
-      cost: [Faith(value: 100000.0), Wisdom(value: 50000.0)],
+      cost: [Faith(value: 75000.0), Wisdom(value: 40000.0)],
       award: [Wisdom(value: 10000.0)],
       modifier: [
-        AddTask(task: "Ein Leib aus allen Völkern und Sprachen"),
-        RemoveTask(task: "Die neue Generation im Bund ausbilden"),
+        AddTask(task: "Das Wort Gottes in jeder Muttersprache"),
+        RemoveTask(task: "Übersetzer unter den Völkern berufen"),
       ],
     ),
     Task(
-      name: "Ein Leib aus allen Völkern und Sprachen",
-      description: "MEILENSTEIN: Aus allen Nationen, Stämmen, Völkern und Sprachen (vgl. Offenbarung 7,9) - "
-          "der Bund trägt jetzt wirklich die ganze bewohnte Erde (Limit 2.560.000.000).",
-      duration: 1200000.0,
+      name: "Das Wort Gottes in jeder Muttersprache",
+      description: "MEILENSTEIN: \"Wir hören sie in unsern Sprachen die großen Taten Gottes verkünden\" "
+          "(Apostelgeschichte 2,11) (Limit 1.280.000.000).",
+      duration: 1050000.0,
       isMilestone: true,
-      cost: [Faith(value: 600000.0), Wisdom(value: 400000.0), Time(value: 16.0)],
+      cost: [Faith(value: 400000.0), Wisdom(value: 400000.0), Time(value: 16.0)],
       award: [Member(value: 1.0)],
       modifier: [
-        MessageModifier(message: "GESCHAFFT: Aus allen Nationen und Sprachen ein Leib in Jesus. Limit 2,56 Mrd!"),
-        SetMax(ressource: "Member", newMax: 2560000000.0),
-        RemoveTask(task: "Ein Leib aus allen Völkern und Sprachen"),
-        AddTask(task: "Den Bund über alle Generationen wahren"),
+        MessageModifier(message: "PFINGSTEN GEHT WEITER: Jedes Volk hört Gottes Wort in seiner Sprache. Limit 1,28 Mrd!"),
+        SetMax(ressource: "Member", newMax: 1280000000.0),
+        RemoveTask(task: "Das Wort Gottes in jeder Muttersprache"),
+        AddTask(task: "Das Wort verständlich auslegen"),
       ],
     ),
     Task(
-      name: "Den Bund über alle Generationen wahren",
-      description: "WARTUNG: Gebet, Fasten, Lehre und gelebte Jüngerschaft bleiben die tragenden Säulen - "
-          "über Generationen, Kulturen und Sprachen hinweg.",
-      duration: 100000.0,
-      cost: [Time(value: 12.0), Wisdom(value: 50000.0)],
-      award: [Faith(value: 20000.0), Publicity(value: 20000.0)],
-    ),
-    Task(
-      name: "Globale Pandemie (Krise)",
-      description: "KRISE: Ein unbekanntes Virus legt die Welt lahm - und in der Bewegung bricht sofort "
-          "Streit aus: Sollen strikte Regeln gelten, oder ist Gottvertrauen die einzig richtige Antwort? "
-          "Wie du reagierst, entscheidet mehr als nur über die Pandemie.",
-      duration: 5000.0,
-      cost: [Time(value: 2.0)],
-      modifier: [
-        AddTask(task: "Zwischen den Lagern vermitteln"),
-        AddTask(task: "Zur Umkehr aufrufen"),
-        RemoveTask(task: "Globale Pandemie (Krise)"),
-      ],
-    ),
-    Task(
-      name: "Zwischen den Lagern vermitteln",
-      description: "KRISE: Manche fordern strikte Maßnahmen, andere sehen darin mangelndes Gottvertrauen - "
-          "die Lager driften auseinander. Praktische Vermittlung hält die Bewegung zusammen, auch wenn sie "
-          "die tiefere Frage nicht beantwortet.",
+      name: "Das Wort verständlich auslegen",
+      description: "WARTUNG: \"Sie legten das Buch des Gesetzes Gottes klar und verständlich aus\" (Nehemia 8,8).",
       duration: 80000.0,
-      timeToSolve: 200000.0,
-      cost: [Money(value: 1000000000.0), Member(value: 1000000.0)],
-      award: [Publicity(value: 200000.0)],
+      cost: [Time(value: 12.0)],
+      award: [Faith(value: 15000.0), Wisdom(value: 15000.0)],
+    ),
+    Task(
+      name: "Streit um die richtige Übersetzung (Krise)",
+      description: "KRISE: Um einzelne Worte entbrennt ein Streit, der das gemeinsame Zeugnis überdeckt.",
+      duration: 40000.0,
+      timeToSolve: 110000.0,
+      cost: [Wisdom(value: 60000.0)],
+      award: [Faith(value: 20000.0)],
       modifier: [
-        MessageModifier(message: "VERMITTELT: Die Lager halten notdürftig zusammen - die eigentliche Frage bleibt offen."),
-        RemoveTask(task: "Zwischen den Lagern vermitteln"),
-        RemoveTask(task: "Zur Umkehr aufrufen"),
+        MessageModifier(message: "GEKLÄRT: Nicht das eine richtige Wort, sondern der eine Herr verbindet die Übersetzungen."),
+        RemoveTask(task: "Streit um die richtige Übersetzung (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 50000000.0), Faith(value: 100000.0)]),
-        MessageModifier(message: "KASKADE: Die Pandemie hat zu einem globalen Wirtschafts-Kollaps geführt!"),
-        RemoveTask(task: "Zwischen den Lagern vermitteln"),
-        RemoveTask(task: "Zur Umkehr aufrufen"),
-        AddTask(task: "Globaler Wirtschafts-Kollaps (Krise)"),
-      ],
-    ),
-    Task(
-      name: "Zur Umkehr aufrufen",
-      description: "Ist diese Krise vielleicht genau der Ruf Gottes zur Umkehr, den prophetische Stimmen "
-          "seit jeher in nationalen Katastrophen erkannt haben? Statt nur zu vermitteln, ruft die Bewegung "
-          "öffentlich zur echten Umkehr zu Gott auf - riskant, aber wenn es trägt, verändert es alles.",
-      duration: 80000.0,
-      cost: [Faith(value: 500000.0)],
-      award: [Faith(value: 2000000.0), Member(value: 50000000.0), Publicity(value: 500000.0)],
-      modifier: [
-        MessageModifier(message: "ERWECKUNG: Aus der Krise wird eine geistliche Erweckung - Millionen kehren um!"),
-        RemoveTask(task: "Zur Umkehr aufrufen"),
-        RemoveTask(task: "Zwischen den Lagern vermitteln"),
-      ],
-    ),
-    Task(
-      name: "Globaler Wirtschafts-Kollaps (Krise)",
-      description: "FOLGE-KRISE: Weltweite Armut und Hunger bedrohen die Stabilität.",
-      duration: 100000.0,
-      cost: [Money(value: 5000000000.0), Wisdom(value: 200000.0)],
-      modifier: [
-        MessageModifier(message: "GELÖST: Deine Bewegung hat die Weltwirtschaft wieder aufgebaut."),
-        RemoveTask(task: "Globaler Wirtschafts-Kollaps (Krise)"),
-      ],
-      missed: [
-        SubtractRes(ressources: [Member(value: 100000000.0)]),
-        RemoveTask(task: "Globaler Wirtschafts-Kollaps (Krise)"),
-        AddTask(task: "Globaler Wirtschafts-Kollaps (Krise)"),
+        SubtractRes(ressources: [
+          Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.02),
+          Publicity(value: 200000.0),
+        ]),
+        MessageModifier(message: "ZERSTRITTEN: Während um Worte gekämpft wird, hören Menschen auf zuzuhören."),
+        RemoveTask(task: "Streit um die richtige Übersetzung (Krise)"),
       ],
     ),
   ],

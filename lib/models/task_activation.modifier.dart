@@ -24,11 +24,7 @@ class EnableTaskModifier extends Modifier {
 
   @override
   void modify() {
-    final task = Game.getInstance().getTask(taskName);
-    if (task != null) {
-      task.enabled = true;
-      Game.notifier.notify();
-    }
+    Game.getInstance().setTaskEnabled(taskName, true);
   }
 
   @override
@@ -60,11 +56,7 @@ class DisableTaskModifier extends Modifier {
 
   @override
   void modify() {
-    final task = Game.getInstance().getTask(taskName);
-    if (task != null) {
-      task.enabled = false;
-      Game.notifier.notify();
-    }
+    Game.getInstance().setTaskEnabled(taskName, false);
   }
 
   @override

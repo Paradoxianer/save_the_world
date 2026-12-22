@@ -28,6 +28,9 @@ final Stage stage14 = Stage(
     "Die Bewegung wird bequem",
     "Der Heilige Geist möchte wirken",
   ],
+  handedOverTasks: [
+    "Tochtergemeinden gründen und Älteste einsetzen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -51,8 +54,8 @@ final Stage stage14 = Stage(
       description: "Tausende Menschen hören die Botschaft auf Marktplätzen und in Stadien - Mitglieder "
           "gehen selbst hinaus, statt nur in den eigenen Räumen zu bleiben.",
       duration: 40000.0,
-      cost: [Money(value: 100000.0), Publicity(value: 1000.0)],
-      award: [Member(value: 1.0), Publicity(value: 500.0)],
+      cost: [Money(value: 100000.0), Publicity(value: 500.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.03898), Publicity(value: 500.0)],
       modifier: [
         AddTask(task: "Logistik-Planung"), // Muss für die nächste Aktion neu geplant werden
         AddTask(task: "Die Gemeinde nach draußen mobilisieren"),

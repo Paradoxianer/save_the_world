@@ -2,7 +2,7 @@ import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/modifier.model.dart';
 
 /// Markiert das Spiel als abgeschlossen und löst den einmaligen Win-Screen
-/// aus. Wird ausschließlich vom finalen Task in Stage 32 verwendet.
+/// aus. Wird ausschließlich vom finalen Task der letzten Stage verwendet.
 class GameWonModifier extends Modifier {
   GameWonModifier()
       : super(

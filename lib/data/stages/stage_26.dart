@@ -24,9 +24,13 @@ final Stage stage26 = Stage(
     "Kollekte", 
     "Weltweites Logistik-Netzwerk",
     "Trotz globaler Logistik still werden vor Gott",
-    "Weltweites Gebet für Einheit"
+    "Weltweites Gebet für Einheit",
+    "Gemeinsam für das Evangelium einstehen",
   ],
   randomTasks: ["Die Liebe erkaltet (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Wie Sauerteig die Welt durchdringen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -34,6 +38,15 @@ final Stage stage26 = Stage(
     baseSleep,
     collectMoney,
     holySpiritWorking,
+    Task(
+      name: "Gemeinsam für das Evangelium einstehen",
+      description: "\"... dass ihr in einem Geist steht und einmütig mit uns kämpft für den Glauben des "
+          "Evangeliums\" (Philipper 1,27) - wenn Gemeinden verschiedener Prägung gemeinsam einladen, "
+          "hört die Welt nicht mehr viele Stimmen, sondern eine Botschaft.",
+      duration: 30000.0,
+      cost: [Time(value: 8.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00834), Faith(value: 2000.0)],
+    ),
     Task(
       name: "Weltweites Gebet für Einheit",
       description: "BEFÄHIGUNG: Nicht doktrinäre Verhandlung, sondern gemeinsames Gebet - so wie Jesus "

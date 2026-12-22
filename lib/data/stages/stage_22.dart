@@ -20,15 +20,30 @@ final Stage stage22 = Stage(
   activeTasks: [ "Bibellesen", "Beten",
     "Schlafen",
     "Interkontinentale Projekte koordinieren",
-    "Schutzstrukturen für die nächste Generation einführen"
+    "Schutzstrukturen für die nächste Generation einführen",
+    "Stipendiaten als Gemeindegründer aussenden",
   ],
   randomTasks: ["Stipendiengelder versickern (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Für die Regierenden beten",
+    "Diplomatische Kanäle öffnen",
+    "Weltweiten Friedensgipfel ausrichten",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
     basePrayer,
     baseSleep,
     holySpiritWorking,
+    Task(
+      name: "Stipendiaten als Gemeindegründer aussenden",
+      description: "\"Wie sollen sie aber predigen, wenn sie nicht gesandt werden?\" (Römer 10,15) - ein "
+          "Stipendium ist kein Selbstzweck: Wer ausgebildet ist, wird ausgesandt und gründet Gemeinden "
+          "dort, wo er herkommt.",
+      duration: 30000.0,
+      cost: [Time(value: 8.0), Money(value: 500000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00551)],
+    ),
     Task(
       name: "Interkontinentale Projekte koordinieren",
       description: "WARTUNG: Laufende Abstimmung der großen, über Kontinente verteilten Programme - "

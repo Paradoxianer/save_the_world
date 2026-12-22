@@ -12,6 +12,7 @@ import 'package:save_the_world_flutter_app/models/stage.model.dart';
 import 'package:save_the_world_flutter_app/models/setmax.model.dart';
 import 'package:save_the_world_flutter_app/models/subtractres.model.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
+import 'package:save_the_world_flutter_app/models/task_activation.modifier.dart';
 import 'package:save_the_world_flutter_app/models/time.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/wisdome.ressource.model.dart';
 
@@ -23,15 +24,30 @@ final Stage stage19 = Stage(
     "Schlafen",
     "Das Feuer am Brennen halten",
     "Kampagnen-Logistik planen",
-    "Internationales Medienhaus gründen"
+    "Internationales Medienhaus gründen",
+    "Vom Bildschirm in die Gemeinschaft einladen",
   ],
   randomTasks: ["Globaler PR-Shitstorm (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Suppe, Seife, Seelenheil",
+    "Machbarkeitsstudie Hilfsprojekt",
+    "Großprojekt Wasserversorgung",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
     basePrayer,
     baseSleep,
     holySpiritWorking,
+    Task(
+      name: "Vom Bildschirm in die Gemeinschaft einladen",
+      description: "\"Kommt und seht!\" (Johannes 1,39) - wer euch nur vom Bildschirm kennt, hat von Jesus "
+          "gehört, aber noch keine Gemeinde erlebt. Jede Sendung endet deshalb mit einer Einladung an "
+          "einen echten Tisch in der Nähe.",
+      duration: 30000.0,
+      cost: [Time(value: 8.0), Publicity(value: 1000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00709)],
+    ),
     Task(
       name: "Das Feuer am Brennen halten",
       description: "WARTUNG: \"Den Geist löscht nicht aus\" (1. Thessalonicher 5,19) - inmitten von "
@@ -60,10 +76,38 @@ final Stage stage19 = Stage(
           "kostet Zeit, die dann für echte Begegnung mit Gott fehlt.",
       duration: 60000.0,
       cost: [Money(value: 1000000.0), Publicity(value: 5000.0), Time(value: 10.0)],
-      award: [Member(value: 1.0), Publicity(value: 2000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.02), Publicity(value: 2000.0)],
+      // VERSUCHUNG: schnelles Wachstum, das später eingeholt werden muss. Die
+      // gesunde Wachstumsaufgabe ruht, bis die Folgekrise gelöst oder
+      // verstrichen ist - sonst ließe sich beides einfach parallel klicken.
       modifier: [
+        MessageModifier(message: "REICHWEITE: Millionen schalten ein und sagen Ja - vor dem Bildschirm."),
+        DisableTaskModifier(taskName: "Vom Bildschirm in die Gemeinschaft einladen"),
+        RemoveTask(task: "Weltweite Kampagne ausstrahlen"),
+        AddTask(task: "Strohfeuer ohne Wurzeln (Krise)"),
+      ],
+    ),
+    Task(
+      name: "Strohfeuer ohne Wurzeln (Krise)",
+      description: "FOLGE-KRISE: \"Er hat keine Wurzel in sich, sondern er ist wetterwendisch\" (Matthäus 13,21) "
+          "- die Begeisterung war echt, aber niemand ist da, der weitergeht. Ohne Begleitung ist sie so "
+          "schnell verflogen, wie sie kam.",
+      duration: 45000.0,
+      timeToSolve: 90000.0,
+      cost: [Time(value: 10.0), Faith(value: 1.0, multiplierResourceName: "Faith", multiplierValue: 0.1)],
+      modifier: [
+        MessageModifier(message: "WURZELN GESCHLAGEN: Aus Zuschauern sind Geschwister geworden."),
+        EnableTaskModifier(taskName: "Vom Bildschirm in die Gemeinschaft einladen"),
+        RemoveTask(task: "Strohfeuer ohne Wurzeln (Krise)"),
         AddTask(task: "Kampagnen-Logistik planen"),
-      ]
+      ],
+      missed: [
+        SubtractRes(ressources: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.02)]),
+        MessageModifier(message: "VERFLOGEN: Die Sendung ist vorbei, und mit ihr die Begeisterung."),
+        EnableTaskModifier(taskName: "Vom Bildschirm in die Gemeinschaft einladen"),
+        RemoveTask(task: "Strohfeuer ohne Wurzeln (Krise)"),
+        AddTask(task: "Kampagnen-Logistik planen"),
+      ],
     ),
     Task(
       name: "Internationales Medienhaus gründen",

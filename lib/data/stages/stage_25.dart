@@ -24,9 +24,13 @@ final Stage stage25 = Stage(
     "Schlafen", 
     "Kollekte", 
     "Globales Jüngerschafts-Netzwerk", 
-    "Kontinentale Strategieplanung"
+    "Kontinentale Strategieplanung",
+    "Wie Sauerteig die Welt durchdringen",
   ],
   randomTasks: ["Währungskrise (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Ein Schritt im Vertrauen wagen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -34,6 +38,15 @@ final Stage stage25 = Stage(
     baseSleep,
     holySpiritWorking,
     collectMoney,
+    Task(
+      name: "Wie Sauerteig die Welt durchdringen",
+      description: "\"Das Himmelreich gleicht einem Sauerteig\" (Matthäus 13,33) - niemand sieht ihn arbeiten, "
+          "und doch durchdringt er den ganzen Teig. So wächst die Bewegung jetzt: von Mensch zu Mensch, "
+          "ohne Bühne und ohne Schlagzeile.",
+      duration: 30000.0,
+      cost: [Time(value: 8.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00885), Faith(value: 1000.0)],
+    ),
     Task(
       name: "Globales Jüngerschafts-Netzwerk",
       description: "DELEGATION: Dezentrale Strukturen zur Begleitung von Millionen Gläubigen weltweit.",
@@ -44,7 +57,10 @@ final Stage stage25 = Stage(
         AutoExecuteModifier(
           intervalMs: 40000,
           modifiers: [
-            MultiplyRes(targetResName: "Member", factorResName: "Faith", multiplier: 0.02),
+            // Bewusst an die Mitgliederzahl gekoppelt: am gehorteten Glauben
+            // (hundertfacher Bestand) hängend verdoppelte es die Bewegung in
+            // Minuten und machte jede eigene Wachstumsaufgabe bedeutungslos.
+            MultiplyRes(targetResName: "Member", factorResName: "Member", multiplier: 0.0005),
           ]
         ),
         RemoveTask(task: "Globales Jüngerschafts-Netzwerk"),

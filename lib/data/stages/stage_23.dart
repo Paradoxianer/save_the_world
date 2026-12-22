@@ -24,9 +24,13 @@ final Stage stage23 = Stage(
     "Kollekte", 
     "Globales Mentoring-Netzwerk",
     "Einen weltweiten Gebets- und Fastenrhythmus etablieren",
-    "Globale Strategieklausur"
+    "Globale Strategieklausur",
+    "Gläubige zurüsten, Salz und Licht zu sein",
   ],
   randomTasks: ["Wer hat euch dazu ernannt? (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Stipendiaten als Gemeindegründer aussenden",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -34,6 +38,15 @@ final Stage stage23 = Stage(
     baseSleep,
     holySpiritWorking,
     collectMoney,
+    Task(
+      name: "Gläubige zurüsten, Salz und Licht zu sein",
+      description: "\"Ihr seid das Salz der Erde ... Ihr seid das Licht der Welt\" (Matthäus 5,13-14) - Kultur "
+          "prägt nicht die Kanzel, sondern die Krankenschwester, der Lehrer und die Nachbarin. Deine "
+          "Aufgabe ist es, sie dafür zuzurüsten.",
+      duration: 30000.0,
+      cost: [Time(value: 8.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00308), Faith(value: 500.0)],
+    ),
     Task(
       name: "Globales Mentoring-Netzwerk",
       description: "DELEGATION: Sichert die geistliche Qualität durch dezentrale Leiterschaftsbegleitung - "

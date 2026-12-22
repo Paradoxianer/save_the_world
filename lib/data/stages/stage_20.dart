@@ -25,9 +25,15 @@ final Stage stage20 = Stage(
     "Kollekte",
     "Ein Aufsichtsgremium einsetzen, das dich wirklich stoppen kann",
     "Geistliche Väter und Mütter einsetzen",
-    "Globale Allianz gründen"
+    "Globale Allianz gründen",
+    "Erfahrene Leiter zwischen Netzwerken teilen",
   ],
   randomTasks: ["Wer kommt nach dir? (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Vom Bildschirm in die Gemeinschaft einladen",
+    "Kampagnen-Logistik planen",
+    "Weltweite Kampagne ausstrahlen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -35,6 +41,15 @@ final Stage stage20 = Stage(
     baseSleep,
     collectMoney,
     holySpiritWorking,
+    Task(
+      name: "Erfahrene Leiter zwischen Netzwerken teilen",
+      description: "Jerusalem sandte Barnabas nach Antiochia, und der holte Paulus dazu (Apostelgeschichte "
+          "11,22-26) - starke Netzwerke behalten ihre besten Leiter nicht für sich, sondern geben sie "
+          "dorthin, wo gerade etwas aufbricht.",
+      duration: 30000.0,
+      cost: [Time(value: 8.0), Money(value: 200000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00866)],
+    ),
     Task(
       name: "Ein Aufsichtsgremium einsetzen, das dich wirklich stoppen kann",
       description: "SYSTEM: Ein Gremium mit echter Vetomacht - nicht nur auf dem Papier, sondern mit der "

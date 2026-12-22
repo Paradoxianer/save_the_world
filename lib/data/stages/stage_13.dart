@@ -22,9 +22,13 @@ final Stage stage13 = Stage(
     "Schlafen", 
     "Kollekte", 
     "DNA-Transfer Workshop", 
-    "Drehbuch schreiben"
+    "Drehbuch schreiben",
+    "Tochtergemeinden gründen und Älteste einsetzen",
   ],
   randomTasks: ["Theologische Grundsatzfrage (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Regionalleiter einsetzen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -32,6 +36,15 @@ final Stage stage13 = Stage(
     baseSleep,
     collectMoney,
     holySpiritWorking,
+    Task(
+      name: "Tochtergemeinden gründen und Älteste einsetzen",
+      description: "\"Und sie setzten in jeder Gemeinde Älteste ein\" (Apostelgeschichte 14,23) - statt immer "
+          "größer zu werden, gebt ihr eure DNA weiter: neue Gemeinden mit eigener Leitung, die nicht an "
+          "euch hängen, sondern an Christus.",
+      duration: 30000.0,
+      cost: [Time(value: 6.0), Money(value: 10000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0249)],
+    ),
     Task(
       name: "DNA-Transfer Workshop",
       description: "Kernwerte in alle Regionen exportieren, um Einheit zu wahren - die eigentliche "

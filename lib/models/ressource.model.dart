@@ -38,7 +38,10 @@ class Ressource extends GameElement {
     if (multiplierResourceName != null && multiplierValue != null) {
       final factorRes = Game.ressources[multiplierResourceName!];
       if (factorRes != null) {
-        base = _value * factorRes.value * multiplierValue!;
+        // Glaube kann negativ werden - "10 % deines Glaubens" darf dann nicht
+        // zur Gutschrift werden.
+        final factor = factorRes.value < 0 ? 0.0 : factorRes.value;
+        base = _value * factor * multiplierValue!;
       }
     }
     return base;

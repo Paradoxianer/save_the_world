@@ -26,12 +26,16 @@ final Stage stage9 = Stage(
     "Schlafen",
     "Kollekte",
     "Bibelschule gründen",
+    "Leiter über Tausend, Hundert, Fünfzig und Zehn einsetzen",
   ],
   randomTasks: [
     "Jemand möchte heiraten",
     "Der Heilige Geist möchte wirken",
     "Streit in der Bewegung",
     "Menschen werden zu Zahlen",
+  ],
+  handedOverTasks: [
+    "Vision-Casting",
   ],
   allTasks: [
     baseBible,
@@ -41,6 +45,15 @@ final Stage stage9 = Stage(
     holySpiritWorking,
     ...weddingQuestline,
     ...fsjQuestline,
+    Task(
+      name: "Leiter über Tausend, Hundert, Fünfzig und Zehn einsetzen",
+      description: "\"Die setze über sie als Oberste über tausend, über hundert, über fünfzig und über zehn\" "
+          "(2. Mose 18,21) - bei dieser Größe trägst du nicht mehr die Menschen, sondern die, die "
+          "Menschen tragen. Wächst das System aus guten Leitern, wächst die Gemeinde mit.",
+      duration: 30000.0,
+      cost: [Time(value: 6.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.03194), Faith(value: 50.0)],
+    ),
     Task(
       name: "Streit in der Bewegung",
       description: "KRISE: Zwei Campus-Teams streiten über die Ausrichtung.",
@@ -119,13 +132,16 @@ final Stage stage9 = Stage(
       name: "Netzwerk pflegen",
       description: "SYSTEM: Halte die Verbindung und unterstütze deine regionalen Teams.",
       duration: 15000.0,
+      // Jede Aktivierung verstärkt das passive Wachstum dauerhaft - ohne
+      // steigende Kosten ließe es sich beliebig hoch klicken.
+      costGrowth: 2.0,
       cost: [Time(value: 4.0), Wisdom(value: 100.0)],
       award: [Faith(value: 50.0)],
       modifier: [
         AutoExecuteModifier(
           intervalMs: 30000,
           modifiers: [
-            MultiplyRes(targetResName: "Member", factorResName: "Member", multiplier: 0.002),
+            MultiplyRes(targetResName: "Member", factorResName: "Member", multiplier: 0.0001),
             MessageModifier(message: "WACHSTUM: Das Netzwerk gedeiht durch weise Leitung."),
           ]
         ),

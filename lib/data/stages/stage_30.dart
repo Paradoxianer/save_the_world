@@ -1,10 +1,10 @@
 import 'package:save_the_world_flutter_app/data/stages/common_tasks.dart';
 import 'package:save_the_world_flutter_app/models/addtask.model.dart';
-import 'package:save_the_world_flutter_app/models/autoexecute.model.dart';
 import 'package:save_the_world_flutter_app/models/faith.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/member.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/message.modifier.dart';
-import 'package:save_the_world_flutter_app/models/multiplyres.model.dart';
+import 'package:save_the_world_flutter_app/models/money.ressource.model.dart';
+import 'package:save_the_world_flutter_app/models/publicity.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/removetask.model.dart';
 import 'package:save_the_world_flutter_app/models/stage.model.dart';
 import 'package:save_the_world_flutter_app/models/setmax.model.dart';
@@ -15,16 +15,18 @@ import 'package:save_the_world_flutter_app/models/wisdome.ressource.model.dart';
 
 final Stage stage30 = Stage(
   level: 30,
-  member: 2560000000,
-  description: "Weltkirche Level 2 - Geistliche Kraft in Zeiten der Bedrängnis.",
-  activeTasks: [
+  member: 1280000000,
+  description: "Weltkirche Level 1 - Finale globale Strukturen.",
+  activeTasks: [ "Bibellesen", "Beten",
     "Schlafen",
-    "Bibellesen", "Beten",
-    "Dienst der Heilung",
-    "Geistliche Rüstung anlegen",
-    "Jeden zum Jünger-Macher mobilisieren"
+    "Kontrolle loslassen, Gott vertrauen",
+    "Die neue Generation im Bund ausbilden",
+    "Unerreichte Volksgruppen erreichen",
   ],
-  randomTasks: ["Globale Christenverfolgung (Krise)", "Der Heilige Geist möchte wirken"],
+  randomTasks: ["Globale Pandemie (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Bibelkreise in der Muttersprache entstehen lassen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -32,117 +34,121 @@ final Stage stage30 = Stage(
     baseSleep,
     holySpiritWorking,
     Task(
-      name: "Geistliche Rüstung anlegen",
-      description: "BEFÄHIGUNG: Stärkt die innere Widerstandskraft der globalen Gemeinschaft.",
-      duration: 100000.0,
+      name: "Unerreichte Volksgruppen erreichen",
+      description: "\"... das Evangelium zu predigen, wo Christi Name noch nicht bekannt war\" (Römer 15,20) - "
+          "noch immer gibt es Völker ohne eine einzige Gemeinde in ihrer Mitte. Der Weg zu ihnen ist "
+          "der langsamste, und er wird bis zuletzt gebraucht.",
+      duration: 30000.0,
+      cost: [Time(value: 10.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00638), Faith(value: 5000.0)],
+    ),
+    Task(
+      name: "Kontrolle loslassen, Gott vertrauen",
+      description: "WARTUNG: Bei dieser Größe lässt sich nichts mehr zentral steuern oder \"stabilisieren\" "
+          "- nur das bewusste Loslassen der Kontrolle und das Vertrauen, dass Gott selbst trägt, was kein "
+          "Mensch mehr überblicken kann.",
+      duration: 20000.0,
+      cost: [Time(value: 10.0), Faith(value: 10000.0)],
+      award: [Faith(value: 15000.0)],
+    ),
+    Task(
+      name: "Die neue Generation im Bund ausbilden",
+      description: "BEFÄHIGUNG: Der Bund lebt nur weiter, wenn die neue Generation ihn nicht nur erbt, "
+          "sondern selbst durchlebt - Gebet, Fasten, Lehre und Jüngerschaft neu entdeckt, nicht nur "
+          "überliefert bekommt.",
+      duration: 150000.0,
       cost: [Faith(value: 100000.0), Wisdom(value: 50000.0)],
-      award: [Faith(value: 50000.0)],
+      award: [Wisdom(value: 10000.0)],
       modifier: [
-        AddTask(task: "Standhaftigkeit in Verfolgung"),
-        RemoveTask(task: "Geistliche Rüstung anlegen"),
+        AddTask(task: "Ein Leib aus allen Völkern und Sprachen"),
+        RemoveTask(task: "Die neue Generation im Bund ausbilden"),
       ],
     ),
     Task(
-      name: "Standhaftigkeit in Verfolgung",
-      description: "MEILENSTEIN: Zeugnis geben bis zum Äußersten (Limit 5.120.000.000).",
-      duration: 900000.0,
+      name: "Ein Leib aus allen Völkern und Sprachen",
+      description: "MEILENSTEIN: Aus allen Nationen, Stämmen, Völkern und Sprachen (vgl. Offenbarung 7,9) - "
+          "der Bund trägt jetzt wirklich die ganze bewohnte Erde (Limit 2.560.000.000).",
+      duration: 1200000.0,
       isMilestone: true,
-      cost: [Faith(value: 500000.0), Wisdom(value: 500000.0), Time(value: 16.0)],
+      cost: [Faith(value: 600000.0), Wisdom(value: 400000.0), Time(value: 16.0)],
       award: [Member(value: 1.0)],
       modifier: [
-        MessageModifier(message: "ZEUGNIS: Euer Glaube hat die Welt erschüttert. Limit 5,12 Mrd!"),
-        SetMax(ressource: "Member", newMax: 5120000000.0),
-        RemoveTask(task: "Standhaftigkeit in Verfolgung"),
-        AddTask(task: "Märtyrer-Gedenken"),
+        MessageModifier(message: "GESCHAFFT: Aus allen Nationen und Sprachen ein Leib in Jesus. Limit 2,56 Mrd!"),
+        SetMax(ressource: "Member", newMax: 2560000000.0),
+        RemoveTask(task: "Ein Leib aus allen Völkern und Sprachen"),
+        AddTask(task: "Den Bund über alle Generationen wahren"),
       ],
     ),
     Task(
-      name: "Märtyrer-Gedenken",
-      description: "WARTUNG: Bewahrung des Erbes und geistliche Stärkung der Verfolgten.",
+      name: "Den Bund über alle Generationen wahren",
+      description: "WARTUNG: Gebet, Fasten, Lehre und gelebte Jüngerschaft bleiben die tragenden Säulen - "
+          "über Generationen, Kulturen und Sprachen hinweg.",
+      duration: 100000.0,
+      cost: [Time(value: 12.0), Wisdom(value: 50000.0)],
+      award: [Faith(value: 20000.0), Publicity(value: 20000.0)],
+    ),
+    Task(
+      name: "Globale Pandemie (Krise)",
+      description: "KRISE: Ein unbekanntes Virus legt die Welt lahm - und in der Bewegung bricht sofort "
+          "Streit aus: Sollen strikte Regeln gelten, oder ist Gottvertrauen die einzig richtige Antwort? "
+          "Wie du reagierst, entscheidet mehr als nur über die Pandemie.",
+      duration: 5000.0,
+      cost: [Time(value: 2.0)],
+      modifier: [
+        AddTask(task: "Zwischen den Lagern vermitteln"),
+        AddTask(task: "Zur Umkehr aufrufen"),
+        RemoveTask(task: "Globale Pandemie (Krise)"),
+      ],
+    ),
+    Task(
+      name: "Zwischen den Lagern vermitteln",
+      description: "KRISE: Manche fordern strikte Maßnahmen, andere sehen darin mangelndes Gottvertrauen - "
+          "die Lager driften auseinander. Praktische Vermittlung hält die Bewegung zusammen, auch wenn sie "
+          "die tiefere Frage nicht beantwortet.",
       duration: 80000.0,
-      cost: [Time(value: 10.0), Faith(value: 20000.0)],
-      award: [Faith(value: 50000.0), Wisdom(value: 10000.0)],
-    ),
-    Task(
-      name: "Jeden zum Jünger-Macher mobilisieren",
-      description: "BEFÄHIGUNG: Jüngerschaft ist kein Spezialauftrag für wenige Missionare, sondern die "
-          "Berufung jedes Einzelnen - Milliarden Mitglieder werden sich bewusst, dass sie selbst dafür "
-          "verantwortlich sind, andere zu Jesus zu führen (vgl. Matthäus 28,19-20).",
-      duration: 100000.0,
-      cost: [Faith(value: 100000.0), Wisdom(value: 50000.0)],
-      award: [Wisdom(value: 20000.0)],
+      timeToSolve: 200000.0,
+      cost: [Money(value: 1000000000.0), Member(value: 1000000.0)],
+      award: [Publicity(value: 200000.0)],
       modifier: [
-        MessageModifier(message: "AUFGEWECKT: Nicht wenige Spezialisten, sondern Milliarden einzelne Jünger machen jetzt Jünger."),
-        AddTask(task: "Für die eigenen Feinde beten"),
-        AddTask(task: "Nächstenliebe überfließen lassen"),
-        RemoveTask(task: "Jeden zum Jünger-Macher mobilisieren"),
-      ],
-    ),
-    Task(
-      name: "Für die eigenen Feinde beten",
-      description: "\"Liebt eure Feinde und betet für die, die euch verfolgen\" (Matthäus 5,44) - gezielt "
-          "und beharrlich für die beten, die die Bewegung am heftigsten bekämpfen, in der Erwartung, dass "
-          "Jesus ihnen selbst begegnet, so wie einst dem Verfolger Saulus (Apostelgeschichte 9).",
-      duration: 30000.0,
-      cost: [Time(value: 10.0), Faith(value: 20000.0)],
-      award: [Faith(value: 30000.0), Member(value: 500000.0)],
-    ),
-    Task(
-      name: "Nächstenliebe überfließen lassen",
-      description: "Nicht Argumente, sondern gelebte, überfließende Nächstenliebe überzeugt dort, wo Worte "
-          "längst nicht mehr gehört werden - konkrete, aufopfernde Liebe im Alltag, die niemand ignorieren "
-          "kann.",
-      duration: 30000.0,
-      cost: [Time(value: 10.0), Faith(value: 15000.0)],
-      award: [Faith(value: 20000.0), Member(value: 700000.0)],
-    ),
-    Task(
-      name: "Dienst der Heilung",
-      description: "SYSTEM: Gott tut Wunder weltweit. Zieht Suchende an und generiert Glauben.",
-      duration: 150000.0,
-      once: true,
-      cost: [Faith(value: 1000000.0), Time(value: 5.0)],
-      modifier: [
-        AutoExecuteModifier(
-          intervalMs: 40000,
-          modifiers: [
-            MultiplyRes(targetResName: "Member", factorResName: "Faith", multiplier: 0.05),
-            MessageModifier(message: "WUNDER: Heilungen ereignen sich auf allen Kontinenten."),
-          ]
-        ),
-        RemoveTask(task: "Dienst der Heilung"),
-      ],
-    ),
-    Task(
-      name: "Globale Christenverfolgung (Krise)",
-      description: "KRISE: Ein weltweites Bündnis versucht die Kirche auszulöschen! Reagiere mit Sanftmut und Weisheit.",
-      duration: 50000.0,
-      timeToSolve: 150000.0,
-      cost: [Faith(value: 200000.0), Wisdom(value: 100000.0)],
-      modifier: [
-        MessageModifier(message: "TREUE: Die Kirche ist aus der Krise gestärkt hervorgegangen."),
-        RemoveTask(task: "Globale Christenverfolgung (Krise)"),
+        MessageModifier(message: "VERMITTELT: Die Lager halten notdürftig zusammen - die eigentliche Frage bleibt offen."),
+        RemoveTask(task: "Zwischen den Lagern vermitteln"),
+        RemoveTask(task: "Zur Umkehr aufrufen"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 100000000.0), Faith(value: 500000.0)]),
-        MessageModifier(message: "KASKADE: Deine Zentren wurden zerschlagen! Die Kirche muss in den Untergrund."),
-        RemoveTask(task: "Globale Christenverfolgung (Krise)"),
-        AddTask(task: "Untergrund-Netzwerke aufbauen (Krise)"),
+        SubtractRes(ressources: [Member(value: 50000000.0), Faith(value: 100000.0)]),
+        MessageModifier(message: "KASKADE: Die Pandemie hat zu einem globalen Wirtschafts-Kollaps geführt!"),
+        RemoveTask(task: "Zwischen den Lagern vermitteln"),
+        RemoveTask(task: "Zur Umkehr aufrufen"),
+        AddTask(task: "Globaler Wirtschafts-Kollaps (Krise)"),
       ],
     ),
     Task(
-      name: "Untergrund-Netzwerke aufbauen (Krise)",
-      description: "FOLGE-KRISE: Repariere die zerschlagenen Strukturen im Verborgenen.",
-      duration: 100000.0,
-      cost: [Wisdom(value: 200000.0), Time(value: 12.0)],
+      name: "Zur Umkehr aufrufen",
+      description: "Ist diese Krise vielleicht genau der Ruf Gottes zur Umkehr, den prophetische Stimmen "
+          "seit jeher in nationalen Katastrophen erkannt haben? Statt nur zu vermitteln, ruft die Bewegung "
+          "öffentlich zur echten Umkehr zu Gott auf - riskant, aber wenn es trägt, verändert es alles.",
+      duration: 80000.0,
+      cost: [Faith(value: 500000.0)],
+      award: [Faith(value: 2000000.0), Member(value: 50000000.0), Publicity(value: 500000.0)],
       modifier: [
-        MessageModifier(message: "WIEDERHERGESTELLT: Die Netzwerke im Untergrund funktionieren."),
-        RemoveTask(task: "Untergrund-Netzwerke aufbauen (Krise)"),
+        MessageModifier(message: "ERWECKUNG: Aus der Krise wird eine geistliche Erweckung - Millionen kehren um!"),
+        RemoveTask(task: "Zur Umkehr aufrufen"),
+        RemoveTask(task: "Zwischen den Lagern vermitteln"),
+      ],
+    ),
+    Task(
+      name: "Globaler Wirtschafts-Kollaps (Krise)",
+      description: "FOLGE-KRISE: Weltweite Armut und Hunger bedrohen die Stabilität.",
+      duration: 100000.0,
+      cost: [Money(value: 5000000000.0), Wisdom(value: 200000.0)],
+      modifier: [
+        MessageModifier(message: "GELÖST: Deine Bewegung hat die Weltwirtschaft wieder aufgebaut."),
+        RemoveTask(task: "Globaler Wirtschafts-Kollaps (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 500000000.0)]),
-        RemoveTask(task: "Untergrund-Netzwerke aufbauen (Krise)"),
-        AddTask(task: "Untergrund-Netzwerke aufbauen (Krise)"),
+        SubtractRes(ressources: [Member(value: 100000000.0)]),
+        RemoveTask(task: "Globaler Wirtschafts-Kollaps (Krise)"),
+        AddTask(task: "Globaler Wirtschafts-Kollaps (Krise)"),
       ],
     ),
   ],

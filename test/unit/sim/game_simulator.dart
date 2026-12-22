@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:collection/collection.dart';
 import 'package:save_the_world_flutter_app/models/autoexecute.model.dart';
 import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
+import 'package:save_the_world_flutter_app/models/removetask.model.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
 import 'package:save_the_world_flutter_app/models/weighted_random_event.model.dart';
 
@@ -46,13 +47,42 @@ class GameSimulator {
   /// analog zu `controller.status != AnimationStatus.forward`.
   final Set<String> runningTaskNames = {};
 
-  /// Tasknamen mit bereits geplantem Miss-Event, um Doppel-Planung zu
-  /// vermeiden (siehe _reconcileTimeToSolve).
-  final Set<String> _missScheduledFor = {};
+  /// Laufende Krisen-Fristen: Taskname -> Nummer des gültigen Miss-Events.
+  /// Ein überholtes Event (Task wurde gestartet, entfernt oder neu angelegt)
+  /// trägt eine alte Nummer und verpufft.
+  final Map<String, int> _deadlines = {};
+  int _deadlineSeq = 0;
 
-  /// Tasknamen, für die eine Krisen-Frist unterdrückt werden soll, weil der
-  /// Task schon gestartet wurde (entspricht controller.reset() in start()).
-  final Set<String> _missSuppressedFor = {};
+  /// Tasks, die zwar eine Frist haben, sie in ihrem AKTUELLEN Dasein aber
+  /// schon hinter sich haben (gestartet oder verpasst, ohne sich zu
+  /// entfernen). Im echten Spiel startet nur Task.init() - also das Anlegen -
+  /// eine Frist. Sobald der Task verschwindet, gilt sie beim nächsten
+  /// Auftauchen wieder.
+  final Set<String> _deadlineSpent = {};
+
+  // --- Messwerte für Balancing-Auswertungen (kumulativ, siehe resetStats) ---
+  Map<String, int> startsByTask = {};
+  Map<String, int> missesByTask = {};
+
+  /// Mitglieder-Veränderung nach Quelle: "task:", "auto:", "miss:", "cost:".
+  Map<String, double> memberDeltaBySource = {};
+  double? milestoneAtMs;
+  final Map<AutoExecuteModifier, String> _automationOwner = {};
+
+  double get _member => Game.ressources["Member"]?.value ?? 0.0;
+
+  void _recordMember(String source, double before) {
+    final delta = _member - before;
+    if (delta != 0) memberDeltaBySource[source] = (memberDeltaBySource[source] ?? 0) + delta;
+  }
+
+  /// Setzt die Messwerte zurück (z.B. beim Wechsel in die nächste Stage).
+  void resetStats() {
+    startsByTask = {};
+    missesByTask = {};
+    memberDeltaBySource = {};
+    milestoneAtMs = null;
+  }
 
   final List<String> log = [];
   bool deadlock = false;
@@ -101,12 +131,16 @@ class GameSimulator {
   /// ein virtuelles Miss-Event, das die echte init()-Kette (Ticker-basiert)
   /// hier nie bekommen hätte.
   void _reconcileTimeToSolve() {
+    final present = Game.tasks.map((t) => t.name).toSet();
+    _deadlines.removeWhere((name, _) => !present.contains(name));
+    _deadlineSpent.removeWhere((name) => !present.contains(name) && !runningTaskNames.contains(name));
+
     for (final t in List<Task>.from(Game.tasks)) {
       if (t.timeToSolve == double.infinity) continue;
-      if (_missScheduledFor.contains(t.name)) continue;
-      if (_missSuppressedFor.contains(t.name)) continue;
-      _missScheduledFor.add(t.name);
-      _schedule(nowMs + t.timeToSolve, () => _handleMiss(t));
+      if (_deadlines.containsKey(t.name) || _deadlineSpent.contains(t.name)) continue;
+      final id = ++_deadlineSeq;
+      _deadlines[t.name] = id;
+      _schedule(nowMs + t.timeToSolve, () => _handleMiss(t, id));
     }
   }
 
@@ -123,13 +157,16 @@ class GameSimulator {
       print("[start] t=${nowMs.toStringAsFixed(0)} '${t.name}' "
           "cost=${cost.map((c) => '${c.name}:${c.value}').join(',')} timeBefore=$timeBefore");
     }
+    final memberBefore = _member;
     for (final c in cost) {
       Game.ressources[c.name]?.subtract(c);
     }
+    _recordMember("cost:${t.name}", memberBefore);
     clicks++;
+    startsByTask[t.name] = (startsByTask[t.name] ?? 0) + 1;
     runningTaskNames.add(t.name);
-    _missSuppressedFor.add(t.name); // "in Arbeit" - Frist zaehlt nicht mehr
-    _missScheduledFor.remove(t.name);
+    _deadlineSpent.add(t.name); // "in Arbeit" - Frist zaehlt nicht mehr
+    _deadlines.remove(t.name);
     final duration = t.duration;
     _schedule(nowMs + duration, () => _handleComplete(t));
   }
@@ -138,9 +175,12 @@ class GameSimulator {
     runningTaskNames.remove(t.name);
     if (!Game.tasks.contains(t)) return; // zwischenzeitlich entfernt
     if (t.once) game.markOnceCompleted(t.name);
+    if (t.isMilestone) milestoneAtMs = nowMs;
+    final memberBefore = _member;
 
     for (final m in t.myModifier) {
       if (m is AutoExecuteModifier) {
+        _automationOwner[m] = t.name;
         _scheduleAutomation(m);
       } else {
         m.modify();
@@ -149,23 +189,30 @@ class GameSimulator {
     for (final a in t.award) {
       Game.ressources[a.name]?.add(a);
     }
+    _recordMember("task:${t.name}", memberBefore);
     if (t.once) {
       game.removeTask(t);
     }
     _reconcileTimeToSolve();
   }
 
-  void _handleMiss(Task t) {
-    _missScheduledFor.remove(t.name);
-    if (_missSuppressedFor.contains(t.name)) return; // laengst gestartet
+  void _handleMiss(Task t, int deadlineId) {
+    if (_deadlines[t.name] != deadlineId) return; // gestartet oder neu angelegt
+    _deadlines.remove(t.name);
     if (!Game.tasks.contains(t)) return; // laengst anderweitig geloest
+    missesByTask[t.name] = (missesByTask[t.name] ?? 0) + 1;
     if (debugLogStarts) {
       // ignore: avoid_print
       print("[miss] t=${nowMs.toStringAsFixed(0)} '${t.name}' ${_resSnapshot()}");
     }
+    final memberBefore = _member;
     for (final m in t.missed) {
       m.modify();
     }
+    _recordMember("miss:${t.name}", memberBefore);
+    // Bleibt der Task stehen, ohne sich neu anzulegen, läuft wie im echten
+    // Spiel keine zweite Frist an.
+    if (!t.missed.whereType<RemoveTask>().any((m) => m.nameOfTask == t.name)) _deadlineSpent.add(t.name);
     _reconcileTimeToSolve();
   }
 
@@ -183,11 +230,13 @@ class GameSimulator {
     if (!_runningAutomations.add(automation)) return; // laeuft schon - Tick nutzt neuen Zaehlerstand
 
     void tick() {
+      final memberBefore = _member;
       for (int i = 0; i < automation.activationCount; i++) {
         for (final m in automation.modifiers) {
           m.modify();
         }
       }
+      _recordMember("auto:${_automationOwner[automation]}", memberBefore);
       _schedule(nowMs + intervalMs, tick);
     }
 
@@ -280,6 +329,7 @@ class GameSimulator {
     // Stage-scoped wie in initStage(): Gewichtungen aus der vorigen Stage
     // gelten nicht automatisch weiter in der neuen.
     game.weightedRandomEvents.clear();
+    game.handOverTasks(stageIndex);
     seedActiveTasks(activeTaskNames);
     if (includeRandomEvents && !_rollsScheduled) {
       _rollsScheduled = true;

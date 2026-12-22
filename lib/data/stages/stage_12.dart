@@ -29,6 +29,9 @@ final Stage stage12 = Stage(
     "Politischer Druck",
     "Der Heilige Geist möchte wirken",
   ],
+  handedOverTasks: [
+    "Glaubenskurse für Suchende anbieten",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -40,8 +43,8 @@ final Stage stage12 = Stage(
       description: "Ausgebildete Leiter aus den eigenen Schulen übernehmen Verantwortung für ihre Region - "
           "nicht als ferne Zentrale, sondern als Menschen, die vor Ort wirklich präsent sind.",
       duration: 30000.0,
-      cost: [Money(value: 20000.0), Wisdom(value: 500.0)],
-      award: [Wisdom(value: 200.0), Member(value: 0.5)],
+      cost: [Time(value: 6.0), Money(value: 20000.0)],
+      award: [Wisdom(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.03)],
       modifier: [
         MessageModifier(message: "STRUKTUR: Regionalleiter tragen jetzt Verantwortung vor Ort."),
         AddTask(task: "Ein Netzwerk aus Regionalleitern etablieren"),
@@ -69,7 +72,7 @@ final Stage stage12 = Stage(
           "(Limit 20.000).",
       duration: 60000.0,
       isMilestone: true,
-      cost: [Money(value: 100000.0), Faith(value: 5000.0), Wisdom(value: 2000.0)],
+      cost: [Money(value: 100000.0), Faith(value: 5000.0), Wisdom(value: 1500.0)],
       award: [Member(value: 1.0)],
       modifier: [
         SetMax(ressource: "Member", newMax: 20000.0),
@@ -104,7 +107,7 @@ final Stage stage12 = Stage(
       duration: 12000.0,
       timeToSolve: 90000.0,
       bypassReservationResources: {"Wisdom", "Publicity"},
-      cost: [Wisdom(value: 400.0), Publicity(value: 200.0)],
+      cost: [Wisdom(value: 250.0), Publicity(value: 200.0)],
       award: [Wisdom(value: 200.0)],
       modifier: [
         MessageModifier(message: "DIPLOMATISCH GELÖST: Der Druck von außen konnte abgewendet werden."),
@@ -125,14 +128,14 @@ final Stage stage12 = Stage(
       duration: 8000.0,
       timeToSolve: 90000.0,
       bypassReservationResources: {"Wisdom", "Publicity"},
-      cost: [Wisdom(value: 300.0), Publicity(value: 500.0)],
+      cost: [Wisdom(value: 250.0), Publicity(value: 200.0)],
       award: [Wisdom(value: 100.0)],
       modifier: [
         MessageModifier(message: "EINGEDÄMMT: Offene Kommunikation hat verhindert, dass sich der Schaden ausbreitet."),
         RemoveTask(task: "Skandal in einem Land bedroht das globale Netzwerk"),
       ],
       missed: [
-        SubtractRes(ressources: [Publicity(value: 5000.0), Faith(value: 1000.0)]),
+        SubtractRes(ressources: [Publicity(value: 1000.0), Faith(value: 1000.0)]),
         MessageModifier(message: "AUSGEBREITET: Ein lokaler Vorfall hat dem globalen Ruf massiv geschadet."),
         RemoveTask(task: "Skandal in einem Land bedroht das globale Netzwerk"),
         AddTask(task: "Skandal in einem Land bedroht das globale Netzwerk"),

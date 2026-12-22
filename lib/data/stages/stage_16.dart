@@ -146,13 +146,15 @@ final Stage stage16 = Stage(
       description: "MEILENSTEIN: Formierung einer Allianz über den gesamten Kontinent (Limit 500.000).",
       duration: 70000.0,
       isMilestone: true,
-      cost: [Money(value: 2000000.0), Wisdom(value: 5000.0), Publicity(value: 2000.0), Faith(value: 3000.0)],
+      cost: [Money(value: 2000000.0), Wisdom(value: 3000.0), Publicity(value: 2000.0), Faith(value: 3000.0)],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "WACHSTUM: Der Kontinent ist vernetzt! Limit auf 500.000 erhöht."),
         SetMax(ressource: "Member", newMax: 500000.0),
         RemoveTask(task: "Kontinentales Netzwerk gründen"),
         AddTask(task: "Netzwerk koordinieren"),
+        // Der Vorgänger bleibt, bis hier der eigene Wachstumsträger bereitsteht.
+        RemoveTask(task: "Neue Gläubige in Gemeinden verwurzeln"),
         AddTask(task: "Gemeindegründungswellen durchs Netzwerk anstoßen"),
       ],
     ),
@@ -171,8 +173,8 @@ final Stage stage16 = Stage(
           "Basis: es identifiziert, beauftragt und schickt gezielt neue Gemeindegründer in noch unerreichte "
           "Regionen, getragen von der ganzen Struktur statt von Einzelnen.",
       duration: 20000.0,
-      cost: [Time(value: 6.0), Money(value: 300000.0), Wisdom(value: 100.0)],
-      award: [Member(value: 3000.0)],
+      cost: [Time(value: 6.0), Money(value: 100000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01629)],
     ),
     Task(
       name: "Spannungen zwischen Kontinental-Leitern (Krise)",
@@ -182,7 +184,7 @@ final Stage stage16 = Stage(
       duration: 15000.0,
       timeToSolve: 90000.0,
       bypassReservationResources: {"Wisdom", "Faith"},
-      cost: [Wisdom(value: 800.0), Faith(value: 400.0)],
+      cost: [Wisdom(value: 400.0), Faith(value: 5000.0)],
       award: [Wisdom(value: 200.0)],
       modifier: [
         MessageModifier(message: "VERSÖHNT: Die Leiter finden zu gemeinsamer Ausrichtung zurück."),
@@ -202,7 +204,7 @@ final Stage stage16 = Stage(
       duration: 25000.0,
       timeToSolve: 100000.0,
       bypassReservationResources: {"Money", "Wisdom", "Faith"},
-      cost: [Money(value: 300000.0), Wisdom(value: 1500.0), Faith(value: 1000.0)],
+      cost: [Money(value: 300000.0), Wisdom(value: 800.0), Faith(value: 10000.0)],
       award: [Wisdom(value: 500.0)],
       modifier: [
         MessageModifier(message: "BESTANDEN: Die Einheit des Netzwerks ist gerettet - mit Mühe."),

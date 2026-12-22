@@ -2,7 +2,7 @@
 
 ## 🛠 Phase 1: Der Weg zur Beta (Erledigt)
 - [x] **Migration & Stabilität:** Flutter 3 & Null Safety.
-- [x] **Modularisierung:** 33 Stages in eigene Module ausgelagert.
+- [x] **Modularisierung:** 34 Stages in eigene Module ausgelagert.
 - [x] **Web-Enablement:** Stabiler DataManager für Browser-Support.
 
 ## 🚀 Phase 2: Game Logic & Juice (Erledigt)
@@ -25,7 +25,7 @@
 - [x] **Widget Tests (UI Reaktivität):** Validierung von TaskItems, Resource-Feedback und allen Dialogen.
 - [ ] **Integration & Simulation (In Arbeit):**
     - [ ] `app_test.dart`: Automatisierter Onboarding-Flow (Fixing: Ticker-Leaks & Timing).
-    - [x] `goal_directed_simulation_test.dart`: Headless Balancing Bot mit virtueller Uhr - spielt alle 33 Stages durch (Normal + Optimal). Ersetzt den alten `game_simulation_test.dart`.
+    - [x] `goal_directed_simulation_test.dart`: Headless Balancing Bot mit virtueller Uhr - spielt alle 34 Stages durch (Normal + Optimal). Ersetzt den alten `game_simulation_test.dart`.
 
 ### 3.3 Beta-Phase & Vorbereitung
 - [ ] **Performance Profiling:** Optimierung der Ressourcenlast (insb. Ticker-Logik).

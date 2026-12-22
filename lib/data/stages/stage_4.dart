@@ -70,7 +70,7 @@ final Stage stage4 = Stage(
         AutoExecuteModifier(
           intervalMs: 20000,
           modifiers: [
-            MultiplyRes(targetResName: "Member", factorResName: "Member", multiplier: 0.006),
+            MultiplyRes(targetResName: "Member", factorResName: "Member", multiplier: 0.001),
           ],
         ),
       ],

@@ -101,16 +101,18 @@ final Stage stage28 = Stage(
       name: "Einen Bund der Einheit gründen",
       description: "MEILENSTEIN: Ein Bund, der Christen verschiedenster Traditionen um das sammelt, was "
           "wirklich zählt - Gebet, Fasten, Lehre und gelebte Jüngerschaft, damit Menschen für Jesus "
-          "gewonnen werden (vgl. Apostelgeschichte 2,42) (Limit 1.280.000.000).",
+          "gewonnen werden (vgl. Apostelgeschichte 2,42) (Limit 640.000.000).",
       duration: 900000.0,
       isMilestone: true,
       cost: [Wisdom(value: 400000.0), Time(value: 16.0), Faith(value: 250000.0)],
       award: [Member(value: 1.0)],
       modifier: [
-        MessageModifier(message: "BUND GESCHLOSSEN: Viele Traditionen, eine Sendung. Limit 1.280.000.000!"),
-        SetMax(ressource: "Member", newMax: 1280000000.0),
+        MessageModifier(message: "BUND GESCHLOSSEN: Viele Traditionen, eine Sendung. Limit 640.000.000!"),
+        SetMax(ressource: "Member", newMax: 640000000.0),
         RemoveTask(task: "Einen Bund der Einheit gründen"),
         AddTask(task: "Den Bund in Gebet, Fasten, Lehre und Jüngerschaft leben"),
+        // Der Vorgänger bleibt, bis hier der eigene Wachstumsträger bereitsteht.
+        RemoveTask(task: "Stiftungsmittel für Mission an der Basis freigeben"),
         AddTask(task: "Die nächste Generation in den Bund hineinrufen"),
       ],
     ),
@@ -128,7 +130,7 @@ final Stage stage28 = Stage(
           "sonst bleibt er nur ein Ereignis der Vergangenheit statt einer lebendigen Bewegung.",
       duration: 20000.0,
       cost: [Time(value: 10.0)],
-      award: [Wisdom(value: 3000.0), Faith(value: 3000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00509), Wisdom(value: 3000.0), Faith(value: 3000.0)],
     ),
     Task(
       name: "Verdacht der Vereinnahmung (Krise)",

@@ -24,12 +24,17 @@ final Stage stage15 = Stage(
     "Schlafen",
     "Kollekte",
     "Weltweite Kampagne planen",
-    "Zur Aktivistenorganisation werden"
+    "Zur Aktivistenorganisation werden",
+    "Neue Gläubige in Gemeinden verwurzeln",
   ],
   randomTasks: [
     "Korruption durch das große Geld",
     "Wer sind wir eigentlich noch?",
     "Der Heilige Geist möchte wirken"
+  ],
+  handedOverTasks: [
+    "Großevangelisation durchführen",
+    "Logistik-Planung",
   ],
   allTasks: [
     ...fsjQuestline,
@@ -38,6 +43,15 @@ final Stage stage15 = Stage(
     baseSleep,
     collectMoney,
     holySpiritWorking,
+    Task(
+      name: "Neue Gläubige in Gemeinden verwurzeln",
+      description: "\"Seid in ihm verwurzelt und gegründet und fest im Glauben\" (Kolosser 2,7) - eine Kampagne "
+          "bringt Entscheidungen, aber erst eine Gemeinde macht daraus ein Leben. Jeder neue Gläubige "
+          "braucht Menschen, die mit ihm weitergehen.",
+      duration: 30000.0,
+      cost: [Time(value: 6.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01955), Faith(value: 100.0)],
+    ),
     Task(
       name: "Weltweite Kampagne planen",
       description: "BEFÄHIGUNG: Vorbereitung einer globalen Aktion für Gerechtigkeit.",

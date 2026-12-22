@@ -9,6 +9,7 @@ import 'package:save_the_world_flutter_app/models/stage.model.dart';
 import 'package:save_the_world_flutter_app/models/setmax.model.dart';
 import 'package:save_the_world_flutter_app/models/subtractres.model.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
+import 'package:save_the_world_flutter_app/models/task_activation.modifier.dart';
 import 'package:save_the_world_flutter_app/models/time.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/wisdome.ressource.model.dart';
 import 'package:save_the_world_flutter_app/data/stages/common_tasks.dart';
@@ -23,9 +24,13 @@ final Stage stage18 = Stage(
     "Kollekte", 
     "Machbarkeitsstudie Hilfsprojekt",
     "Internationales Hilfswerk gründen",
-    "Zurück zur Wurzel des Glaubens"
+    "Zurück zur Wurzel des Glaubens",
+    "Suppe, Seife, Seelenheil",
   ],
   randomTasks: ["Humanitäre Krise", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Absolventen in die Regionen aussenden",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -33,6 +38,15 @@ final Stage stage18 = Stage(
     baseSleep,
     collectMoney,
     holySpiritWorking,
+    Task(
+      name: "Suppe, Seife, Seelenheil",
+      description: "\"Ich bin hungrig gewesen und ihr habt mir zu essen gegeben\" (Matthäus 25,35) - das alte "
+          "Motto der Heilsarmee: erst satt, dann sauber, dann die gute Nachricht. Hilfe und Evangelium "
+          "gehören zusammen, nie das eine ohne das andere.",
+      duration: 30000.0,
+      cost: [Time(value: 8.0), Money(value: 100000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01461), Faith(value: 100.0)],
+    ),
     Task(
       name: "Machbarkeitsstudie Hilfsprojekt",
       description: "BEFÄHIGUNG: Analyse der Bedürfnisse vor Ort, um effektive Hilfe zu leisten.",
@@ -52,10 +66,39 @@ final Stage stage18 = Stage(
           "Energie, die hier hineinfließen, fehlen anderswo - der Glaube wächst kaum noch mit.",
       duration: 50000.0,
       cost: [Money(value: 1000000.0), Member(value: 1000.0), Time(value: 15.0)],
-      award: [Publicity(value: 4000.0), Faith(value: 50.0), Member(value: 1.0)],
+      award: [Publicity(value: 4000.0), Faith(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.05)],
+      // VERSUCHUNG: schnelles Wachstum, das später eingeholt werden muss. Die
+      // gesunde Wachstumsaufgabe ruht, bis die Folgekrise gelöst oder
+      // verstrichen ist - sonst ließe sich beides einfach parallel klicken.
       modifier: [
+        MessageModifier(message: "ZULAUF: Ganze Regionen schließen sich an - aber warum sind sie gekommen?"),
+        DisableTaskModifier(taskName: "Suppe, Seife, Seelenheil"),
+        RemoveTask(task: "Großprojekt Wasserversorgung"),
+        AddTask(task: "Nur wegen des Brotes gekommen (Krise)"),
+      ],
+    ),
+    Task(
+      name: "Nur wegen des Brotes gekommen (Krise)",
+      description: "FOLGE-KRISE: \"Ihr sucht mich nicht, weil ihr Zeichen gesehen habt, sondern weil ihr von dem "
+          "Brot gegessen habt und satt geworden seid\" (Johannes 6,26) - viele sind wegen der Hilfe da "
+          "und wissen nicht, von wem sie kommt. Nimm dir Zeit, es ihnen zu sagen, sonst gehen sie "
+          "wieder.",
+      duration: 45000.0,
+      timeToSolve: 90000.0,
+      cost: [Time(value: 10.0), Faith(value: 1.0, multiplierResourceName: "Faith", multiplierValue: 0.1)],
+      modifier: [
+        MessageModifier(message: "ANGEKOMMEN: Aus Empfängern von Hilfe werden Menschen, die Jesus kennen."),
+        EnableTaskModifier(taskName: "Suppe, Seife, Seelenheil"),
+        RemoveTask(task: "Nur wegen des Brotes gekommen (Krise)"),
         AddTask(task: "Machbarkeitsstudie Hilfsprojekt"),
-      ]
+      ],
+      missed: [
+        SubtractRes(ressources: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.05)]),
+        MessageModifier(message: "WEITERGEZOGEN: Als das Projekt fertig ist, gehen auch die, die seinetwegen kamen."),
+        EnableTaskModifier(taskName: "Suppe, Seife, Seelenheil"),
+        RemoveTask(task: "Nur wegen des Brotes gekommen (Krise)"),
+        AddTask(task: "Machbarkeitsstudie Hilfsprojekt"),
+      ],
     ),
     Task(
       name: "Zurück zur Wurzel des Glaubens",

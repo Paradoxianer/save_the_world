@@ -28,6 +28,9 @@ final Stage stage24 = Stage(
     "Verfassungs-Entwurf"
   ],
   randomTasks: ["Der Glaube wird zur Herkunft (Krise)", "Finanzprüfung (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Gläubige zurüsten, Salz und Licht zu sein",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -62,7 +65,7 @@ final Stage stage24 = Stage(
           "Verwaltung alles zu bestimmen drohen, ist bewusstes Warten auf Gott selbst schon ein Statement.",
       duration: 300000.0,
       cost: [Faith(value: 2000.0)],
-      award: [Faith(value: 6000.0), Wisdom(value: 1500.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0901), Faith(value: 6000.0), Wisdom(value: 1500.0)],
     ),
     Task(
       name: "Verfassungs-Entwurf",

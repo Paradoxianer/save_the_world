@@ -32,6 +32,9 @@ final Stage stage10 = Stage(
     "Medien-Skandal", // Neue, schnellere Krise
     "Die Botschaft verliert sich in der Übersetzung",
   ],
+  handedOverTasks: [
+    "Leiter über Tausend, Hundert, Fünfzig und Zehn einsetzen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -64,8 +67,8 @@ final Stage stage10 = Stage(
           "angepasst - das kostet viel von dem Geld, das der Generalsekretär automatisch einbringt, aber "
           "ohne echte Anpassung bleibt die Botschaft fremd oder verwässert unterwegs.",
       duration: 20000.0,
-      cost: [Time(value: 8.0), Money(value: 20000.0), Wisdom(value: 200.0)],
-      award: [Member(value: 2.0), Faith(value: 100.0)],
+      cost: [Time(value: 8.0), Money(value: 5000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.015), Faith(value: 100.0)],
     ),
     Task(
       name: "Ausbildung international multiplizieren",
@@ -103,15 +106,15 @@ final Stage stage10 = Stage(
       name: "Medien-Skandal",
       description: "KRISE: Ein Missverständnis bedroht den globalen Ruf. Reagiere sofort!",
       duration: 10000.0,
-      timeToSolve: 45000.0, // Schneller als bisherige Krisen
-      cost: [Wisdom(value: 200.0), Publicity(value: 500.0)],
+      timeToSolve: 90000.0,
+      cost: [Wisdom(value: 200.0), Publicity(value: 200.0)],
       award: [Wisdom(value: 50.0)],
       modifier: [
         MessageModifier(message: "ENTSCHÄRFT: Das Missverständnis wurde rechtzeitig aufgeklärt."),
         RemoveTask(task: "Medien-Skandal"),
       ],
       missed: [
-        SubtractRes(ressources: [Publicity(value: 1000.0), Faith(value: 200.0)]),
+        SubtractRes(ressources: [Publicity(value: 300.0), Faith(value: 200.0)]),
         MessageModifier(message: "SCHADEN: Die Bewegung hat weltweit massiv an Vertrauen verloren."),
         RemoveTask(task: "Medien-Skandal"),
         AddTask(task: "Medien-Skandal"),
@@ -122,15 +125,15 @@ final Stage stage10 = Stage(
       description: "KRISE: In einem neuen Land wird die Botschaft missverstanden oder verwässert - "
           "kulturelle Unterschiede wurden unterschätzt, Wachstum ging vor echter Anpassung.",
       duration: 12000.0,
-      timeToSolve: 55000.0,
-      cost: [Time(value: 6.0), Wisdom(value: 150.0)],
+      timeToSolve: 90000.0,
+      cost: [Time(value: 6.0), Wisdom(value: 100.0)],
       award: [Faith(value: 30.0)],
       modifier: [
         MessageModifier(message: "RICHTIGGESTELLT: Mit echtem kulturellem Verständnis nachgearbeitet."),
         RemoveTask(task: "Die Botschaft verliert sich in der Übersetzung"),
       ],
       missed: [
-        SubtractRes(ressources: [Faith(value: 200.0), Member(value: 80.0)]),
+        SubtractRes(ressources: [Faith(value: 200.0), Member(value: 40.0)]),
         MessageModifier(message: "VERWÄSSERT: Die Botschaft hat unterwegs ihren Kern verloren."),
         RemoveTask(task: "Die Botschaft verliert sich in der Übersetzung"),
         AddTask(task: "Die Botschaft verliert sich in der Übersetzung"),

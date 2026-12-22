@@ -1,18 +1,15 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:save_the_world_flutter_app/globals.dart';
-import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
 import 'package:save_the_world_flutter_app/stages.dart';
 
-import 'sim/game_simulator.dart';
-import 'sim/sim_policies.dart';
+import 'sim/playthrough.dart';
 
 /// Goal-directed Balancing-Simulator (siehe Issue #80).
 ///
 /// WICHTIGE ÄNDERUNG gegenüber der ursprünglichen Version: statt jede Stage
 /// isoliert mit frisch geseedeten Ressourcen zu testen, spielt dieser Test
-/// jetzt EINEN ZUSAMMENHÄNGENDEN Durchlauf von Stage 0 bis 32 - exakt wie ein
+/// jetzt EINEN ZUSAMMENHÄNGENDEN Durchlauf durch alle Stages - exakt wie ein
 /// echter Spieler. Grund: das isolierte Seeding hat Tasks aus früheren
 /// Stages nur in Game.tasks EINGEFÜGT, ohne sie je auszuführen. Manche Tasks
 /// verwandeln sich aber erst beim ERSTEN AUSFÜHREN in ihre spätere Form
@@ -37,8 +34,8 @@ void main() {
 
   group('🎯 Goal-directed Balancing-Simulator (durchgängiger Playthrough)', () {
     test('Kontinuierlicher Normal- und Optimal-Lauf über alle Stages', () {
-      final normal = _runContinuousPlaythrough(includeRandomEvents: true, random: Random(42));
-      final optimal = _runContinuousPlaythrough(includeRandomEvents: false, random: null);
+      final normal = runContinuousPlaythrough(includeRandomEvents: true, random: Random(42));
+      final optimal = runContinuousPlaythrough(includeRandomEvents: false, random: null);
 
       final report = StringBuffer();
       final failures = <String>[];
@@ -61,7 +58,7 @@ void main() {
       // ignore: avoid_print
       print("\n=== ZUSAMMENFASSUNG ===\n$report");
 
-      // Regressions-Schutz statt Alles-oder-Nichts: 33 Stages am Stück lösen
+      // Regressions-Schutz statt Alles-oder-Nichts: alle Stages am Stück lösen
       // ist ein bewegliches Ziel (spätere Stages brauchen eigene Balancing-
       // Arbeit, kein reines Bot-Problem mehr). Diese Untergrenze dokumentiert
       // den aktuell erreichten Stand; wird bewusst nur erhöht, nie implizit
@@ -161,8 +158,19 @@ void main() {
       // ~2000 sinnlose Klicks pro Stage auf den dauerhaft sichtbaren Button).
       final optimalReached = optimal.where((r) => r.reachedGoal).length;
       final normalReached = normal.where((r) => r.reachedGoal).length;
-      const int minOptimalStages = 33;
-      const int minNormalStages = 33;
+      //
+      // 33->34: neue Stage 29 ("Fast eine Weltkirche", 320 -> 640 Mio.) schließt
+      // den einzigen Vierfach-Sprung der Leiter. Gleichzeitig gehört das
+      // Wachstum jetzt zur Stage: vorher kamen ab Stage 12 77-100 % der neuen
+      // Mitglieder aus einer Automatisierung der Stage 4 ("Leiter-Mentoring",
+      // 0,6 % -> 0,1 %), die eigenen Aufgaben waren bedeutungslos. Jede Stage
+      // ab 8 hat nun EINE Wachstumsaufgabe, deren Ertrag mit der
+      // Mitgliederzahl skaliert und die beim Weitergehen übergeben wird
+      // (Stage.handedOverTasks). Dazu zwei Messfehler im Simulator behoben:
+      // wiederkehrende Krisen hatten nach dem ersten Lösen keine Frist mehr,
+      // und der Bot stellte wegen der harmlosen Gehalts-Frist nie FSJler ein.
+      const int minOptimalStages = 34;
+      const int minNormalStages = 34;
 
       expect(optimalReached, greaterThanOrEqualTo(minOptimalStages),
           reason: "Optimal-Lauf erreicht nur $optimalReached Stages (erwartet mind. "
@@ -172,88 +180,4 @@ void main() {
               "$minNormalStages) - Regression?\n${failures.join("\n")}");
     });
   });
-}
-
-/// Ergebnis einer einzelnen Stage innerhalb eines durchgängigen Laufs -
-/// Zeit/Klicks als DELTA seit Betreten der Stage, nicht kumulativ.
-class _StageDelta {
-  final bool reachedGoal;
-  final double durationMs;
-  final int clicks;
-  final double finalMember;
-  final String? deadlockReason;
-
-  _StageDelta({
-    required this.reachedGoal,
-    required this.durationMs,
-    required this.clicks,
-    required this.finalMember,
-    this.deadlockReason,
-  });
-
-  @override
-  String toString() {
-    final min = (durationMs / 60000).toStringAsFixed(1);
-    return reachedGoal
-        ? "OK: $clicks Klicks, $min virt. Min, Member=${finalMember.toStringAsFixed(1)}"
-        : "DEADLOCK nach $clicks Klicks / $min virt. Min: $deadlockReason";
-  }
-}
-
-/// Spielt einen kompletten, zusammenhängenden Durchlauf von Stage 0 bis zur
-/// letzten Stage (oder bis zum ersten echten Deadlock) und gibt die
-/// Pro-Stage-Deltas zurück. Bricht bei einem Deadlock ab, weil eine spätere
-/// Stage ohne den Fortschritt der vorherigen ohnehin nicht aussagekräftig
-/// getestet werden kann.
-List<_StageDelta> _runContinuousPlaythrough({
-  required bool includeRandomEvents,
-  required Random? random,
-}) {
-  Game.mInstance = null;
-  final game = Game.getInstance();
-  game.isLoading = true;
-  Game.tasks.clear();
-  game.completedOnceTasks.clear();
-  // allStages-Objekte sind statische Singletons (siehe initStage()) und
-  // werden vom Normal- UND vom Optimal-Lauf geteilt - ohne Reset erbte der
-  // zweite Lauf den Ausbaustand (AutoExecuteModifier.activationCount) des
-  // ersten.
-  game.resetAllAutomations();
-  game.initRes(); // echter Spielstart: Faith 100, Money 20, Time 24, Member 2, Wisdom 10, Member.max 20
-
-  final sim = GameSimulator(game, random: random);
-  final policy = SmartPolicy(handleCrises: includeRandomEvents);
-  final thresholds = levels.keys.toList();
-
-  final results = <_StageDelta>[];
-  double prevMs = 0;
-  int prevClicks = 0;
-
-  for (int stageIndex = 0; stageIndex < allStages.length; stageIndex++) {
-    final stage = allStages[stageIndex];
-    game.allTasks = stage.allTasks;
-
-    final result = sim.runStage(
-      stageIndex: stageIndex,
-      activeTaskNames: stage.activeTasks,
-      randomTaskNames: stage.randomTasks,
-      memberThreshold: thresholds[stageIndex].toDouble(),
-      decide: policy.call,
-      includeRandomEvents: includeRandomEvents,
-    );
-
-    results.add(_StageDelta(
-      reachedGoal: result.reachedGoal,
-      durationMs: result.durationMs - prevMs,
-      clicks: result.clicks - prevClicks,
-      finalMember: result.finalMember,
-      deadlockReason: result.deadlockReason,
-    ));
-    prevMs = result.durationMs;
-    prevClicks = result.clicks;
-
-    if (!result.reachedGoal) break; // spätere Stages ohne diesen Fortschritt nicht aussagekräftig
-  }
-
-  return results;
 }

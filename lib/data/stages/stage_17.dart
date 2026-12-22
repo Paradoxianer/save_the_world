@@ -22,9 +22,14 @@ final Stage stage17 = Stage(
     "Schlafen",
     "Lehrmaterial für die nächste Generation entwickeln",
     "Ein weltweites Ältestenkonzil einberufen",
-    "Bibelschulen zur Theologischen Fakultät umbauen"
+    "Bibelschulen zur Theologischen Fakultät umbauen",
+    "Absolventen in die Regionen aussenden",
   ],
   randomTasks: ["Lehrstreit gefährdet die Einheit (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Neue Gläubige in Gemeinden verwurzeln",
+    "Gemeindegründungswellen durchs Netzwerk anstoßen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -32,6 +37,15 @@ final Stage stage17 = Stage(
     baseSleep,
     collectMoney,
     holySpiritWorking,
+    Task(
+      name: "Absolventen in die Regionen aussenden",
+      description: "Zwei Jahre lehrte Paulus in der Schule des Tyrannus, \"sodass alle, die in der Provinz Asien "
+          "wohnten, das Wort des Herrn hörten\" (Apostelgeschichte 19,10) - gesicherte Lehre wächst "
+          "erst, wenn die Absolventen hinausgehen.",
+      duration: 30000.0,
+      cost: [Time(value: 6.0), Money(value: 100000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01599)],
+    ),
     Task(
       name: "Lehrmaterial für die nächste Generation entwickeln",
       description: "BEFÄHIGUNG: Was in den Bibel-, Propheten- und Lobpreisschulen an Substanz gewachsen "

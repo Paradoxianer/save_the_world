@@ -23,15 +23,28 @@ final Stage stage11 = Stage(
     "Schlafen",
     "Anerkennung durch die Politik anhand der Bibel reflektieren",
     "Lobby-Arbeit aufbauen",
-    "Regionale Konferenz veranstalten"
+    "Regionale Konferenz veranstalten",
+    "Glaubenskurse für Suchende anbieten",
   ],
   randomTasks: ["Vereinnahmt von der Politik", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Kulturelle Anpassung",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
     basePrayer,
     baseSleep,
     holySpiritWorking,
+    Task(
+      name: "Glaubenskurse für Suchende anbieten",
+      description: "\"Nun verkündige ich euch, was ihr unwissend verehrt\" (Apostelgeschichte 17,23) - eure "
+          "Stimme macht Menschen neugierig, die noch nie eine Kirche betreten haben. Sie brauchen einen "
+          "Ort, an dem sie ohne Vorwissen fragen dürfen.",
+      duration: 30000.0,
+      cost: [Time(value: 6.0), Money(value: 2000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.018)],
+    ),
     Task(
       name: "Anerkennung durch die Politik anhand der Bibel reflektieren",
       description: "'Sie hatten die Ehre bei Menschen lieber als die Ehre bei Gott' (Johannes 12,43) - "
@@ -74,7 +87,7 @@ final Stage stage11 = Stage(
       description: "MEILENSTEIN: Ein Schlüssel-Event, das tausende Leiter zusammenbringt (Limit 10.000).",
       duration: 50000.0,
       isMilestone: true,
-      cost: [Money(value: 50000.0), Wisdom(value: 1000.0), Publicity(value: 500.0)],
+      cost: [Money(value: 50000.0), Wisdom(value: 600.0), Publicity(value: 500.0)],
       award: [Member(value: 1.0)],
       modifier: [
         SetMax(ressource: "Member", newMax: 10000.0),
@@ -98,7 +111,7 @@ final Stage stage11 = Stage(
       duration: 12000.0,
       timeToSolve: 100000.0,
       bypassReservationResources: {"Wisdom", "Faith"},
-      cost: [Wisdom(value: 400.0), Faith(value: 200.0)],
+      cost: [Wisdom(value: 100.0), Faith(value: 2000.0)],
       award: [Publicity(value: 100.0)],
       modifier: [
         MessageModifier(message: "UNABHÄNGIG GEBLIEBEN: Der Einfluss bleibt - aber nicht käuflich."),

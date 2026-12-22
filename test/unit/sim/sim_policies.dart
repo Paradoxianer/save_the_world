@@ -4,6 +4,7 @@ import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/gamewon.modifier.dart';
 import 'package:save_the_world_flutter_app/models/subtractres.model.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
+import 'package:save_the_world_flutter_app/models/task_activation.modifier.dart';
 
 import 'game_simulator.dart';
 
@@ -109,18 +110,35 @@ bool _netPositiveFor(Task t, String resName) {
   return awardAmt > costAmt;
 }
 
-/// True, wenn t bei Abschluss eine Krise (Aufgabe mit Frist) einblendet -
+/// True, wenn t bei Abschluss eine Krise (Aufgabe mit Frist, deren Verpassen
+/// etwas kostet) einblendet -
 /// z.B. Stage 16s Versuchung "Ich weiß es besser als der Stab", die die
 /// Dauerkrise "Ohne Rückhalt im Stab" nach sich zieht. Ein aufmerksamer
 /// Spieler liest die Warnung im Beschreibungstext und lässt die Finger
 /// davon; der Catch-all (PRIO 5) soll solche Fallen nicht blind auslösen,
-/// nur weil sie gerade billig sind (Time 4).
+/// nur weil sie gerade billig sind (Time 4). Eine Frist allein reicht nicht:
+/// "FSJler einstellen" zieht die Gehaltszahlung nach sich, deren Verpassen
+/// nur die Einstellung rückgängig macht - das ist kein Grund, auf den FSJler
+/// zu verzichten.
 bool _spawnsCrisis(Task t, List<Task> allTasks) {
   for (final m in t.myModifier.whereType<AddTask>()) {
-    if (allTasks.any((x) => x.name == m.nameOfTask && x.timeToSolve != double.infinity)) return true;
+    if (allTasks.any((x) =>
+        x.name == m.nameOfTask &&
+        x.timeToSolve != double.infinity &&
+        x.missed.any((y) => y is SubtractRes))) {
+      return true;
+    }
   }
   return false;
 }
+
+/// Folgekrise einer Versuchung: sie hält die gesunde Wachstumsaufgabe gesperrt
+/// und gibt sie erst nach Lösung oder Ablauf wieder frei.
+bool _isConsequence(Task t) => t.missed.any((m) => m is EnableTaskModifier);
+
+/// Umgang mit Versuchungen (schnelles Wachstum, das eine Folgekrise nach
+/// sich zieht) - siehe Stage 18/19/21.
+enum TemptationStyle { resist, giveInAndRepair, giveInAndIgnore }
 
 bool _respectsReservation(Task t, Set<String> reserved) {
   if (reserved.isEmpty) return true;
@@ -155,6 +173,76 @@ bool _startsAutomationDraining(Task t, Set<String> resourceNames) {
   return false;
 }
 
+/// Startet für [t] (noch nicht leistbar) die besten Erzeuger der fehlenden
+/// Ressourcen und gibt alles zurück, was dafür gerade knapp ist.
+Set<String> _gatherFor(GameSimulator sim, List<Task> idle, Task t) {
+  // Nicht leistbar: fehlende Ressourcen gezielt auffüllen statt zu warten.
+  // Alle für DIESES Ziel aktuell knappen Ressourcen auf einmal ermitteln -
+  // ein Erzeuger, der eine davon kostet, während er eine andere liefert,
+  // frisst sich selbst ins Bein (siehe Stage-11-Diagnose: "Gesellschaftliche
+  // Präsenz zeigen" ist netto positiv für Publicity, kostet aber 50 Wisdom -
+  // genau die Ressource, die für denselben Meilenstein ebenfalls knapp war
+  // und nie über ~250 hinauswuchs, weil sie ständig wieder in Publicity
+  // umgewandelt wurde).
+  final shortForGoal = <String>{};
+  for (final c in t.effectiveCost) {
+    final res = Game.ressources[c.name];
+    final floor = _softFloor[c.name] ?? res?.min ?? 0.0;
+    if (res == null || (res.value - c.value) < floor) shortForGoal.add(c.name);
+  }
+
+  for (final cost in t.effectiveCost) {
+    if (!shortForGoal.contains(cost.name)) continue;
+    // NUR echte Netto-Erzeuger dieser Ressource in Frage kommen lassen -
+    // sonst kann ein Task mit hohem Brutto-Award, aber noch höheren
+    // eigenen Kosten (z.B. "Offiziersarbeit koordinieren": kostet 100
+    // Wisdom, bringt nur 50 zurück) als "Erzeuger" gewählt werden und
+    // genau die Ressource weiter auffressen, die hier aufgebaut werden
+    // soll (siehe Stage-7-Diagnose: Wisdom pendelte ewig unter 500).
+    final generators = idle
+        .where((g) =>
+            g.award.any((a) => a.name == cost.name) &&
+            _netPositiveFor(g, cost.name) &&
+            !g.effectiveCost.any((gc) => gc.name != cost.name && shortForGoal.contains(gc.name)) &&
+            !_startsAutomationDraining(g, shortForGoal) &&
+            // Stage 16: "Ich weiß es besser als der Stab" ist der beste
+            // Money-"Erzeuger" (500k für Time 4) - und zieht die
+            // Dauerkrise "Ohne Rückhalt im Stab" samt Faith-Drain nach sich.
+            !_spawnsCrisis(g, sim.game.allTasks))
+        .toList()
+      ..sort((a, b) {
+        final va = a.award.firstWhere((x) => x.name == cost.name).value;
+        final vb = b.award.firstWhere((x) => x.name == cost.name).value;
+        return vb.compareTo(va);
+      });
+    bool started = false;
+    for (final g in generators) {
+      if (affordableWithSoftFloor(g)) {
+        sim.startTask(g);
+        started = true;
+        break;
+      }
+    }
+    // Keiner der Erzeuger war leistbar - meist weil eine WEITERE Ressource
+    // (typischerweise Time) gerade knapp ist. Auch die zusätzlich als knapp
+    // melden, sonst verhungert der Erzeuger selbst an genau dieser
+    // Ressource, weil PRIO 3/4/5 sie parallel für andere (oft geerbte
+    // WARTUNG-)Aufgaben verbrauchen, bevor der Erzeuger je an der Reihe war
+    // (siehe Stage-15-Diagnose: der beste Wisdom-Erzeuger scheiterte an
+    // Time, das dutzende geerbte Aufgaben aus früheren Stages jede Runde
+    // neu aufbrauchten).
+    if (!started && generators.isNotEmpty) {
+      final top = generators.first;
+      for (final gc in top.effectiveCost) {
+        final res = Game.ressources[gc.name];
+        final floor = _softFloor[gc.name] ?? res?.min ?? 0.0;
+        if (res == null || (res.value - gc.value) < floor) shortForGoal.add(gc.name);
+      }
+    }
+  }
+  return shortForGoal;
+}
+
 /// Versucht, den nächsten Schritt Richtung Ziel zu starten. Fehlt eine
 /// Kosten-Ressource, wird gezielt der beste (soft-floor-leistbare) Erzeuger
 /// dieser Ressource gestartet, statt einfach abzuwarten.
@@ -173,71 +261,7 @@ Set<String> _pursueGoal(GameSimulator sim, List<Task> idle, String goalName, Map
       sim.startTask(t);
       continue;
     }
-    // Nicht leistbar: fehlende Ressourcen gezielt auffüllen statt zu warten.
-    // Alle für DIESES Ziel aktuell knappen Ressourcen auf einmal ermitteln -
-    // ein Erzeuger, der eine davon kostet, während er eine andere liefert,
-    // frisst sich selbst ins Bein (siehe Stage-11-Diagnose: "Gesellschaftliche
-    // Präsenz zeigen" ist netto positiv für Publicity, kostet aber 50 Wisdom -
-    // genau die Ressource, die für denselben Meilenstein ebenfalls knapp war
-    // und nie über ~250 hinauswuchs, weil sie ständig wieder in Publicity
-    // umgewandelt wurde).
-    final shortForGoal = <String>{};
-    for (final c in t.effectiveCost) {
-      final res = Game.ressources[c.name];
-      final floor = _softFloor[c.name] ?? res?.min ?? 0.0;
-      if (res == null || (res.value - c.value) < floor) shortForGoal.add(c.name);
-    }
-
-    for (final cost in t.effectiveCost) {
-      if (!shortForGoal.contains(cost.name)) continue;
-      // NUR echte Netto-Erzeuger dieser Ressource in Frage kommen lassen -
-      // sonst kann ein Task mit hohem Brutto-Award, aber noch höheren
-      // eigenen Kosten (z.B. "Offiziersarbeit koordinieren": kostet 100
-      // Wisdom, bringt nur 50 zurück) als "Erzeuger" gewählt werden und
-      // genau die Ressource weiter auffressen, die hier aufgebaut werden
-      // soll (siehe Stage-7-Diagnose: Wisdom pendelte ewig unter 500).
-      final generators = idle
-          .where((g) =>
-              g.award.any((a) => a.name == cost.name) &&
-              _netPositiveFor(g, cost.name) &&
-              !g.effectiveCost.any((gc) => gc.name != cost.name && shortForGoal.contains(gc.name)) &&
-              !_startsAutomationDraining(g, shortForGoal) &&
-              // Stage 16: "Ich weiß es besser als der Stab" ist der beste
-              // Money-"Erzeuger" (500k für Time 4) - und zieht die
-              // Dauerkrise "Ohne Rückhalt im Stab" samt Faith-Drain nach sich.
-              !_spawnsCrisis(g, sim.game.allTasks))
-          .toList()
-        ..sort((a, b) {
-          final va = a.award.firstWhere((x) => x.name == cost.name).value;
-          final vb = b.award.firstWhere((x) => x.name == cost.name).value;
-          return vb.compareTo(va);
-        });
-      bool started = false;
-      for (final g in generators) {
-        if (affordableWithSoftFloor(g)) {
-          sim.startTask(g);
-          started = true;
-          break;
-        }
-      }
-      // Keiner der Erzeuger war leistbar - meist weil eine WEITERE Ressource
-      // (typischerweise Time) gerade knapp ist. Auch die zusätzlich als knapp
-      // melden, sonst verhungert der Erzeuger selbst an genau dieser
-      // Ressource, weil PRIO 3/4/5 sie parallel für andere (oft geerbte
-      // WARTUNG-)Aufgaben verbrauchen, bevor der Erzeuger je an der Reihe war
-      // (siehe Stage-15-Diagnose: der beste Wisdom-Erzeuger scheiterte an
-      // Time, das dutzende geerbte Aufgaben aus früheren Stages jede Runde
-      // neu aufbrauchten).
-      if (!started && generators.isNotEmpty) {
-        final top = generators.first;
-        for (final gc in top.effectiveCost) {
-          final res = Game.ressources[gc.name];
-          final floor = _softFloor[gc.name] ?? res?.min ?? 0.0;
-          if (res == null || (res.value - gc.value) < floor) shortForGoal.add(gc.name);
-        }
-      }
-    }
-    return shortForGoal;
+    return _gatherFor(sim, idle, t);
   }
   return {};
 }
@@ -269,7 +293,9 @@ class SmartPolicy {
   /// laufen wegen includeRandomEvents:false ohnehin keine Krisen).
   final bool handleCrises;
 
-  SmartPolicy({this.handleCrises = true});
+  final TemptationStyle temptations;
+
+  SmartPolicy({this.handleCrises = true, this.temptations = TemptationStyle.resist});
 
   Map<String, List<String>> _graphFor(GameSimulator sim) {
     if (!identical(_cachedGraphFor, sim.game.allTasks)) {
@@ -336,8 +362,8 @@ class SmartPolicy {
     // UND ohne die für den Meilenstein reservierten Ressourcen anzugreifen
     // (_respectsReservation macht für explizit als Task.bypassReservation
     // markierte Aufgaben eine bewusste Ausnahme - siehe Feldkommentar dort).
-    // Für offene, noch nicht bezahlbare Krisen spart der Bot wie ein Spieler:
-    // deren fehlende Ressourcen sind für PRIO 4/5 tabu. Ohne das gab er jede
+    // Für offene, noch nicht bezahlbare Krisen sammelt und spart der Bot wie
+    // ein Spieler: deren fehlende Ressourcen sind für PRIO 4/5 tabu. Ohne das gab er jede
     // kleine Weisheits-Portion sofort für billige geerbte Aufgaben aus, und
     // Krisen mit 150-200 Weisheit liefen hundertfach ab (Stage-10-Diagnose:
     // 430 verpasste Krisen, Mitglieder 1.800 -> 8). Verdeckt wurde das bis
@@ -345,21 +371,21 @@ class SmartPolicy {
     final saveFor = {...reserved};
     if (handleCrises) {
       for (final t in idle.where((x) => x.timeToSolve != double.infinity)) {
-        if (_respectsReservation(t, reserved) && affordableWithSoftFloor(t)) {
+        if (temptations == TemptationStyle.giveInAndIgnore && _isConsequence(t)) continue;
+        if (!affordableWithSoftFloor(t)) {
+          saveFor.addAll(_gatherFor(sim, idle, t));
+        } else if (_respectsReservation(t, reserved)) {
           sim.startTask(t);
-        } else {
-          for (final c in t.effectiveCost) {
-            final res = Game.ressources[c.name];
-            final floor = _softFloor[c.name] ?? res?.min ?? 0.0;
-            if (res == null || (res.value - c.value) < floor) saveFor.add(c.name);
-          }
         }
       }
     }
 
     // PRIO 4: Mitgliederwachstum, falls noch nicht am Limit.
     if (!atMemberCap) {
-      final growth = idle.where((t) => t.award.any((a) => a.name == "Member")).toList()
+      final growth = idle
+          .where((t) => t.award.any((a) => a.name == "Member"))
+          .where((t) => temptations != TemptationStyle.resist || !_spawnsCrisis(t, sim.game.allTasks))
+          .toList()
         ..sort((a, b) {
           final ma = a.award.where((x) => x.name == "Member").fold(0.0, (p, x) => p + x.value);
           final mb = b.award.where((x) => x.name == "Member").fold(0.0, (p, x) => p + x.value);

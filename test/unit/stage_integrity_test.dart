@@ -102,9 +102,28 @@ void main() {
           }
         }
 
-        // 3. Alle Chain-Verweise müssen in DIESER Stage auflösbar sein
+        // 3. Alle Chain-Verweise müssen in DIESER Stage auflösbar sein.
+        // Ausnahme RemoveTask und handedOverTasks: sie wirken auf die gerade
+        // sichtbaren Aufgaben, also auch auf mitgenommene aus früheren Stages.
+        final Set<String> knownSoFar = {
+          for (final s in allStages.take(stage.level + 1))
+            for (final t in s.allTasks) t.name,
+        };
+        for (final name in stage.handedOverTasks) {
+          if (!knownSoFar.contains(name)) {
+            errors.add("handedOverTasks verweist auf unbekannten Task: '$name'");
+          }
+          if (stage.activeTasks.contains(name)) {
+            errors.add("'$name' wird übergeben UND ist hier aktiv.");
+          }
+        }
         for (final t in stage.allTasks) {
-          for (final ref in referencedTasks(allModifiers(t))) {
+          for (final m in allModifiers(t).whereType<RemoveTask>()) {
+            if (!knownSoFar.contains(m.nameOfTask)) {
+              errors.add("Task '${t.name}' entfernt unbekannten Task '${m.nameOfTask}'");
+            }
+          }
+          for (final ref in referencedTasks(allModifiers(t).where((m) => m is! RemoveTask).toList())) {
             if (!taskNames.contains(ref)) {
               errors.add(
                   "Task '${t.name}' verweist auf '$ref' - existiert nicht in "

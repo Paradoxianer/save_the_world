@@ -10,7 +10,7 @@ Früher galt: Wenn Task A per `AddTask` einen Gatekeeper einblendet, dann
 blendet A ihn bei *jedem* Abschluss wieder ein — auch nachdem der Gatekeeper
 längst erledigt ist. Der einzige Ausweg war, Task A nach dem ersten Durchlauf
 durch eine Kopie ohne `AddTask` zu ersetzen (siehe das
-`Bibellesen` → `Stille Zeit`-Muster in Stage 0). Das skaliert nicht über 33
+`Bibellesen` → `Stille Zeit`-Muster in Stage 0). Das skaliert nicht über 34
 Stages.
 
 **Die Lösung ist das `once`-Flag am Task:**
@@ -93,5 +93,17 @@ abarbeiten. Erst danach ins Balancing gehen (`architect_balancing_bot_test`).
   der Spieler mehrere Durchläufe der Basis-/Chain-Tasks braucht.
 - Awards der Wartungs-Tasks etwas über den Kosten halten (positiver Loop),
   Krisen als Ressourcen-Senke dagegenhalten.
-- `duration`/`timeToSolve` skalieren mit der Stage-Größe (vgl. Stage 29:
+- `duration`/`timeToSolve` skalieren mit der Stage-Größe (vgl. Stage 30:
   Minuten statt Sekunden).
+- **Eine Wachstumsaufgabe pro Stage (ab Stage 8).** Ihr Ertrag ist ein Anteil
+  der aktuellen Mitglieder (`multiplierResourceName: "Member"`), sie bleibt
+  dadurch bei jeder Größe spürbar. Der Vorgänger gehört in `handedOverTasks`
+  der neuen Stage, sonst addieren sich die Prozente. Anhaltspunkt für 30 s
+  Dauer und Zielzeit `T` (Minuten):
+  `Anteil ≈ (ln(Ziel/Start) / T − 0,003) × 0,6`, danach mit dem Bot messen.
+- **Wiederkehrende Krisen nicht mit der Ressource bezahlen, auf die der
+  Meilenstein spart** - sonst frisst das Lösen den Fortschritt auf (so
+  geschehen in Stage 11, 12 und 16).
+- **Versuchungen** (schnelles Wachstum mit Folgen): Zulauf sofort, die gesunde
+  Wachstumsaufgabe per `DisableTaskModifier` sperren und eine Folgekrise
+  einblenden, die sie beim Lösen *und* beim Verpassen wieder freigibt.

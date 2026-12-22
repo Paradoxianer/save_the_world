@@ -21,15 +21,28 @@ final Stage stage27 = Stage(
   activeTasks: [ "Bibellesen", "Beten",
     "Schlafen",
     "Globales Stiftungsvermögen aufbauen",
-    "Sich an die ursprüngliche Berufung erinnern"
+    "Sich an die ursprüngliche Berufung erinnern",
+    "Stiftungsmittel für Mission an der Basis freigeben",
   ],
   randomTasks: ["Die Stiftung wird zum Selbstzweck (Krise)", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Gemeinsam für das Evangelium einstehen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
     basePrayer,
     baseSleep,
     holySpiritWorking,
+    Task(
+      name: "Stiftungsmittel für Mission an der Basis freigeben",
+      description: "\"... dass sie Gutes tun, reich werden an guten Werken, gerne geben\" (1. Timotheus 6,18) - "
+          "Kapital, das nur erhalten wird, bewegt nichts. Freigegeben an die Gemeinden vor Ort, wird es "
+          "wieder zu Mission.",
+      duration: 30000.0,
+      cost: [Time(value: 8.0), Money(value: 10000000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00788)],
+    ),
     Task(
       name: "Globales Stiftungsvermögen aufbauen",
       description: "BEFÄHIGUNG: Kapital für ein dauerhaftes Fundament sammeln - aus vielen kleinen und "

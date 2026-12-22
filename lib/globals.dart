@@ -45,6 +45,7 @@ final Map<int, String> levels = {
   80000000: "Denomination Level 1",
   160000000: "Denomination Level 2",
   320000000: "Denomination Level 3",
+  640000000: "Fast eine Weltkirche",
   1280000000: "Weltkirche Level 1",
   2560000000: "Weltkirche Level 2",
   5120000000: "Weltkirche Level 3",

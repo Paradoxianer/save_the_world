@@ -12,6 +12,7 @@ import 'package:save_the_world_flutter_app/models/stage.model.dart';
 import 'package:save_the_world_flutter_app/models/setmax.model.dart';
 import 'package:save_the_world_flutter_app/models/subtractres.model.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
+import 'package:save_the_world_flutter_app/models/task_activation.modifier.dart';
 import 'package:save_the_world_flutter_app/models/time.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/wisdome.ressource.model.dart';
 
@@ -23,15 +24,28 @@ final Stage stage21 = Stage(
     "Schlafen",
     "Prophetische Distanz bewahren",
     "Diplomatische Kanäle öffnen",
-    "Internationale Allianz gründen"
+    "Internationale Allianz gründen",
+    "Für die Regierenden beten",
   ],
   randomTasks: ["Innere Integrität prüfen", "Der Heilige Geist möchte wirken"],
+  handedOverTasks: [
+    "Erfahrene Leiter zwischen Netzwerken teilen",
+  ],
   allTasks: [
     ...fsjQuestline,
     baseBible,
     basePrayer,
     baseSleep,
     holySpiritWorking,
+    Task(
+      name: "Für die Regierenden beten",
+      description: "\"Bitte, Gebet, Fürbitte ... für die Könige und für alle Obrigkeit\" (1. Timotheus 2,1-2) - "
+          "Türen für das Evangelium öffnest du nicht zuerst am Verhandlungstisch, sondern vor Gott, der "
+          "will, \"dass alle Menschen gerettet werden\" (Vers 4).",
+      duration: 30000.0,
+      cost: [Time(value: 8.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01153), Faith(value: 300.0)],
+    ),
     Task(
       name: "Prophetische Distanz bewahren",
       description: "WARTUNG: \"Wieder führte ihn der Teufel... und zeigte ihm alle Reiche der Welt\" "
@@ -59,10 +73,38 @@ final Stage stage21 = Stage(
           "Reiches Gottes. Der Einfluss wächst spürbar, geistliche Tiefe nicht von selbst mit.",
       duration: 70000.0,
       cost: [Money(value: 2000000.0), Publicity(value: 10000.0), Time(value: 12.0)],
-      award: [Member(value: 1.0), Publicity(value: 5000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.04), Publicity(value: 5000.0)],
+      // VERSUCHUNG: schnelles Wachstum, das später eingeholt werden muss. Die
+      // gesunde Wachstumsaufgabe ruht, bis die Folgekrise gelöst oder
+      // verstrichen ist - sonst ließe sich beides einfach parallel klicken.
       modifier: [
+        MessageModifier(message: "ANSEHEN: Die Mächtigen schmücken sich mit euch, und viele wollen dabei sein."),
+        DisableTaskModifier(taskName: "Für die Regierenden beten"),
+        RemoveTask(task: "Weltweiten Friedensgipfel ausrichten"),
+        AddTask(task: "Auf Fürsten verlassen (Krise)"),
+      ],
+    ),
+    Task(
+      name: "Auf Fürsten verlassen (Krise)",
+      description: "FOLGE-KRISE: \"Verlasst euch nicht auf Fürsten; sie sind Menschen, die können ja nicht helfen\" "
+          "(Psalm 146,3) - der Platz am Tisch der Mächtigen hat Menschen angezogen, die Einfluss suchen. "
+          "Kehr um zu dem, dem du eigentlich dienst.",
+      duration: 45000.0,
+      timeToSolve: 90000.0,
+      cost: [Time(value: 10.0), Faith(value: 1.0, multiplierResourceName: "Faith", multiplierValue: 0.1)],
+      modifier: [
+        MessageModifier(message: "UMGEKEHRT: Ihr dient wieder dem König, nicht den Königen."),
+        EnableTaskModifier(taskName: "Für die Regierenden beten"),
+        RemoveTask(task: "Auf Fürsten verlassen (Krise)"),
         AddTask(task: "Diplomatische Kanäle öffnen"),
-      ]
+      ],
+      missed: [
+        SubtractRes(ressources: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.04)]),
+        MessageModifier(message: "FALLENGELASSEN: Der Wind dreht, und mit der Gunst der Mächtigen gehen die, die sie suchten."),
+        EnableTaskModifier(taskName: "Für die Regierenden beten"),
+        RemoveTask(task: "Auf Fürsten verlassen (Krise)"),
+        AddTask(task: "Diplomatische Kanäle öffnen"),
+      ],
     ),
     Task(
       name: "Internationale Allianz gründen",
