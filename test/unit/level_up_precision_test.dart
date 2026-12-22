@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:save_the_world_flutter_app/globals.dart';
 import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/member.ressource.model.dart';
 
@@ -59,6 +60,27 @@ void main() {
     test('Exakt 21.0 löst den Stufenaufstieg aus', () {
       Game.ressources[Member().name]?.setValue(21.0);
       expect(game.stage, greaterThan(0));
+    });
+  });
+
+  group('Stufenaufstieg nach einem Neustart', () {
+    late Game game;
+
+    setUp(() {
+      Game.mInstance = null;
+      game = Game.getInstance();
+    });
+
+    test('funktioniert nach "Neues Spiel"', () {
+      game.resetGame();
+      Game.ressources[Member().name]!.setValue(21.0);
+      expect(game.stage, 1);
+    });
+
+    test('funktioniert nach dem Sprung in eine andere Stage', () {
+      game.jumpToStage(5);
+      Game.ressources[Member().name]!.setValue(levels.keys.elementAt(5) + 1.0);
+      expect(game.stage, 6);
     });
   });
 }

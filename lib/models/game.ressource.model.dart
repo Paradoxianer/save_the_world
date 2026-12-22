@@ -141,7 +141,6 @@ class Game {
     randCalled = const Duration(seconds: 0);
     
     initStage(this.stage);
-    ressources[Member().name]?.addListener(levelListener);
     loadState();
     
     resumeStageTimer();
@@ -186,6 +185,9 @@ class Game {
   int get stageClicks => _stageClicks;
 
   void initRes() {
+    // Der Stufenaufstieg hängt am Mitglieder-Objekt, das hier ersetzt wird -
+    // ohne Umhängen käme man nach "Neues Spiel" nie aus Stage 0 heraus.
+    ressources[Member().name]?.removeListener(levelListener);
     ressources[Faith().name] = Faith(value: 100.0);
     ressources[Money().name] = Money(value: 20.0);
     ressources[Time().name] = Time(value: 24.0);
@@ -196,6 +198,7 @@ class Game {
     
     ressources[Member().name]?.max = 20.0;
     ressources[Member().name]?.min = 0.0;
+    ressources[Member().name]?.addListener(levelListener);
   }
 
   /// Löst den einmaligen Win-Screen aus (siehe GameWonModifier). Feuert
