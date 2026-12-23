@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:save_the_world_flutter_app/about.dart';
 import 'package:save_the_world_flutter_app/controller/onboarding_controller.dart';
 import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
+import 'package:save_the_world_flutter_app/stages.dart';
 import 'package:save_the_world_flutter_app/widgets/celebration_dialog.dart';
 import 'package:save_the_world_flutter_app/widgets/epilogue_screen.dart';
 import 'package:save_the_world_flutter_app/widgets/level.list.dart';
@@ -150,7 +151,8 @@ class _HomeState extends State<Home> {
             context, 
             game.stage, 
             duration: game.lastStageDuration, 
-            clicks: game.lastStageClicks
+            clicks: game.lastStageClicks,
+            handoverMessage: allStages[game.stage].retirementMessage,
           );
         }
       });

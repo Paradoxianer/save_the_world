@@ -25,6 +25,9 @@ final Stage stage8 = Stage(
     "Ein großer Spender springt ab",
     "Der Heilige Geist möchte wirken",
   ],
+  retiresTasksBefore: 5,
+  retirementMessage: "Hausbesuche und Wohnzimmer-Gottesdienste übernehmen jetzt deine Hauskreisleiter. Du "
+      "musst nicht mehr überall selbst sein.",
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -38,7 +41,7 @@ final Stage stage8 = Stage(
           "trägt, statt vieler einzelner Gemeinden unter einem Dach.",
       duration: 15000.0,
       cost: [Time(value: 4.0), Faith(value: 300.0)],
-      award: [Faith(value: 500.0), Publicity(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.002)],
+      award: [Faith(value: 500.0), Publicity(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00709)],
       modifier: [AddTask(task: "Filialnetzwerk unter einer Vision vereinen")],
     ),
     Task(

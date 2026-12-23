@@ -43,7 +43,7 @@ final Stage stage13 = Stage(
           "euch hängen, sondern an Christus.",
       duration: 30000.0,
       cost: [Time(value: 6.0), Money(value: 10000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0249)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0201)],
     ),
     Task(
       name: "DNA-Transfer Workshop",

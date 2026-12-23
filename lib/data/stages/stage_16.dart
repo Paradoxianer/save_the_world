@@ -174,7 +174,7 @@ final Stage stage16 = Stage(
           "Regionen, getragen von der ganzen Struktur statt von Einzelnen.",
       duration: 20000.0,
       cost: [Time(value: 6.0), Money(value: 100000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01629)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0144)],
     ),
     Task(
       name: "Spannungen zwischen Kontinental-Leitern (Krise)",

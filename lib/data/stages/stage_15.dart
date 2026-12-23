@@ -50,7 +50,7 @@ final Stage stage15 = Stage(
           "braucht Menschen, die mit ihm weitergehen.",
       duration: 30000.0,
       cost: [Time(value: 6.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01955), Faith(value: 100.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0155), Faith(value: 100.0)],
     ),
     Task(
       name: "Weltweite Kampagne planen",

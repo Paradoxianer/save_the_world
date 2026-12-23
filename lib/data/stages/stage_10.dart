@@ -68,7 +68,7 @@ final Stage stage10 = Stage(
           "ohne echte Anpassung bleibt die Botschaft fremd oder verwässert unterwegs.",
       duration: 20000.0,
       cost: [Time(value: 8.0), Money(value: 5000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.015), Faith(value: 100.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0143), Faith(value: 100.0)],
     ),
     Task(
       name: "Ausbildung international multiplizieren",

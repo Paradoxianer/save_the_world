@@ -44,7 +44,7 @@ final Stage stage21 = Stage(
           "will, \"dass alle Menschen gerettet werden\" (Vers 4).",
       duration: 30000.0,
       cost: [Time(value: 8.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01153), Faith(value: 300.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00989), Faith(value: 300.0)],
     ),
     Task(
       name: "Prophetische Distanz bewahren",

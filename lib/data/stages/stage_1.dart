@@ -81,7 +81,13 @@ final Stage stage1 = Stage(
       description: "Regelmäßige Gottesdienste sind das Herzstück der wachsenden Gemeinde.",
       duration: 8000.0,
       cost: [Time(value: 4.0), Faith(value: 15.0)],
-      award: [Member(value: 1.0), Money(value: 10.0,multiplierResourceName: "Member", multiplierValue: 0.1)],
+      award: [
+        Member(value: 1.0),
+        Money(value: 10.0,multiplierResourceName: "Member", multiplierValue: 0.1),
+        // Bleibt als Kernaufgabe das ganze Spiel über die Glaubensquelle,
+        // deshalb wächst der Ertrag mit der Gemeinde.
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.1),
+      ],
       modifier: [
          MessageModifier(message: "KOLLEKTE: Die Gemeinde gibt großzügig. Nutze das Geld für wichtige Upgrades!"),
       ]

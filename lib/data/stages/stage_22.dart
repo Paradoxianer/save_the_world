@@ -42,7 +42,7 @@ final Stage stage22 = Stage(
           "dort, wo er herkommt.",
       duration: 30000.0,
       cost: [Time(value: 8.0), Money(value: 500000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00551)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00468)],
     ),
     Task(
       name: "Interkontinentale Projekte koordinieren",

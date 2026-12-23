@@ -31,6 +31,8 @@ final Stage stage26 = Stage(
   handedOverTasks: [
     "Wie Sauerteig die Welt durchdringen",
   ],
+  retiresTasksBefore: 23,
+  retirementMessage: "Allianzen und Bildungsfonds führen jetzt Menschen, denen du vertraust.",
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -45,7 +47,7 @@ final Stage stage26 = Stage(
           "hört die Welt nicht mehr viele Stimmen, sondern eine Botschaft.",
       duration: 30000.0,
       cost: [Time(value: 8.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00834), Faith(value: 2000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00667), Faith(value: 2000.0)],
     ),
     Task(
       name: "Weltweites Gebet für Einheit",

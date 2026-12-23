@@ -46,7 +46,7 @@ final Stage stage19 = Stage(
           "einen echten Tisch in der Nähe.",
       duration: 30000.0,
       cost: [Time(value: 8.0), Publicity(value: 1000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00709)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00607)],
     ),
     Task(
       name: "Das Feuer am Brennen halten",

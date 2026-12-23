@@ -11,6 +11,19 @@ import 'package:save_the_world_flutter_app/models/task.model.dart';
 import 'package:save_the_world_flutter_app/models/time.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/wisdome.ressource.model.dart';
 
+/// Kernaufgaben gehen nie in den Ruhestand (siehe Stage.retiresTasksBefore):
+/// Schlafen, Beten, Bibellesen und Gottesdienst gehören zu jedem Leiter, egal
+/// wie groß die Bewegung ist.
+const Set<String> coreTaskNames = {
+  "Schlafen",
+  "Freizeit",
+  "Vom Burnout erholen",
+  "Bibellesen",
+  "Beten",
+  "Kollekte",
+  "Gottesdienst feiern",
+};
+
 // --- BASIS TASKS ---
 final Task baseSleep = Task(
   name: "Schlafen",

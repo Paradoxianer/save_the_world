@@ -30,6 +30,9 @@ final Stage stage11 = Stage(
   handedOverTasks: [
     "Kulturelle Anpassung",
   ],
+  retiresTasksBefore: 8,
+  retirementMessage: "Um den Alltag der Gemeinden kümmern sich jetzt die Pastoren vor Ort. Sie kennen ihre "
+      "Leute besser als du.",
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -43,7 +46,7 @@ final Stage stage11 = Stage(
           "Ort, an dem sie ohne Vorwissen fragen dürfen.",
       duration: 30000.0,
       cost: [Time(value: 6.0), Money(value: 2000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.018)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0174)],
     ),
     Task(
       name: "Anerkennung durch die Politik anhand der Bibel reflektieren",

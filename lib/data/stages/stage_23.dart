@@ -31,6 +31,8 @@ final Stage stage23 = Stage(
   handedOverTasks: [
     "Stipendiaten als Gemeindegründer aussenden",
   ],
+  retiresTasksBefore: 20,
+  retirementMessage: "Fakultät, Hilfswerk und Medienhaus stehen jetzt auf eigenen Beinen.",
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -45,7 +47,7 @@ final Stage stage23 = Stage(
           "Aufgabe ist es, sie dafür zuzurüsten.",
       duration: 30000.0,
       cost: [Time(value: 8.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00308), Faith(value: 500.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00252), Faith(value: 500.0)],
     ),
     Task(
       name: "Globales Mentoring-Netzwerk",

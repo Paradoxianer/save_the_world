@@ -44,7 +44,7 @@ final Stage stage12 = Stage(
           "nicht als ferne Zentrale, sondern als Menschen, die vor Ort wirklich präsent sind.",
       duration: 30000.0,
       cost: [Time(value: 6.0), Money(value: 20000.0)],
-      award: [Wisdom(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.03)],
+      award: [Wisdom(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0267)],
       modifier: [
         MessageModifier(message: "STRUKTUR: Regionalleiter tragen jetzt Verantwortung vor Ort."),
         AddTask(task: "Ein Netzwerk aus Regionalleitern etablieren"),

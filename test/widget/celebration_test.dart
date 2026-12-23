@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:save_the_world_flutter_app/stages.dart';
 import 'package:save_the_world_flutter_app/widgets/celebration_dialog.dart';
 
 void main() {
@@ -30,5 +31,34 @@ void main() {
 
     // Verify Button
     expect(find.text('WEITER DIENEN'), findsOneWidget);
+
+    // Ohne Wechsel der Größenordnung wird nichts abgegeben
+    expect(find.text('ABGEGEBEN'), findsNothing);
+  });
+
+  testWidgets('erklärt ohne Überlauf auf kleinen Handys, wer die alten Aufgaben übernimmt', (tester) async {
+    // Kleinstes übliches Handy
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(360, 640);
+    addTearDown(tester.view.reset);
+
+    for (int i = 0; i < allStages.length; i++) {
+      final message = allStages[i].retirementMessage;
+      if (message == null) continue;
+      await tester.pumpWidget(MaterialApp(
+        home: CelebrationDialog(
+          key: ValueKey(i),
+          stage: i,
+          duration: const Duration(minutes: 38, seconds: 30),
+          clicks: 2450,
+          handoverMessage: message,
+        ),
+      ));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(tester.takeException(), isNull, reason: 'Stage $i');
+      expect(find.text('ABGEGEBEN'), findsOneWidget, reason: 'Stage $i');
+      expect(find.text(message), findsOneWidget, reason: 'Stage $i');
+    }
   });
 }

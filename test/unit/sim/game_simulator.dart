@@ -64,23 +64,28 @@ class GameSimulator {
   Map<String, int> startsByTask = {};
   Map<String, int> missesByTask = {};
 
-  /// Mitglieder-Veränderung nach Quelle: "task:", "auto:", "miss:", "cost:".
-  Map<String, double> memberDeltaBySource = {};
+  /// Veränderung je Ressource nach Quelle: "task:", "auto:", "miss:", "cost:".
+  Map<String, Map<String, double>> deltaByResource = {};
+  Map<String, double> get memberDeltaBySource => deltaByResource["Member"] ?? {};
   double? milestoneAtMs;
   final Map<AutoExecuteModifier, String> _automationOwner = {};
 
-  double get _member => Game.ressources["Member"]?.value ?? 0.0;
+  Map<String, double> _snapshot() => Game.ressources.map((name, r) => MapEntry(name, r.value));
 
-  void _recordMember(String source, double before) {
-    final delta = _member - before;
-    if (delta != 0) memberDeltaBySource[source] = (memberDeltaBySource[source] ?? 0) + delta;
+  void _record(String source, Map<String, double> before) {
+    Game.ressources.forEach((name, r) {
+      final delta = r.value - (before[name] ?? 0.0);
+      if (delta == 0) return;
+      final sources = deltaByResource[name] ??= {};
+      sources[source] = (sources[source] ?? 0) + delta;
+    });
   }
 
   /// Setzt die Messwerte zurück (z.B. beim Wechsel in die nächste Stage).
   void resetStats() {
     startsByTask = {};
     missesByTask = {};
-    memberDeltaBySource = {};
+    deltaByResource = {};
     milestoneAtMs = null;
   }
 
@@ -157,11 +162,11 @@ class GameSimulator {
       print("[start] t=${nowMs.toStringAsFixed(0)} '${t.name}' "
           "cost=${cost.map((c) => '${c.name}:${c.value}').join(',')} timeBefore=$timeBefore");
     }
-    final memberBefore = _member;
+    final before = _snapshot();
     for (final c in cost) {
       Game.ressources[c.name]?.subtract(c);
     }
-    _recordMember("cost:${t.name}", memberBefore);
+    _record("cost:${t.name}", before);
     clicks++;
     startsByTask[t.name] = (startsByTask[t.name] ?? 0) + 1;
     runningTaskNames.add(t.name);
@@ -176,7 +181,7 @@ class GameSimulator {
     if (!Game.tasks.contains(t)) return; // zwischenzeitlich entfernt
     if (t.once) game.markOnceCompleted(t.name);
     if (t.isMilestone) milestoneAtMs = nowMs;
-    final memberBefore = _member;
+    final before = _snapshot();
 
     for (final m in t.myModifier) {
       if (m is AutoExecuteModifier) {
@@ -189,7 +194,7 @@ class GameSimulator {
     for (final a in t.award) {
       Game.ressources[a.name]?.add(a);
     }
-    _recordMember("task:${t.name}", memberBefore);
+    _record("task:${t.name}", before);
     if (t.once) {
       game.removeTask(t);
     }
@@ -205,11 +210,11 @@ class GameSimulator {
       // ignore: avoid_print
       print("[miss] t=${nowMs.toStringAsFixed(0)} '${t.name}' ${_resSnapshot()}");
     }
-    final memberBefore = _member;
+    final before = _snapshot();
     for (final m in t.missed) {
       m.modify();
     }
-    _recordMember("miss:${t.name}", memberBefore);
+    _record("miss:${t.name}", before);
     // Bleibt der Task stehen, ohne sich neu anzulegen, läuft wie im echten
     // Spiel keine zweite Frist an.
     if (!t.missed.whereType<RemoveTask>().any((m) => m.nameOfTask == t.name)) _deadlineSpent.add(t.name);
@@ -230,13 +235,13 @@ class GameSimulator {
     if (!_runningAutomations.add(automation)) return; // laeuft schon - Tick nutzt neuen Zaehlerstand
 
     void tick() {
-      final memberBefore = _member;
+      final before = _snapshot();
       for (int i = 0; i < automation.activationCount; i++) {
         for (final m in automation.modifiers) {
           m.modify();
         }
       }
-      _recordMember("auto:${_automationOwner[automation]}", memberBefore);
+      _record("auto:${_automationOwner[automation]}", before);
       _schedule(nowMs + intervalMs, tick);
     }
 

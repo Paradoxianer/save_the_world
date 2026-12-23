@@ -2,10 +2,13 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:save_the_world_flutter_app/models/addres.model.dart';
 import 'package:save_the_world_flutter_app/models/autoexecute.model.dart';
 import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/gameelement.model.dart';
 import 'package:save_the_world_flutter_app/models/modifier.model.dart';
+import 'package:save_the_world_flutter_app/models/multiplyres.model.dart';
+import 'package:save_the_world_flutter_app/models/removetask.model.dart';
 import 'package:save_the_world_flutter_app/models/ressource.model.dart';
 
 class Task extends GameElement {
@@ -137,6 +140,17 @@ class Task extends GameElement {
         .toList();
   }
 
+  /// Einmaliger Generator, den der Spieler noch nicht gebaut hat, z.B.
+  /// "Leiter-Akademie gründen". Er geht nicht in den Ruhestand: Die Akademie
+  /// trägt später fast die ganze Weisheit - verschwände sie ungenutzt, säße
+  /// der Spieler viele Stages danach ohne Vorwarnung fest.
+  bool get isUnusedGenerator {
+    final leavesAfterUse = once || myModifier.any((m) => m is RemoveTask && m.nameOfTask == name);
+    return leavesAfterUse &&
+        myModifier.whereType<AutoExecuteModifier>().any((automation) =>
+            automation.activationCount == 0 && automation.modifiers.any((m) => m is MultiplyRes || m is AddRes));
+  }
+
   factory Task.fromJson(Map<String, dynamic> jsn) {
     List<Ressource> deserializeResources(dynamic data) {
       if (data == null) return [];
@@ -238,6 +252,14 @@ class Task extends GameElement {
 
   void stop() {
     controller.stop();
+  }
+
+  /// Hält die Frist einer offenen Krise an. Nötig, wenn sie aus der Liste
+  /// verschwindet: Der Countdown liefe sonst unsichtbar weiter und die Strafe
+  /// träfe den Spieler ohne erkennbaren Grund. Eine Aufgabe in Arbeit läuft
+  /// dagegen zu Ende und zahlt ihren Ertrag noch aus.
+  void cancelDeadline() {
+    if (controller.status == AnimationStatus.reverse) controller.stop();
   }
 
   void finished() {

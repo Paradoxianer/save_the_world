@@ -9,12 +9,17 @@ class CelebrationDialog extends StatefulWidget {
   final int? clicks;
   final int? score;
 
+  /// Wer die Aufgaben übernimmt, die mit diesem Aufstieg verschwinden (siehe
+  /// Stage.retirementMessage).
+  final String? handoverMessage;
+
   const CelebrationDialog({
     super.key, 
     required this.stage,
     this.duration,
     this.clicks,
     this.score,
+    this.handoverMessage,
   });
 
   @override
@@ -119,6 +124,8 @@ class _CelebrationDialogState extends State<CelebrationDialog> {
                   ),
                 ),
                 
+                if (widget.handoverMessage != null) _HandoverNote(message: widget.handoverMessage!),
+
                 const Divider(height: 24, thickness: 2),
                 
                 _buildStatsArea(),
@@ -200,7 +207,45 @@ class _CelebrationDialogState extends State<CelebrationDialog> {
   }
 }
 
-void showCelebration(BuildContext context, int stage, {Duration? duration, int? clicks, int? score}) {
+/// Erklärt, warum die Aufgabenliste gerade kürzer geworden ist.
+class _HandoverNote extends StatelessWidget {
+  final String message;
+
+  const _HandoverNote({required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.amber[50],
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.black, width: 2),
+      ),
+      child: Column(
+        children: [
+          const Text(
+            "ABGEGEBEN",
+            style: TextStyle(fontWeight: FontWeight.w900, fontSize: 12, letterSpacing: 1),
+          ),
+          const SizedBox(height: 4),
+          Text(message, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14)),
+        ],
+      ),
+    );
+  }
+}
+
+void showCelebration(
+  BuildContext context,
+  int stage, {
+  Duration? duration,
+  int? clicks,
+  int? score,
+  String? handoverMessage,
+}) {
   showGeneralDialog(
     context: context,
     pageBuilder: (context, anim1, anim2) => Container(),
@@ -217,6 +262,7 @@ void showCelebration(BuildContext context, int stage, {Duration? duration, int? 
             duration: duration,
             clicks: clicks,
             score: score,
+            handoverMessage: handoverMessage,
           ),
         ),
       );

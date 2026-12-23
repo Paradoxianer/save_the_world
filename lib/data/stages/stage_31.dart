@@ -87,7 +87,7 @@ final Stage stage31 = Stage(
           "Jesus ihnen selbst begegnet, so wie einst dem Verfolger Saulus (Apostelgeschichte 9).",
       duration: 30000.0,
       cost: [Time(value: 10.0), Faith(value: 20000.0)],
-      award: [Faith(value: 30000.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0027)],
+      award: [Faith(value: 30000.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00226)],
     ),
     Task(
       name: "Nächstenliebe überfließen lassen",
@@ -96,7 +96,7 @@ final Stage stage31 = Stage(
           "kann.",
       duration: 30000.0,
       cost: [Time(value: 10.0), Faith(value: 15000.0)],
-      award: [Faith(value: 20000.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0027)],
+      award: [Faith(value: 20000.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00226)],
     ),
     Task(
       name: "Dienst der Heilung",

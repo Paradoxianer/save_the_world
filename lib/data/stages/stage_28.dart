@@ -130,7 +130,7 @@ final Stage stage28 = Stage(
           "sonst bleibt er nur ein Ereignis der Vergangenheit statt einer lebendigen Bewegung.",
       duration: 20000.0,
       cost: [Time(value: 10.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00509), Wisdom(value: 3000.0), Faith(value: 3000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0042), Wisdom(value: 3000.0), Faith(value: 3000.0)],
     ),
     Task(
       name: "Verdacht der Vereinnahmung (Krise)",

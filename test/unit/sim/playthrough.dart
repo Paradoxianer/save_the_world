@@ -14,6 +14,9 @@ class StageDelta {
   final double durationMs;
   final int clicks;
   final double finalMember;
+
+  /// Länge der Aufgabenliste am Ende der Stage.
+  final int visibleTasks;
   final String? deadlockReason;
 
   StageDelta({
@@ -21,6 +24,7 @@ class StageDelta {
     required this.durationMs,
     required this.clicks,
     required this.finalMember,
+    required this.visibleTasks,
     this.deadlockReason,
   });
 
@@ -82,6 +86,7 @@ List<StageDelta> runContinuousPlaythrough({
       durationMs: result.durationMs - prevMs,
       clicks: result.clicks - prevClicks,
       finalMember: result.finalMember,
+      visibleTasks: Game.tasks.length,
       deadlockReason: result.deadlockReason,
     ));
     prevMs = result.durationMs;

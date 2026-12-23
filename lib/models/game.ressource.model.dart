@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:save_the_world_flutter_app/data/stages/common_tasks.dart';
 import 'package:save_the_world_flutter_app/models/game_notifier.dart';
 import 'package:save_the_world_flutter_app/data_manager.dart';
 import 'package:save_the_world_flutter_app/globals.dart';
@@ -420,6 +421,7 @@ class Game {
   }
 
   void removeTask(Task task) {
+    task.cancelDeadline();
     tasks.remove(task);
     _snackbarMessage = null;
     notifier.notify();
@@ -662,11 +664,29 @@ class Game {
     }
   }
 
-  /// Entfernt die Aufgaben, die beim Betreten von [stg] übergeben werden.
+  /// Entfernt, was die Bewegung beim Betreten von [stg] abgibt: die
+  /// Wachstumsaufgabe der vorigen Stage und - beim Wechsel in eine neue
+  /// Größenordnung - alles, was älter ist als die vorige.
   void handOverTasks(int stg) {
-    final names = allStages[stg].handedOverTasks;
-    if (names.isEmpty) return;
-    tasks.removeWhere((t) => names.contains(t.name));
+    final stage = allStages[stg];
+    final retireBefore = stage.retiresTasksBefore;
+    final Set<String>? remaining = retireBefore == null
+        ? null
+        : {
+            ...coreTaskNames,
+            for (final s in allStages.sublist(retireBefore, stg + 1))
+              for (final t in s.allTasks) t.name,
+          };
+    bool leaves(Task t) =>
+        stage.handedOverTasks.contains(t.name) ||
+        (remaining != null && !remaining.contains(t.name) && !t.isUnusedGenerator);
+
+    final leaving = tasks.where(leaves).toList();
+    if (leaving.isEmpty) return;
+    for (final task in leaving) {
+      task.cancelDeadline();
+      tasks.remove(task);
+    }
     notifier.notify();
   }
 

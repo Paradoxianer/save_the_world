@@ -34,6 +34,9 @@ final Stage stage20 = Stage(
     "Kampagnen-Logistik planen",
     "Weltweite Kampagne ausstrahlen",
   ],
+  retiresTasksBefore: 17,
+  retirementMessage: "Kampagnen und Tagesgeschäft trägt jetzt der Stab. Du hast wieder Zeit, auf Gott zu "
+      "hören.",
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -48,7 +51,7 @@ final Stage stage20 = Stage(
           "dorthin, wo gerade etwas aufbricht.",
       duration: 30000.0,
       cost: [Time(value: 8.0), Money(value: 200000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00866)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00744)],
     ),
     Task(
       name: "Ein Aufsichtsgremium einsetzen, das dich wirklich stoppen kann",

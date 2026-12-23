@@ -104,6 +104,14 @@ abarbeiten. Erst danach ins Balancing gehen (`architect_balancing_bot_test`).
 - **Wiederkehrende Krisen nicht mit der Ressource bezahlen, auf die der
   Meilenstein spart** - sonst frisst das Lösen den Fortschritt auf (so
   geschehen in Stage 11, 12 und 16).
+- **Alte Aufgaben gehen in den Ruhestand.** Wechselt die Größenordnung, nennt
+  die Stage in `retiresTasksBefore` die älteste Stage, deren Aufgaben noch
+  bleiben (= der vorige Wechsel), und erklärt in `retirementMessage`, wer die
+  Arbeit jetzt übernimmt. Es bleiben immer: die Kernaufgaben
+  (`coreTaskNames`), noch nicht gebaute Generatoren
+  (`Task.isUnusedGenerator`) und laufende Automatisierungen.
+  **Folge für neue Aufgaben:** Wer später eine Ressource braucht, darf sich
+  nicht auf eine Aufgabe verlassen, die mehr als einen Wechsel zurückliegt.
 - **Versuchungen** (schnelles Wachstum mit Folgen): Zulauf sofort, die gesunde
   Wachstumsaufgabe per `DisableTaskModifier` sperren und eine Folgekrise
   einblenden, die sie beim Lösen *und* beim Verpassen wieder freigibt.

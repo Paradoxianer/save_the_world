@@ -40,7 +40,7 @@ final Stage stage32 = Stage(
           "4,35) - in der Erweckung fehlen nicht offene Herzen, sondern Hände, die einbringen.",
       duration: 30000.0,
       cost: [Time(value: 10.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00528), Faith(value: 10000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00402), Faith(value: 10000.0)],
     ),
     Task(
       name: "Das Erbe der Märtyrer trägt Frucht",

@@ -30,6 +30,8 @@ final Stage stage17 = Stage(
     "Neue Gläubige in Gemeinden verwurzeln",
     "Gemeindegründungswellen durchs Netzwerk anstoßen",
   ],
+  retiresTasksBefore: 14,
+  retirementMessage: "Konferenzen und Regionen liegen jetzt in den Händen deiner Regionalleiter.",
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -44,7 +46,7 @@ final Stage stage17 = Stage(
           "erst, wenn die Absolventen hinausgehen.",
       duration: 30000.0,
       cost: [Time(value: 6.0), Money(value: 100000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01599)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0137)],
     ),
     Task(
       name: "Lehrmaterial für die nächste Generation entwickeln",

@@ -45,7 +45,7 @@ final Stage stage18 = Stage(
           "gehören zusammen, nie das eine ohne das andere.",
       duration: 30000.0,
       cost: [Time(value: 8.0), Money(value: 100000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01461), Faith(value: 100.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0136), Faith(value: 100.0)],
     ),
     Task(
       name: "Machbarkeitsstudie Hilfsprojekt",

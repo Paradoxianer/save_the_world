@@ -178,6 +178,17 @@ void main() {
       expect(normalReached, greaterThanOrEqualTo(minNormalStages),
           reason: "Normal-Lauf erreicht nur $normalReached Stages (erwartet mind. "
               "$minNormalStages) - Regression?\n${failures.join("\n")}");
+
+      // Ab dem ersten Wechsel der Größenordnung bleibt die Liste
+      // überschaubar (vorher wuchs sie bis auf 94 Aufgaben, siehe
+      // Stage.retiresTasksBefore).
+      const int maxVisibleTasks = 36;
+      final firstTierChange = allStages.indexWhere((s) => s.retiresTasksBefore != null);
+      for (final run in [normal, optimal]) {
+        for (int i = firstTierChange; i < run.length; i++) {
+          expect(run[i].visibleTasks, lessThanOrEqualTo(maxVisibleTasks), reason: "Stage $i");
+        }
+      }
     });
   });
 }

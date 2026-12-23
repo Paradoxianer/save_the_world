@@ -41,7 +41,7 @@ final Stage stage29 = Stage(
           "außen gründen musste.",
       duration: 30000.0,
       cost: [Time(value: 10.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00688), Faith(value: 5000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00598), Faith(value: 5000.0)],
     ),
     Task(
       name: "Übersetzer unter den Völkern berufen",

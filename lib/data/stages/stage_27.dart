@@ -41,7 +41,7 @@ final Stage stage27 = Stage(
           "wieder zu Mission.",
       duration: 30000.0,
       cost: [Time(value: 8.0), Money(value: 10000000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00788)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00641)],
     ),
     Task(
       name: "Globales Stiftungsvermögen aufbauen",

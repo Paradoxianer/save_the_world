@@ -15,6 +15,18 @@ class Stage {
   /// Stage für Stage aufaddieren.
   final List<String> handedOverTasks;
 
+  /// Wechsel in eine neue Größenordnung: Beim Betreten dieser Stage gehen alle
+  /// Aufgaben in den Ruhestand, die es seit der Stage [retiresTasksBefore]
+  /// nicht mehr gibt - außer den Kernaufgaben (coreTaskNames) und noch nicht
+  /// gebauten Generatoren (Task.isUnusedGenerator). So bleiben die
+  /// aktuelle und die vorige Größenordnung spielbar, statt dass sich bis zum
+  /// Ende 90 Aufgaben ansammeln. Bereits laufende Automatisierungen laufen
+  /// weiter (siehe Game.automations): Die Arbeit übernehmen jetzt andere.
+  final int? retiresTasksBefore;
+
+  /// Erklärt im Dialog zum Stufenaufstieg, wer die Aufgaben jetzt übernimmt.
+  final String? retirementMessage;
+
   Stage({
     required this.level,
     this.member = 0,
@@ -23,5 +35,7 @@ class Stage {
     this.randomTasks = const [],
     this.allTasks = const [],
     this.handedOverTasks = const [],
+    this.retiresTasksBefore,
+    this.retirementMessage,
   });
 }

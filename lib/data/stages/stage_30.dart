@@ -27,6 +27,9 @@ final Stage stage30 = Stage(
   handedOverTasks: [
     "Bibelkreise in der Muttersprache entstehen lassen",
   ],
+  retiresTasksBefore: 26,
+  retirementMessage: "Satzung und Strategie liegen jetzt bei einem weltweiten Leitungsteam. Dir bleibt, was "
+      "am Anfang stand: beten und vertrauen.",
   allTasks: [
     ...fsjQuestline,
     baseBible,
@@ -40,7 +43,7 @@ final Stage stage30 = Stage(
           "der langsamste, und er wird bis zuletzt gebraucht.",
       duration: 30000.0,
       cost: [Time(value: 10.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00638), Faith(value: 5000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00543), Faith(value: 5000.0)],
     ),
     Task(
       name: "Kontrolle loslassen, Gott vertrauen",
