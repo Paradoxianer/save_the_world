@@ -3,6 +3,7 @@ import 'package:save_the_world_flutter_app/data/stages/common_tasks.dart';
 import 'package:save_the_world_flutter_app/globals.dart';
 import 'package:save_the_world_flutter_app/models/AddToRandom.model.dart';
 import 'package:save_the_world_flutter_app/models/addtask.model.dart';
+import 'package:save_the_world_flutter_app/models/autoexecute.model.dart';
 import 'package:save_the_world_flutter_app/models/modifier.model.dart';
 import 'package:save_the_world_flutter_app/models/removetask.model.dart';
 import 'package:save_the_world_flutter_app/models/setmax.model.dart';
@@ -129,6 +130,13 @@ void main() {
                   "Task '${t.name}' verweist auf '$ref' - existiert nicht in "
                   "allTasks von Stage ${stage.level} (Chain bricht ab!)");
             }
+          }
+        }
+
+        // Game.automations führt Automatisierungen nach Aufgabenname.
+        for (final t in stage.allTasks) {
+          if (t.myModifier.whereType<AutoExecuteModifier>().length > 1) {
+            errors.add("Task '${t.name}' hat mehr als eine Automatisierung");
           }
         }
 

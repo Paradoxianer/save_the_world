@@ -14,6 +14,7 @@ import 'package:save_the_world_flutter_app/models/money.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/publicity.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/stage.ressource.model.dart';
+import 'package:save_the_world_flutter_app/models/savegame_repair.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
 import 'package:save_the_world_flutter_app/models/time.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/weighted_random_event.model.dart';
@@ -68,6 +69,13 @@ class Game {
   Map<int, int> stageHighscores = {};
   Map<int, int> stageBestTimesMs = {};
   Map<int, int> stageBestClicks = {};
+
+  /// Laufende Automatisierungen, Aufgabenname -> Modifier mit dem Timer.
+  /// Sie gehören dem Spiel, nicht dem Button: Die meisten Aufgaben mit
+  /// Automatisierung entfernen sich nach dem Abschluss selbst, und gespeichert
+  /// wurden nur sichtbare Aufgaben - nach jedem Neustart der App standen
+  /// deshalb alle Generatoren (und Abzüge) still.
+  final Map<String, AutoExecuteModifier> automations = {};
 
   /// Namen aller abgeschlossenen Einmal-Aufgaben (Task.once == true).
   /// Zentrale Sperre: addTask() blendet diese Tasks nie wieder ein -
@@ -227,6 +235,12 @@ class Game {
   /// neues Spiel würde sonst z.B. den Ausbaustand von "Strategische Sitzung
   /// einberufen" aus einem vorherigen Durchlauf im selben App-Prozess erben.
   void resetAllAutomations() {
+    // Nach dem Laden laufen auch Automatisierungen auf Kopien außerhalb von
+    // allStages - die erreicht nur dieses Verzeichnis.
+    for (final automation in automations.values) {
+      automation.resetActivation();
+    }
+    automations.clear();
     for (final s in allStages) {
       for (final task in s.allTasks) {
         for (final m in task.myModifier) {
@@ -324,6 +338,7 @@ class Game {
       // den der catch-Zweig verschluckte und die Stage auf 0 zurücksetzte.
       'stageHighscores': stageHighscores.map((k, v) => MapEntry(k.toString(), v)),
       'completedOnceTasks': completedOnceTasks.toList(),
+      'automations': _automationCounts,
       'hasCompletedGame': hasCompletedGame,
     };
   }
@@ -355,6 +370,49 @@ class Game {
     if (needInit) task.init();
     notifier.notify();
     task.goOnline();
+  }
+
+  void registerAutomation(String taskName, AutoExecuteModifier automation) {
+    final running = automations[taskName];
+    if (running != null && running != automation) automation.takeOver(running);
+    automations[taskName] = automation;
+  }
+
+  /// Nimmt gespeicherte Automatisierungen wieder auf. Spielstände von vor
+  /// diesem Verzeichnis kennen nur den Ausbaustand sichtbarer Aufgaben und die
+  /// erledigten Einmal-Aufgaben - daraus wird so viel wie möglich gerettet.
+  void _restoreAutomations(Map<String, dynamic>? saved) {
+    final counts = <String, int>{};
+    if (saved != null) {
+      saved.forEach((name, count) => counts[name] = (count as num).toInt());
+    } else {
+      for (final name in completedOnceTasks) {
+        counts[name] = 1;
+      }
+      for (final task in tasks) {
+        final count = _automationIn([task], task.name)?.activationCount ?? 0;
+        if (count > 0) counts[task.name] = count;
+      }
+    }
+    counts.forEach((name, count) {
+      // Die sichtbare Aufgabe zuerst: auf ihr klickt der Spieler weiter.
+      final automation = _automationIn(tasks, name) ??
+          _automationIn(allTasks, name) ??
+          _automationIn(allStages.expand((s) => s.allTasks), name);
+      if (automation == null) return;
+      automation.resume(count);
+      automations[name] = automation;
+    });
+  }
+
+  AutoExecuteModifier? _automationIn(Iterable<Task> source, String taskName) {
+    for (final task in source) {
+      if (task.name != taskName) continue;
+      for (final modifier in task.myModifier) {
+        if (modifier is AutoExecuteModifier) return modifier;
+      }
+    }
+    return null;
   }
 
   void markOnceCompleted(String taskName) {
@@ -407,6 +465,8 @@ class Game {
     stagenNotifier.addListener(listener);
   }
 
+  Map<String, int> get _automationCounts => automations.map((name, a) => MapEntry(name, a.activationCount));
+
   void saveState() {
     Map<String, dynamic> resJson = ressources.map((key, value) => MapEntry(key, value.toJson()));
     dataManager.writeJson("gameRes", json.encode(resJson));
@@ -419,6 +479,7 @@ class Game {
       'stageClicks': _stageClicks,
       'stageHighscores': stageHighscores.map((k, v) => MapEntry(k.toString(), v)),
       'completedOnceTasks': completedOnceTasks.toList(),
+      'automations': _automationCounts,
       'hasCompletedGame': hasCompletedGame,
     }));
   }
@@ -456,10 +517,16 @@ class Game {
   Future<void> loadAllTasks(String? jsn) async {
     if (jsn != null) {
       final List<dynamic> parsed = json.decode(jsn);
-      allTasks = parsed.map<Task>((tmpJson) => Task.fromJson(tmpJson)).toList();
+      allTasks = parsed.map<Task>((tmpJson) => _loadTask(tmpJson as Map<String, dynamic>)).toList();
       final activeTasksJsn = await dataManager.readData("activeTasks");
       loadActiveTasks(activeTasksJsn);
     }
+  }
+
+  Task _loadTask(Map<String, dynamic> jsn) {
+    final task = Task.fromJson(jsn);
+    repairLostEffects(task, allStages.expand((s) => s.allTasks));
+    return task;
   }
 
   void loadActiveTasks(String? jsn) {
@@ -467,7 +534,7 @@ class Game {
       List<dynamic> tmpList = json.decode(jsn);
       tasks.clear();
       for (var taskData in tmpList) {
-        Task restoredTask = Task.fromJson(taskData as Map<String, dynamic>);
+        Task restoredTask = _loadTask(taskData as Map<String, dynamic>);
         addTask(restoredTask, needInit: false);
       }
     }
@@ -492,6 +559,7 @@ class Game {
             ..clear()
             ..addAll(completed.cast<String>());
         }
+        _restoreAutomations(gameData['automations'] as Map<String, dynamic>?);
         hasCompletedGame = gameData['hasCompletedGame'] as bool? ?? false;
 
         ressources["Stage"]?.setValue(stage.toDouble());

@@ -206,6 +206,14 @@ class Task extends GameElement {
     goOnline();
   }
 
+  @override
+  void modify() {
+    for (final automation in myModifier.whereType<AutoExecuteModifier>()) {
+      Game.getInstance().registerAutomation(name, automation);
+    }
+    super.modify();
+  }
+
   void miss() {
     for (var m in missed) {
       m.modify();

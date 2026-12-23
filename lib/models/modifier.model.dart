@@ -1,3 +1,4 @@
+import 'package:save_the_world_flutter_app/models/AddToRandom.model.dart';
 import 'package:save_the_world_flutter_app/models/addmodifier.model.dart';
 import 'package:save_the_world_flutter_app/models/addres.model.dart';
 import 'package:save_the_world_flutter_app/models/addtask.model.dart';
@@ -6,6 +7,7 @@ import 'package:save_the_world_flutter_app/models/gameelement.model.dart';
 import 'package:save_the_world_flutter_app/models/gameitem.model.dart';
 import 'package:save_the_world_flutter_app/models/gamewon.modifier.dart';
 import 'package:save_the_world_flutter_app/models/message.modifier.dart';
+import 'package:save_the_world_flutter_app/models/multiplyres.model.dart';
 import 'package:save_the_world_flutter_app/models/removemodifier.model.dart';
 import 'package:save_the_world_flutter_app/models/removetask.model.dart';
 import 'package:save_the_world_flutter_app/models/setmax.model.dart';
@@ -31,6 +33,12 @@ class Modifier extends GameItem {
     switch (type) {
       case "AddRes":
         return AddRes.fromJson(jsn);
+      // Ältere Spielstände enthalten von diesen beiden nur noch den Namen
+      // (siehe repairLostEffects) - sie werden dort aus der Stage ergänzt.
+      case "MultiplyRes" when jsn.containsKey('multiplier'):
+        return MultiplyRes.fromJson(jsn);
+      case "AddToRandom" when jsn.containsKey('nameOfTask') || jsn.containsKey('task'):
+        return AddToRandom.fromJson(jsn);
       case "SubtractRes":
         return SubtractRes.fromJson(jsn);
       case "AddTask":

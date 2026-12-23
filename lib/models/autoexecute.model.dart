@@ -13,8 +13,8 @@ class AutoExecuteModifier extends Modifier {
   /// hunderten Aktivierungen hunderte parallel laufende Timer, schlecht für
   /// Akku/Performance auf dem Handy - wendet EIN EINZIGER Timer pro Tick die
   /// Modifier-Liste activationCount-mal an. Wirtschaftlich identisch zu N
-  /// parallelen Timern, technisch konstanter Aufwand. Wird mitgespeichert,
-  /// damit der Ausbaustand einen Neustart der App überlebt.
+  /// parallelen Timern, technisch konstanter Aufwand. Den Ausbaustand über
+  /// einen Neustart der App trägt Game.automations.
   int activationCount;
   Timer? _timer;
 
@@ -50,6 +50,10 @@ class AutoExecuteModifier extends Modifier {
   @override
   void modify() {
     activationCount++;
+    _ensureTimer();
+  }
+
+  void _ensureTimer() {
     if (_timer != null) return; // laeuft schon - der naechste Tick nutzt den neuen Zaehlerstand
     debugPrint("[AUTOMATION] Starting AutoExecute every $intervalMs ms");
     _timer = Timer.periodic(Duration(milliseconds: intervalMs), (timer) {
@@ -64,6 +68,19 @@ class AutoExecuteModifier extends Modifier {
   void _stopTimer() {
     _timer?.cancel();
     _timer = null;
+  }
+
+  /// Nimmt die Automatisierung nach dem Laden eines Spielstands wieder auf.
+  void resume(int count) {
+    activationCount = count;
+    if (count > 0) _ensureTimer();
+  }
+
+  /// Übernimmt den Ausbaustand einer anderen Instanz derselben Aufgabe, damit
+  /// nie zwei Timer für eine Automatisierung laufen.
+  void takeOver(AutoExecuteModifier other) {
+    activationCount += other.activationCount;
+    other.resetActivation();
   }
 
   /// Für Game.resetGame()/jumpToStage(): diese Instanz lebt auf dem
