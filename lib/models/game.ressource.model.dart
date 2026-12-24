@@ -664,11 +664,21 @@ class Game {
     }
   }
 
-  /// Entfernt, was die Bewegung beim Betreten von [stg] abgibt: die
-  /// Wachstumsaufgabe der vorigen Stage und - beim Wechsel in eine neue
-  /// Größenordnung - alles, was älter ist als die vorige.
+  /// Bringt die sichtbare Liste auf den Stand von [stg]. Kennt die neue Stage
+  /// eine sichtbare Aufgabe auch, gilt ab jetzt deren Fassung - sonst bliebe
+  /// z.B. das "Beten" aus Stage 1 (kostet Glauben) bis zum Spielende stehen.
+  ///
+  /// Danach verschwindet, was die Bewegung abgibt: die Wachstumsaufgabe der
+  /// vorigen Stage und - beim Wechsel in eine neue Größenordnung - alles, was
+  /// älter ist als die vorige.
   void handOverTasks(int stg) {
     final stage = allStages[stg];
+    for (final current in stage.allTasks) {
+      final i = tasks.indexWhere((t) => t.name == current.name);
+      if (i < 0 || identical(tasks[i], current)) continue;
+      tasks[i] = current..takeOver(tasks[i]);
+    }
+
     final retireBefore = stage.retiresTasksBefore;
     final Set<String>? remaining = retireBefore == null
         ? null

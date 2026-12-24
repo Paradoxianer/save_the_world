@@ -222,6 +222,21 @@ class Task extends GameElement {
     goOnline();
   }
 
+  /// Übernimmt den Platz von [previous], einer anderen Fassung derselben
+  /// Aufgabe. Eine schon bezahlte, laufende Arbeit geht an gleicher Stelle
+  /// weiter - ihr Ertrag richtet sich nach der neuen Fassung.
+  void takeOver(Task previous) {
+    final isRunning = previous.controller.status == AnimationStatus.forward;
+    final progress = previous.controller.value;
+    previous.stop();
+    enabled = previous.enabled;
+    init();
+    if (isRunning) {
+      controller.duration = Duration(milliseconds: duration.toInt());
+      controller.forward(from: progress).whenComplete(finished);
+    }
+  }
+
   @override
   void modify() {
     for (final automation in myModifier.whereType<AutoExecuteModifier>()) {

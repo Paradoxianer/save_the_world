@@ -27,6 +27,10 @@ void main() {
     game.initRes();
   });
 
+  // Die Uhr eines alten Spiels läuft weiter - ohne das blendet sie im nächsten
+  // Test mit etwas Glück ein Zufallsereignis ein.
+  tearDown(() => game.randomTasks = []);
+
   Set<String> visible() => Game.tasks.map((t) => t.name).toSet();
   final tierChanges = [for (int s = 0; s < allStages.length; s++) if (allStages[s].retiresTasksBefore != null) s];
 
@@ -111,5 +115,31 @@ void main() {
 
     expect(visible(), isEmpty);
     expect(Game.ressources[Money().name]!.value, 7.0);
+  });
+
+  test('mit der neuen Stage gilt ihre Fassung: Beten kostet keinen Glauben mehr', () {
+    game.addTask(allStages[1].allTasks.firstWhere((t) => t.name == "Beten"));
+    expect(Game.tasks.single.cost.map((c) => c.name), contains(Faith().name), reason: 'Ausgangslage geändert?');
+
+    game.handOverTasks(2);
+
+    expect(Game.tasks.single.cost.map((c) => c.name), isNot(contains(Faith().name)));
+    expect(Game.tasks.single.award.map((a) => a.name), contains(Faith().name));
+  });
+
+  test('eine laufende Aufgabe macht in der neuen Fassung an gleicher Stelle weiter', () async {
+    Game.ressources[Money().name]!.setValue(0.0);
+    final before = Task(name: "Arbeit", duration: 10000.0, award: [Money(value: 1.0)]);
+    final after = Task(name: "Arbeit", duration: 10000.0, award: [Money(value: 7.0)]);
+    before.start();
+    await frame(const Duration(seconds: 1));
+    await frame(const Duration(seconds: 6));
+
+    after.takeOver(before);
+    expect(after.controller.value, closeTo(0.6, 0.01));
+    await frame(const Duration(seconds: 1));
+    await frame(const Duration(seconds: 5));
+
+    expect(Game.ressources[Money().name]!.value, 7.0, reason: 'genau einmal, nach der neuen Fassung');
   });
 }
