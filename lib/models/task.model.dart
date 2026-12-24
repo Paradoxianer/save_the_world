@@ -107,6 +107,8 @@ class Task extends GameElement {
       if (controllerStatus == "AnimationStatus.forward") {
         controller.forward().whenComplete(finished);
       } else if (controllerStatus == "AnimationStatus.reverse") {
+        // Rückwärts läuft die Frist, nicht die Arbeit an der Aufgabe.
+        if (timeToSolve.isFinite) controller.duration = Duration(milliseconds: timeToSolve.toInt());
         controller.reverse().whenComplete(miss);
       }
     }
@@ -151,17 +153,17 @@ class Task extends GameElement {
             automation.activationCount == 0 && automation.modifiers.any((m) => m is MultiplyRes || m is AddRes));
   }
 
+  static List<Modifier> modifiersFromJson(Object? data) {
+    if (data == null) return [];
+    final list = (data is String ? json.decode(data) : data) as List<dynamic>;
+    return list.map((i) => Modifier.fromJson(i as Map<String, dynamic>)).toList();
+  }
+
   factory Task.fromJson(Map<String, dynamic> jsn) {
     List<Ressource> deserializeResources(dynamic data) {
       if (data == null) return [];
       final List<dynamic> list = (data is String) ? json.decode(data) : data;
       return list.map((i) => Ressource.fromJson(i as Map<String, dynamic>)).toList();
-    }
-
-    List<Modifier> deserializeModifiers(dynamic data) {
-      if (data == null) return [];
-      final List<dynamic> list = (data is String) ? json.decode(data) : data;
-      return list.map((i) => Modifier.fromJson(i as Map<String, dynamic>)).toList();
     }
 
     return Task(
@@ -174,9 +176,9 @@ class Task extends GameElement {
       once: jsn['once'] as bool?,
       cost: deserializeResources(jsn['cost']),
       award: deserializeResources(jsn['award']),
-      modifier: deserializeModifiers(jsn['modifier']),
-      missed: deserializeModifiers(jsn['missed']),
-      online: deserializeModifiers(jsn['online']),
+      modifier: modifiersFromJson(jsn['modifier']),
+      missed: modifiersFromJson(jsn['missed']),
+      online: modifiersFromJson(jsn['online']),
       resolutionMessage: jsn['resolutionMessage'] as String?,
       bypassReservationResources: jsn['bypassReservationResources'] != null
           ? Set<String>.from(jsn['bypassReservationResources'] as List)

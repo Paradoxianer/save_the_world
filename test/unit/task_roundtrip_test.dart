@@ -3,7 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:save_the_world_flutter_app/models/autoexecute.model.dart';
 import 'package:save_the_world_flutter_app/models/modifier.model.dart';
-import 'package:save_the_world_flutter_app/models/savegame_repair.dart';
+import 'package:save_the_world_flutter_app/models/money.ressource.model.dart';
+import 'package:save_the_world_flutter_app/models/savegame_rules.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
 import 'package:save_the_world_flutter_app/stages.dart';
 
@@ -41,25 +42,63 @@ void main() {
     });
   }
 
-  test('ein bereits beschädigter Spielstand bekommt die Wirkung aus der Stage zurück', () {
-    final definitions = allStages.expand((s) => s.allTasks);
-    final sitting = definitions.firstWhere((t) => t.name == "Strategische Sitzung einberufen");
-    final damaged = json.decode(json.encode(sitting.toJson())) as Map<String, dynamic>;
-    damaged['modifier'] = json.encode([
-      {
-        'name': 'AutoExecuteModifier',
-        'modifiers': [
-          {'name': 'MultiplyRes'},
-        ],
-        'intervalMs': 10000,
-        'activationCount': 7,
-      },
-    ]);
+  group('Spielstand und aktuelle Regeln', () {
+    final sitting = allStages[16].allTasks.firstWhere((t) => t.name == "Strategische Sitzung einberufen");
+    Map<String, dynamic> save(Task task) => json.decode(json.encode(task.toJson())) as Map<String, dynamic>;
 
-    final loaded = Task.fromJson(damaged);
-    repairLostEffects(loaded, definitions);
+    test('ein laufendes Spiel bekommt neue Preise und behält seinen Fortschritt', () {
+      final old = save(sitting)
+        ..['cost'] = json.encode([Money(value: 1.0)])
+        ..['duration'] = 1.0
+        ..['enabled'] = false;
 
-    expect(effects(loaded.myModifier), effects(sitting.myModifier));
-    expect(loaded.myModifier.whereType<AutoExecuteModifier>().single.activationCount, 7);
+      final loaded = restoreTask(old, allStages);
+
+      expect(json.encode(loaded.cost), json.encode(sitting.cost));
+      expect(loaded.duration, sitting.duration);
+      expect(loaded.enabled, isFalse);
+    });
+
+    test('ein beschädigter Spielstand bekommt die Wirkung zurück, der Ausbaustand bleibt', () {
+      final damaged = save(sitting)
+        ..['modifier'] = json.encode([
+          {
+            'name': 'AutoExecuteModifier',
+            'modifiers': [
+              {'name': 'MultiplyRes'},
+            ],
+            'intervalMs': 10000,
+            'activationCount': 7,
+          },
+        ]);
+
+      final loaded = restoreTask(damaged, allStages);
+
+      expect(effects(loaded.myModifier), effects(sitting.myModifier));
+      expect(loaded.myModifier.whereType<AutoExecuteModifier>().single.activationCount, 7);
+    });
+
+    test('bei mehrfach vergebenen Namen gilt die jüngste erreichte Fassung', () {
+      const name = "Finanzprüfung (Krise)"; // Stage 14 und 24
+      Task definition(int s) => allStages[s].allTasks.firstWhere((t) => t.name == name);
+      final saved = save(definition(14));
+
+      List<double> prices(Task task) => [for (final c in task.cost) c.value];
+      expect(prices(restoreTask(saved, allStages.take(20))), prices(definition(14)));
+      expect(prices(restoreTask(saved, allStages)), prices(definition(24)));
+    });
+
+    test('eine unbekannte Aufgabe bleibt, wie sie gespeichert wurde', () {
+      final loaded = restoreTask(save(Task(name: "Früher einmal", cost: [Money(value: 3.0)])), allStages);
+      expect(loaded.cost.single.value, 3.0);
+    });
+
+    test('die Restfrist einer Krise läuft nach dem Laden nicht schneller ab', () {
+      final crisis = Task(name: "Früher einmal", duration: 10000.0, timeToSolve: 90000.0);
+      final saved = save(crisis)..['controllerStatus'] = json.encode("AnimationStatus.reverse");
+      final loaded = Task.fromJson(saved);
+      expect(loaded.controller.duration, const Duration(seconds: 90));
+      loaded.stop();
+    });
   });
 }

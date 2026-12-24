@@ -34,7 +34,7 @@ class Modifier extends GameItem {
       case "AddRes":
         return AddRes.fromJson(jsn);
       // Ältere Spielstände enthalten von diesen beiden nur noch den Namen
-      // (siehe repairLostEffects) - sie werden dort aus der Stage ergänzt.
+      // (siehe restoreTask) - sie werden dort aus der Stage ergänzt.
       case "MultiplyRes" when jsn.containsKey('multiplier'):
         return MultiplyRes.fromJson(jsn);
       case "AddToRandom" when jsn.containsKey('nameOfTask') || jsn.containsKey('task'):

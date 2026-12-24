@@ -15,7 +15,7 @@ import 'package:save_the_world_flutter_app/models/money.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/publicity.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/stage.ressource.model.dart';
-import 'package:save_the_world_flutter_app/models/savegame_repair.dart';
+import 'package:save_the_world_flutter_app/models/savegame_rules.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
 import 'package:save_the_world_flutter_app/models/time.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/weighted_random_event.model.dart';
@@ -526,9 +526,9 @@ class Game {
   }
 
   Task _loadTask(Map<String, dynamic> jsn) {
-    final task = Task.fromJson(jsn);
-    repairLostEffects(task, allStages.expand((s) => s.allTasks));
-    return task;
+    // Die Ressourcen sind hier schon geladen, [stage] folgt erst in loadGame().
+    final savedStage = ressources["Stage"]?.value.toInt() ?? 0;
+    return restoreTask(jsn, allStages.take(savedStage + 1));
   }
 
   void loadActiveTasks(String? jsn) {
