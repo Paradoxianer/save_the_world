@@ -52,7 +52,7 @@ final Stage stage9 = Stage(
           "Menschen tragen. Wächst das System aus guten Leitern, wächst die Gemeinde mit.",
       duration: 30000.0,
       cost: [Time(value: 6.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0381), Faith(value: 50.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0355), Faith(value: 50.0)],
     ),
     Task(
       name: "Streit in der Bewegung",

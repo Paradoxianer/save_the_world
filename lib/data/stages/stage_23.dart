@@ -47,7 +47,10 @@ final Stage stage23 = Stage(
           "Aufgabe ist es, sie dafür zuzurüsten.",
       duration: 30000.0,
       cost: [Time(value: 8.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00252), Faith(value: 500.0)],
+      award: [
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00237),
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.072),
+      ],
     ),
     Task(
       name: "Globales Mentoring-Netzwerk",
@@ -56,7 +59,7 @@ final Stage stage23 = Stage(
           "skalieren.",
       duration: 150000.0,
       once: true,
-      cost: [Wisdom(value: 25000.0), Faith(value: 10000.0)],
+      cost: [Wisdom(value: 950000.0), Faith(value: 7100000.0)],
       modifier: [
         MessageModifier(message: "SYSTEM: Das Mentoring-Netzwerk läuft jetzt dezentral über alle Regionen."),
         AutoExecuteModifier(
@@ -78,14 +81,14 @@ final Stage stage23 = Stage(
           "hinweg lebendig.",
       duration: 20000.0,
       cost: [Time(value: 8.0)],
-      award: [Faith(value: 500.0)],
+      award: [Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.24)],
     ),
     Task(
       name: "Globale Strategieklausur",
       description: "BEFÄHIGUNG: Erarbeitet das moralische Fundament für den nächsten globalen Schritt.",
       duration: 150000.0,
-      cost: [Wisdom(value: 10000.0), Time(value: 12.0)],
-      award: [Wisdom(value: 5000.0)],
+      cost: [Wisdom(value: 720000.0), Time(value: 12.0)],
+      award: [Wisdom(value: 170000.0)],
       modifier: [
         AddTask(task: "Vom Einfluss zur Prägung"),
         RemoveTask(task: "Globale Strategieklausur"),
@@ -96,7 +99,12 @@ final Stage stage23 = Stage(
       description: "MEILENSTEIN: Die Bewegung wird zum moralischen Kompass der Weltgemeinschaft (Limit 20.000.000).",
       duration: 300000.0,
       isMilestone: true,
-      cost: [Wisdom(value: 50000.0), Time(value: 16.0), Faith(value: 40000.0)],
+      cost: [
+        Wisdom(value: 16000000.0),
+        Time(value: 16.0),
+        Faith(value: 180000000.0),
+        Publicity(value: 450000000.0),
+      ],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "GLOBAL: Eure Stimme prägt nun die Weltwerte. Limit 20.000.000!"),
@@ -109,8 +117,11 @@ final Stage stage23 = Stage(
       name: "Globalen moralischen Kompass halten",
       description: "WARTUNG: Stetige Vertretung christlicher Werte in globalen Gremien.",
       duration: 60000.0,
-      cost: [Time(value: 10.0), Wisdom(value: 5000.0)],
-      award: [Faith(value: 1000.0), Publicity(value: 5000.0)],
+      cost: [Time(value: 10.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.15),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.34),
+      ],
     ),
     Task(
       name: "Wer hat euch dazu ernannt? (Krise)",
@@ -119,13 +130,14 @@ final Stage stage23 = Stage(
           "aufzuschwingen? Der Anspruch selbst steht infrage.",
       duration: 30000.0,
       timeToSolve: 110000.0,
-      cost: [Wisdom(value: 5000.0), Faith(value: 5000.0)],
+      cost: [Wisdom(value: 240000.0), Faith(value: 1800000.0)],
+      bypassReservationResources: {"Wisdom", "Faith"},
       modifier: [
         MessageModifier(message: "DEMUT STATT ANSPRUCH: Dienst statt Status überzeugt mehr als jede Verteidigung."),
         RemoveTask(task: "Wer hat euch dazu ernannt? (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 100000.0), Faith(value: 5000.0)]),
+        SubtractRes(ressources: [Member(value: 100000.0), Faith(value: 4300000.0)]),
         MessageModifier(message: "ZURÜCKGEWIESEN: Der Anspruch wirkt überheblich - Millionen wenden sich ab."),
         RemoveTask(task: "Wer hat euch dazu ernannt? (Krise)"),
         AddTask(task: "Wer hat euch dazu ernannt? (Krise)"),

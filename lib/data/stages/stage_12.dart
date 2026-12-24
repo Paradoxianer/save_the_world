@@ -44,7 +44,7 @@ final Stage stage12 = Stage(
           "nicht als ferne Zentrale, sondern als Menschen, die vor Ort wirklich präsent sind.",
       duration: 30000.0,
       cost: [Time(value: 6.0), Money(value: 20000.0)],
-      award: [Wisdom(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0267)],
+      award: [Wisdom(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0281)],
       modifier: [
         MessageModifier(message: "STRUKTUR: Regionalleiter tragen jetzt Verantwortung vor Ort."),
         AddTask(task: "Ein Netzwerk aus Regionalleitern etablieren"),
@@ -72,7 +72,7 @@ final Stage stage12 = Stage(
           "(Limit 20.000).",
       duration: 60000.0,
       isMilestone: true,
-      cost: [Money(value: 100000.0), Faith(value: 5000.0), Wisdom(value: 1500.0)],
+      cost: [Money(value: 100000.0), Faith(value: 67000.0), Wisdom(value: 2300.0)],
       award: [Member(value: 1.0)],
       modifier: [
         SetMax(ressource: "Member", newMax: 20000.0),
@@ -90,8 +90,11 @@ final Stage stage12 = Stage(
       description: "WARTUNG: Nicht nur einsetzen und vergessen - echte Besuche vor Ort halten die "
           "Beziehung lebendig und verhindern, dass Regionen sich selbst überlassen bleiben.",
       duration: 25000.0,
-      cost: [Time(value: 6.0), Wisdom(value: 200.0)],
-      award: [Faith(value: 100.0), Publicity(value: 50.0)],
+      cost: [Time(value: 6.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.09),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.011),
+      ],
     ),
     Task(
       name: "Für Regionalleiter beten",
@@ -99,7 +102,10 @@ final Stage stage12 = Stage(
           "trägt sie auch dann, wenn du nicht selbst vor Ort sein kannst.",
       duration: 10000.0,
       cost: [Time(value: 2.0), Faith(value: 20.0)],
-      award: [Faith(value: 60.0), Wisdom(value: 20.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.03),
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0044),
+      ],
     ),
     Task(
       name: "Politischer Druck",

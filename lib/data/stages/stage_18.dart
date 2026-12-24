@@ -44,15 +44,18 @@ final Stage stage18 = Stage(
           "Motto der Heilsarmee: erst satt, dann sauber, dann die gute Nachricht. Hilfe und Evangelium "
           "gehören zusammen, nie das eine ohne das andere.",
       duration: 30000.0,
-      cost: [Time(value: 8.0), Money(value: 100000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0136), Faith(value: 100.0)],
+      cost: [Time(value: 8.0), Money(value: 1000000.0)],
+      award: [
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0144),
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.072),
+      ],
     ),
     Task(
       name: "Machbarkeitsstudie Hilfsprojekt",
       description: "BEFÄHIGUNG: Analyse der Bedürfnisse vor Ort, um effektive Hilfe zu leisten.",
       duration: 35000.0,
-      cost: [Wisdom(value: 800.0), Money(value: 50000.0)],
-      award: [Wisdom(value: 300.0)],
+      cost: [Wisdom(value: 31000.0), Money(value: 8100000.0)],
+      award: [Wisdom(value: 11000.0)],
       modifier: [
         AddTask(task: "Großprojekt Wasserversorgung"),
         RemoveTask(task: "Machbarkeitsstudie Hilfsprojekt"),
@@ -65,8 +68,12 @@ final Stage stage18 = Stage(
           "Hilfsprojekt zu betreiben, als sich wirklich auf das Geistliche zu konzentrieren. Die Zeit und "
           "Energie, die hier hineinfließen, fehlen anderswo - der Glaube wächst kaum noch mit.",
       duration: 50000.0,
-      cost: [Money(value: 1000000.0), Member(value: 1000.0), Time(value: 15.0)],
-      award: [Publicity(value: 4000.0), Faith(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.05)],
+      cost: [Money(value: 12000000.0), Member(value: 1000.0), Time(value: 15.0)],
+      award: [
+        Publicity(value: 140000.0),
+        Faith(value: 76000.0),
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.05),
+      ],
       // VERSUCHUNG: schnelles Wachstum, das später eingeholt werden muss. Die
       // gesunde Wachstumsaufgabe ruht, bis die Folgekrise gelöst oder
       // verstrichen ist - sonst ließe sich beides einfach parallel klicken.
@@ -86,6 +93,7 @@ final Stage stage18 = Stage(
       duration: 45000.0,
       timeToSolve: 90000.0,
       cost: [Time(value: 10.0), Faith(value: 1.0, multiplierResourceName: "Faith", multiplierValue: 0.1)],
+      bypassReservationResources: {"Faith"},
       modifier: [
         MessageModifier(message: "ANGEKOMMEN: Aus Empfängern von Hilfe werden Menschen, die Jesus kennen."),
         EnableTaskModifier(taskName: "Suppe, Seife, Seelenheil"),
@@ -108,14 +116,14 @@ final Stage stage18 = Stage(
           "würde, aber ohne diese Rückbindung trägt die ganze Organisation irgendwann nicht mehr.",
       duration: 20000.0,
       cost: [Time(value: 8.0)],
-      award: [Faith(value: 400.0)],
+      award: [Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.24)],
     ),
     Task(
       name: "Internationales Hilfswerk gründen",
       description: "MEILENSTEIN: Gründung einer eigenen NGO zur Skalierung der Hilfe (Limit 1.500.000).",
       duration: 100000.0,
       isMilestone: true,
-      cost: [Money(value: 7000000.0), Wisdom(value: 10000.0), Publicity(value: 5000.0)],
+      cost: [Money(value: 29000000.0), Wisdom(value: 800000.0), Publicity(value: 8400000.0)],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "NGO: Dein Hilfswerk ist nun eine anerkannte globale Macht. Limit 1.500.000!"),
@@ -128,8 +136,11 @@ final Stage stage18 = Stage(
       name: "Hilfswerk operativ leiten",
       description: "WARTUNG: Tägliches Management der globalen NGO-Strukturen.",
       duration: 45000.0,
-      cost: [Time(value: 4.0), Money(value: 5000.0)],
-      award: [Publicity(value: 500.0), Wisdom(value: 500.0)],
+      cost: [Time(value: 4.0), Money(value: 800000.0)],
+      award: [
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.075),
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0066),
+      ],
     ),
     Task(
       name: "Humanitäre Krise",
@@ -137,14 +148,15 @@ final Stage stage18 = Stage(
           "dich mit Beschlag und lässt kaum Raum für etwas anderes.",
       duration: 20000.0,
       timeToSolve: 60000.0,
-      cost: [Money(value: 100000.0), Member(value: 2000.0), Time(value: 10.0)],
-      award: [Publicity(value: 5000.0), Faith(value: 1000.0)],
+      cost: [Money(value: 6500000.0), Member(value: 2000.0), Time(value: 10.0)],
+      bypassReservationResources: {"Money"},
+      award: [Publicity(value: 99000.0), Faith(value: 52000.0)],
       modifier: [
         MessageModifier(message: "HELDENHAFT: Deine Bewegung war zuerst vor Ort. Das Vertrauen wächst."),
         RemoveTask(task: "Humanitäre Krise"),
       ],
       missed: [
-        SubtractRes(ressources: [Publicity(value: 20000.0), Faith(value: 5000.0)]),
+        SubtractRes(ressources: [Publicity(value: 490000.0), Faith(value: 260000.0)]),
         MessageModifier(message: "KASKADE: Mangelnde Reaktion führt zu einem logistischen Chaos!"),
         RemoveTask(task: "Humanitäre Krise"),
         AddTask(task: "Logistisches Chaos (Krise)"),
@@ -155,13 +167,14 @@ final Stage stage18 = Stage(
       description: "FOLGE-KRISE: Repariere die unterbrochenen Versorgungsketten deiner NGO.",
       duration: 30000.0,
       timeToSolve: 50000.0,
-      cost: [Wisdom(value: 2000.0), Money(value: 200000.0)],
+      cost: [Wisdom(value: 20000.0), Money(value: 2700000.0)],
+      bypassReservationResources: {"Wisdom", "Money"},
       modifier: [
         MessageModifier(message: "GELÖST: Die Versorgungsketten funktionieren wieder."),
         RemoveTask(task: "Logistisches Chaos (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Money(value: 500000.0), Publicity(value: 10000.0)]),
+        SubtractRes(ressources: [Money(value: 15000000.0), Publicity(value: 740000.0)]),
         RemoveTask(task: "Logistisches Chaos (Krise)"),
         AddTask(task: "Logistisches Chaos (Krise)"),
       ],

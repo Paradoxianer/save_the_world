@@ -35,8 +35,8 @@ final Stage stage31 = Stage(
       name: "Geistliche Rüstung anlegen",
       description: "BEFÄHIGUNG: Stärkt die innere Widerstandskraft der globalen Gemeinschaft.",
       duration: 100000.0,
-      cost: [Faith(value: 100000.0), Wisdom(value: 50000.0)],
-      award: [Faith(value: 50000.0)],
+      cost: [Faith(value: 540000000.0), Wisdom(value: 79000000.0)],
+      award: [Faith(value: 190000000.0)],
       modifier: [
         AddTask(task: "Standhaftigkeit in Verfolgung"),
         RemoveTask(task: "Geistliche Rüstung anlegen"),
@@ -47,7 +47,7 @@ final Stage stage31 = Stage(
       description: "MEILENSTEIN: Zeugnis geben bis zum Äußersten (Limit 5.120.000.000).",
       duration: 900000.0,
       isMilestone: true,
-      cost: [Faith(value: 500000.0), Wisdom(value: 500000.0), Time(value: 16.0)],
+      cost: [Faith(value: 72000000000.0), Wisdom(value: 5000000000.0), Time(value: 16.0)],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "ZEUGNIS: Euer Glaube hat die Welt erschüttert. Limit 5,12 Mrd!"),
@@ -60,8 +60,11 @@ final Stage stage31 = Stage(
       name: "Märtyrer-Gedenken",
       description: "WARTUNG: Bewahrung des Erbes und geistliche Stärkung der Verfolgten.",
       duration: 80000.0,
-      cost: [Time(value: 10.0), Faith(value: 20000.0)],
-      award: [Faith(value: 50000.0), Wisdom(value: 10000.0)],
+      cost: [Time(value: 10.0), Faith(value: 150000000.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.22),
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.016),
+      ],
     ),
     Task(
       name: "Jeden zum Jünger-Macher mobilisieren",
@@ -69,8 +72,8 @@ final Stage stage31 = Stage(
           "Berufung jedes Einzelnen - Milliarden Mitglieder werden sich bewusst, dass sie selbst dafür "
           "verantwortlich sind, andere zu Jesus zu führen (vgl. Matthäus 28,19-20).",
       duration: 100000.0,
-      cost: [Faith(value: 100000.0), Wisdom(value: 50000.0)],
-      award: [Wisdom(value: 20000.0)],
+      cost: [Faith(value: 540000000.0), Wisdom(value: 79000000.0)],
+      award: [Wisdom(value: 28000000.0)],
       modifier: [
         MessageModifier(message: "AUFGEWECKT: Nicht wenige Spezialisten, sondern Milliarden einzelne Jünger machen jetzt Jünger."),
         // Der Vorgänger bleibt, bis hier der eigene Wachstumsträger bereitsteht.
@@ -86,8 +89,11 @@ final Stage stage31 = Stage(
           "und beharrlich für die beten, die die Bewegung am heftigsten bekämpfen, in der Erwartung, dass "
           "Jesus ihnen selbst begegnet, so wie einst dem Verfolger Saulus (Apostelgeschichte 9).",
       duration: 30000.0,
-      cost: [Time(value: 10.0), Faith(value: 20000.0)],
-      award: [Faith(value: 30000.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00226)],
+      cost: [Time(value: 10.0), Faith(value: 67000000.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.1),
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00216),
+      ],
     ),
     Task(
       name: "Nächstenliebe überfließen lassen",
@@ -95,15 +101,18 @@ final Stage stage31 = Stage(
           "längst nicht mehr gehört werden - konkrete, aufopfernde Liebe im Alltag, die niemand ignorieren "
           "kann.",
       duration: 30000.0,
-      cost: [Time(value: 10.0), Faith(value: 15000.0)],
-      award: [Faith(value: 20000.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00226)],
+      cost: [Time(value: 10.0), Faith(value: 67000000.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.1),
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00216),
+      ],
     ),
     Task(
       name: "Dienst der Heilung",
       description: "SYSTEM: Gott tut Wunder weltweit. Zieht Suchende an und generiert Glauben.",
       duration: 150000.0,
       once: true,
-      cost: [Faith(value: 1000000.0), Time(value: 5.0)],
+      cost: [Faith(value: 1600000000.0), Time(value: 5.0)],
       modifier: [
         AutoExecuteModifier(
           intervalMs: 40000,
@@ -120,13 +129,14 @@ final Stage stage31 = Stage(
       description: "KRISE: Ein weltweites Bündnis versucht die Kirche auszulöschen! Reagiere mit Sanftmut und Weisheit.",
       duration: 50000.0,
       timeToSolve: 150000.0,
-      cost: [Faith(value: 200000.0), Wisdom(value: 100000.0)],
+      cost: [Faith(value: 270000000.0), Wisdom(value: 40000000.0)],
+      bypassReservationResources: {"Faith", "Wisdom"},
       modifier: [
         MessageModifier(message: "TREUE: Die Kirche ist aus der Krise gestärkt hervorgegangen."),
         RemoveTask(task: "Globale Christenverfolgung (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 100000000.0), Faith(value: 500000.0)]),
+        SubtractRes(ressources: [Member(value: 38000000.0), Faith(value: 650000000.0)]),
         MessageModifier(message: "KASKADE: Deine Zentren wurden zerschlagen! Die Kirche muss in den Untergrund."),
         RemoveTask(task: "Globale Christenverfolgung (Krise)"),
         AddTask(task: "Untergrund-Netzwerke aufbauen (Krise)"),
@@ -136,13 +146,15 @@ final Stage stage31 = Stage(
       name: "Untergrund-Netzwerke aufbauen (Krise)",
       description: "FOLGE-KRISE: Repariere die zerschlagenen Strukturen im Verborgenen.",
       duration: 100000.0,
-      cost: [Wisdom(value: 200000.0), Time(value: 12.0)],
+      timeToSolve: 180000.0,
+      cost: [Wisdom(value: 82000000.0), Time(value: 12.0)],
+      bypassReservationResources: {"Wisdom"},
       modifier: [
         MessageModifier(message: "WIEDERHERGESTELLT: Die Netzwerke im Untergrund funktionieren."),
         RemoveTask(task: "Untergrund-Netzwerke aufbauen (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 500000000.0)]),
+        SubtractRes(ressources: [Member(value: 64000000.0)]),
         RemoveTask(task: "Untergrund-Netzwerke aufbauen (Krise)"),
         AddTask(task: "Untergrund-Netzwerke aufbauen (Krise)"),
       ],

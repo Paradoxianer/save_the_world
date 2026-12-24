@@ -91,8 +91,32 @@ abarbeiten. Erst danach ins Balancing gehen (`architect_balancing_bot_test`).
 
 - Der Gatekeeper soll das *Ziel* der Stage sein: seine Kosten so wählen, dass
   der Spieler mehrere Durchläufe der Basis-/Chain-Tasks braucht.
-- Awards der Wartungs-Tasks etwas über den Kosten halten (positiver Loop),
-  Krisen als Ressourcen-Senke dagegenhalten.
+- **Preise folgen dem Einkommen, nicht dem Bauchgefühl.** Das Einkommen wächst
+  mit der Mitgliederzahl `M` beim Betreten der Stage. Ab Stage 15 verdient ein
+  gemütlicher Spieler je Minute etwa `0,45 M` Glauben, `0,06 M` Weisheit und
+  (je nach Ausbau) `10-35 M` Geld und `0,7-2,5 M` Ansehen. Richtwerte:
+
+  | Rolle | Preis in Minuten Einkommen |
+  |---|---|
+  | Krise | 0,5 je Ressource (0,8, wenn es nur eine ist), Folgekrise x 1,3 |
+  | Kettenschritt | 1 je Ressource (1,5, wenn es nur eine ist) |
+  | Automatisierung | 5 Geld, 2 Weisheit |
+  | Wachstumsaufgabe | ein Viertel des Geldes, das in ihrer Dauer hereinkommt |
+  | Meilenstein | mit dem Bot messen: gemütlicher Spieler fertig nach 50-90 % der Stage |
+
+- **Eine wiederkehrende Krise darf sich nicht selbst unbezahlbar machen.** Nimmt
+  das Verpassen dieselbe Ressource weg, die das Lösen kostet, muss der Preis
+  innerhalb der Frist sicher verdient sein (`<= 0,4 x Frist` Einkommen).
+  Sonst ist sie ab dem ersten Verpassen eine Endlosschleife (so geschehen mit
+  "Sponsoren-Rückzug" in Stage 19). Jede Strafe braucht eine sichtbare Frist.
+- **Wartung lohnt sich.** Sie kostet nie mehr Weisheit, als sie bringt, und ihr
+  Ertrag wächst mit der Gemeinde: Eine Zeit Wartung ist etwa so viel wert wie
+  eine Zeit Beten (`0,03 M` Glauben oder der Gegenwert).
+- **Beten, Bibellesen und das Wirken des Heiligen Geistes** haben einen
+  Grundbetrag (`base`) plus einen Anteil der Mitglieder. So zählen sie in der
+  Hausgemeinde und bleiben in der Weltkirche unverzichtbar.
+- **Gleicher Name, neue Fassung:** Beim Stage-Wechsel ersetzt die Fassung der
+  neuen Stage die alte. Eine laufende Aufgabe macht an gleicher Stelle weiter.
 - `duration`/`timeToSolve` skalieren mit der Stage-Größe (vgl. Stage 30:
   Minuten statt Sekunden).
 - **Eine Wachstumsaufgabe pro Stage (ab Stage 8).** Ihr Ertrag ist ein Anteil

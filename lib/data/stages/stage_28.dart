@@ -41,7 +41,7 @@ final Stage stage28 = Stage(
           "Gläubigen - aber ein Algorithmus kann Menschen in echter Not nicht wirklich trösten. Der Anschein "
           "geistlicher Betreuung ersetzt nicht die Sache selbst.",
       duration: 180000.0,
-      cost: [Money(value: 2000000000.0), Wisdom(value: 200000.0)],
+      cost: [Money(value: 30000000000.0), Wisdom(value: 20000000.0)],
       modifier: [
         MessageModifier(message: "SYSTEM: Das Netzwerk ist online. Weisheit generiert sich nun passiv."),
         AutoExecuteModifier(
@@ -60,7 +60,7 @@ final Stage stage28 = Stage(
           "Menschen statt nur Algorithmen für die Seelsorge freistellen und tragen.",
       duration: 20000.0,
       cost: [Time(value: 8.0)],
-      award: [Faith(value: 700.0)],
+      award: [Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.24)],
     ),
     Task(
       name: "Wie erreichen wir die Welt für Jesus? (Gebet und Fasten)",
@@ -68,8 +68,8 @@ final Stage stage28 = Stage(
           "stehen gekommen (2. Samuel 24) - sondern Gebet und Fasten stellen die eigentliche Frage neu: "
           "Wie erreichen wir die Welt wirklich für Jesus?",
       duration: 150000.0,
-      cost: [Faith(value: 50000.0), Time(value: 12.0)],
-      award: [Wisdom(value: 10000.0)],
+      cost: [Faith(value: 100000000.0), Time(value: 12.0)],
+      award: [Wisdom(value: 3500000.0)],
       modifier: [
         AddTask(task: "Gespräche mit anderen christlichen Organisationen suchen"),
         RemoveTask(task: "Wie erreichen wir die Welt für Jesus? (Gebet und Fasten)"),
@@ -83,15 +83,15 @@ final Stage stage28 = Stage(
           "in der Sendung eint.",
       duration: 60000.0,
       timeToSolve: 150000.0,
-      cost: [Wisdom(value: 60000.0), Faith(value: 30000.0)],
-      award: [Wisdom(value: 15000.0)],
+      cost: [Wisdom(value: 9900000.0), Faith(value: 67000000.0)],
+      award: [Wisdom(value: 3500000.0)],
       modifier: [
         MessageModifier(message: "DURCHBRUCH: Gemeinsame Sendung wiegt am Ende schwerer als die Unterschiede."),
         AddTask(task: "Einen Bund der Einheit gründen"),
         RemoveTask(task: "Gespräche mit anderen christlichen Organisationen suchen"),
       ],
       missed: [
-        SubtractRes(ressources: [Wisdom(value: 10000.0)]),
+        SubtractRes(ressources: [Wisdom(value: 9900000.0)]),
         MessageModifier(message: "RÜCKSCHLAG: Die Gespräche verlieren sich in Doktrin-Debatten statt in der gemeinsamen Sendung - ein neuer Anlauf ist nötig."),
         RemoveTask(task: "Gespräche mit anderen christlichen Organisationen suchen"),
         AddTask(task: "Gespräche mit anderen christlichen Organisationen suchen"),
@@ -104,7 +104,12 @@ final Stage stage28 = Stage(
           "gewonnen werden (vgl. Apostelgeschichte 2,42) (Limit 640.000.000).",
       duration: 900000.0,
       isMilestone: true,
-      cost: [Wisdom(value: 400000.0), Time(value: 16.0), Faith(value: 250000.0)],
+      cost: [
+        Wisdom(value: 410000000.0),
+        Time(value: 16.0),
+        Faith(value: 5800000000.0),
+        Publicity(value: 17000000000.0),
+      ],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "BUND GESCHLOSSEN: Viele Traditionen, eine Sendung. Limit 640.000.000!"),
@@ -121,8 +126,11 @@ final Stage stage28 = Stage(
       description: "WARTUNG: Die vier Säulen des Bundes lebendig halten, damit er nicht zur bloßen "
           "Erklärung erstarrt.",
       duration: 80000.0,
-      cost: [Time(value: 12.0), Wisdom(value: 20000.0)],
-      award: [Faith(value: 10000.0), Publicity(value: 10000.0)],
+      cost: [Time(value: 12.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.18),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.43),
+      ],
     ),
     Task(
       name: "Die nächste Generation in den Bund hineinrufen",
@@ -130,7 +138,11 @@ final Stage stage28 = Stage(
           "sonst bleibt er nur ein Ereignis der Vergangenheit statt einer lebendigen Bewegung.",
       duration: 20000.0,
       cost: [Time(value: 10.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0042), Wisdom(value: 3000.0), Faith(value: 3000.0)],
+      award: [
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0044),
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0065),
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.09),
+      ],
     ),
     Task(
       name: "Verdacht der Vereinnahmung (Krise)",
@@ -139,14 +151,15 @@ final Stage stage28 = Stage(
           "gewachsene Nähe.",
       duration: 40000.0,
       timeToSolve: 100000.0,
-      cost: [Wisdom(value: 100000.0), Faith(value: 50000.0)],
-      award: [Wisdom(value: 10000.0)],
+      cost: [Wisdom(value: 4900000.0), Faith(value: 34000000.0)],
+      bypassReservationResources: {"Wisdom", "Faith"},
+      award: [Wisdom(value: 1500000.0)],
       modifier: [
         MessageModifier(message: "VERTRAUEN BESTÄTIGT: Demütiges Auftreten überzeugt mehr als jede Erklärung."),
         RemoveTask(task: "Verdacht der Vereinnahmung (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Faith(value: 80000.0), Publicity(value: 300000.0)]),
+        SubtractRes(ressources: [Faith(value: 81000000.0), Publicity(value: 430000000.0)]),
         MessageModifier(message: "KASKADE: Das Misstrauen wächst - ganze Traditionsgemeinschaften erwägen den Rückzug!"),
         RemoveTask(task: "Verdacht der Vereinnahmung (Krise)"),
         AddTask(task: "Rückzug ganzer Traditionsgemeinschaften (Krise)"),
@@ -158,8 +171,9 @@ final Stage stage28 = Stage(
           "Vertrauen muss mühsam neu aufgebaut werden.",
       duration: 50000.0,
       timeToSolve: 120000.0,
-      cost: [Wisdom(value: 200000.0), Faith(value: 100000.0)],
-      award: [Wisdom(value: 20000.0)],
+      cost: [Wisdom(value: 6400000.0), Faith(value: 44000000.0)],
+      bypassReservationResources: {"Wisdom", "Faith"},
+      award: [Wisdom(value: 1900000.0)],
       modifier: [
         MessageModifier(message: "ZURÜCKGEWONNEN: Die zurückgezogenen Traditionen kehren in den Bund zurück."),
         RemoveTask(task: "Rückzug ganzer Traditionsgemeinschaften (Krise)"),

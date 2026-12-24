@@ -45,8 +45,8 @@ final Stage stage19 = Stage(
           "gehört, aber noch keine Gemeinde erlebt. Jede Sendung endet deshalb mit einer Einladung an "
           "einen echten Tisch in der Nähe.",
       duration: 30000.0,
-      cost: [Time(value: 8.0), Publicity(value: 1000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00607)],
+      cost: [Time(value: 8.0), Publicity(value: 160000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00594)],
     ),
     Task(
       name: "Das Feuer am Brennen halten",
@@ -56,14 +56,14 @@ final Stage stage19 = Stage(
           "Technik und Reichweite.",
       duration: 18000.0,
       cost: [Time(value: 6.0)],
-      award: [Faith(value: 350.0)],
+      award: [Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.18)],
     ),
     Task(
       name: "Kampagnen-Logistik planen",
       description: "BEFÄHIGUNG: Schafft die technische Basis für weltweite Medienpräsenz.",
       duration: 40000.0,
-      cost: [Money(value: 200000.0), Wisdom(value: 1000.0)],
-      award: [Wisdom(value: 500.0)],
+      cost: [Money(value: 22000000.0), Wisdom(value: 64000.0)],
+      award: [Wisdom(value: 22000.0)],
       modifier: [
         AddTask(task: "Weltweite Kampagne ausstrahlen"),
         RemoveTask(task: "Kampagnen-Logistik planen"),
@@ -75,8 +75,11 @@ final Stage stage19 = Stage(
           "wächst spürbar, aber Reichweite allein ist nicht dasselbe wie geistliche Tiefe. Die Produktion "
           "kostet Zeit, die dann für echte Begegnung mit Gott fehlt.",
       duration: 60000.0,
-      cost: [Money(value: 1000000.0), Publicity(value: 5000.0), Time(value: 10.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.02), Publicity(value: 2000.0)],
+      cost: [Money(value: 22000000.0), Publicity(value: 1300000.0), Time(value: 10.0)],
+      award: [
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.02),
+        Publicity(value: 450000.0),
+      ],
       // VERSUCHUNG: schnelles Wachstum, das später eingeholt werden muss. Die
       // gesunde Wachstumsaufgabe ruht, bis die Folgekrise gelöst oder
       // verstrichen ist - sonst ließe sich beides einfach parallel klicken.
@@ -95,6 +98,7 @@ final Stage stage19 = Stage(
       duration: 45000.0,
       timeToSolve: 90000.0,
       cost: [Time(value: 10.0), Faith(value: 1.0, multiplierResourceName: "Faith", multiplierValue: 0.1)],
+      bypassReservationResources: {"Faith"},
       modifier: [
         MessageModifier(message: "WURZELN GESCHLAGEN: Aus Zuschauern sind Geschwister geworden."),
         EnableTaskModifier(taskName: "Vom Bildschirm in die Gemeinschaft einladen"),
@@ -116,7 +120,12 @@ final Stage stage19 = Stage(
           "und Formate drohen wichtiger zu werden als das, was eigentlich gesagt werden soll.",
       duration: 120000.0,
       isMilestone: true,
-      cost: [Money(value: 9000000.0), Wisdom(value: 12000.0), Publicity(value: 8000.0), Faith(value: 4000.0)],
+      cost: [
+        Money(value: 190000000.0),
+        Wisdom(value: 1500000.0),
+        Publicity(value: 4700000.0),
+        Faith(value: 29000000.0),
+      ],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "MEDIENMACHT: Ihr seid nun ein globaler Informationslieferant. Limit 2.500.000!"),
@@ -136,22 +145,26 @@ final Stage stage19 = Stage(
       name: "Mediale Reichweite sichern",
       description: "WARTUNG: Stetiger Betrieb des internationalen Mediennetzwerks.",
       duration: 50000.0,
-      cost: [Time(value: 4.0), Money(value: 50000.0)],
-      award: [Publicity(value: 1000.0), Wisdom(value: 500.0)],
+      cost: [Time(value: 4.0), Money(value: 1800000.0)],
+      award: [
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.12),
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0066),
+      ],
     ),
     Task(
       name: "Globaler PR-Shitstorm (Krise)",
       description: "KRISE: Eine koordinierte Attacke gegen die Bewegung verbreitet sich rasend schnell!",
       duration: 15000.0,
       timeToSolve: 40000.0, // Sehr schnell
-      cost: [Wisdom(value: 3000.0), Publicity(value: 15000.0)],
-      award: [Wisdom(value: 1000.0)],
+      cost: [Wisdom(value: 32000.0), Publicity(value: 340000.0)],
+      bypassReservationResources: {"Wisdom", "Publicity"},
+      award: [Wisdom(value: 9500.0)],
       modifier: [
         MessageModifier(message: "BERUHIGT: Souveräne Kommunikation hat den Sturm gestoppt."),
         RemoveTask(task: "Globaler PR-Shitstorm (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Publicity(value: 50000.0), Member(value: 5000.0)]),
+        SubtractRes(ressources: [Publicity(value: 1500000.0), Member(value: 10000.0)]),
         MessageModifier(message: "KASKADE: Der Vertrauensverlust führt zum Rückzug wichtiger Geldgeber!"),
         RemoveTask(task: "Globaler PR-Shitstorm (Krise)"),
         AddTask(task: "Sponsoren-Rückzug (Krise)"),
@@ -162,13 +175,14 @@ final Stage stage19 = Stage(
       description: "FOLGE-KRISE: Wichtige Finanzquellen versiegen aufgrund des PR-Schadens.",
       duration: 30000.0,
       timeToSolve: 60000.0,
-      cost: [Publicity(value: 20000.0), Money(value: 500000.0)],
+      cost: [Publicity(value: 840000.0), Money(value: 9000000.0)],
+      bypassReservationResources: {"Publicity", "Money"},
       modifier: [
         MessageModifier(message: "GEKLÄRT: Das Vertrauen der Geldgeber wurde mühsam wiederhergestellt."),
         RemoveTask(task: "Sponsoren-Rückzug (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Money(value: 2000000.0), Faith(value: 5000.0)]),
+        SubtractRes(ressources: [Money(value: 40000000.0), Faith(value: 840000.0)]),
         RemoveTask(task: "Sponsoren-Rückzug (Krise)"),
         AddTask(task: "Sponsoren-Rückzug (Krise)"),
       ],

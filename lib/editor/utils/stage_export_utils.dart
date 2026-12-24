@@ -130,7 +130,8 @@ class StageExportUtils {
        final multiplier = res.multiplierResourceName != null 
           ? ', multiplierResourceName: "${res.multiplierResourceName}", multiplierValue: ${res.multiplierValue}' 
           : '';
-       return '${res.name}(value: ${res.value}$multiplier)';
+       final base = res.base != 0.0 ? ', base: ${res.base}' : '';
+       return '${res.name}(value: ${res.definedValue}$multiplier$base)';
     }).join(', ');
   }
   

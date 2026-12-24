@@ -45,13 +45,16 @@ final Stage stage25 = Stage(
           "ohne Bühne und ohne Schlagzeile.",
       duration: 30000.0,
       cost: [Time(value: 8.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00702), Faith(value: 1000.0)],
+      award: [
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00657),
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.072),
+      ],
     ),
     Task(
       name: "Globales Jüngerschafts-Netzwerk",
       description: "DELEGATION: Dezentrale Strukturen zur Begleitung von Millionen Gläubigen weltweit.",
       duration: 150000.0,
-      cost: [Wisdom(value: 20000.0), Money(value: 5000000.0)],
+      cost: [Wisdom(value: 2500000.0), Money(value: 3400000000.0)],
       modifier: [
         MessageModifier(message: "MULTIPLIKATION: Das Netzwerk wächst nun eigenständig durch Jüngerschaft."),
         AutoExecuteModifier(
@@ -70,8 +73,8 @@ final Stage stage25 = Stage(
       name: "Kontinentale Strategieplanung",
       description: "BEFÄHIGUNG: Erarbeitet die Vision für den Sprung auf 100 Millionen Mitglieder.",
       duration: 150000.0,
-      cost: [Wisdom(value: 15000.0), Time(value: 12.0)],
-      award: [Wisdom(value: 5000.0)],
+      cost: [Wisdom(value: 1900000.0), Time(value: 12.0)],
+      award: [Wisdom(value: 440000.0)],
       modifier: [
         AddTask(task: "Weltweite Allianz festigen"),
         RemoveTask(task: "Kontinentale Strategieplanung"),
@@ -82,7 +85,12 @@ final Stage stage25 = Stage(
       description: "MEILENSTEIN: Offizieller Zusammenschluss aller kontinentalen Verbände (Limit 80.000.000).",
       duration: 250000.0,
       isMilestone: true,
-      cost: [Money(value: 50000000.0), Wisdom(value: 100000.0), Publicity(value: 50000.0), Faith(value: 60000.0)],
+      cost: [
+        Money(value: 17000000000.0),
+        Wisdom(value: 44000000.0),
+        Publicity(value: 970000000.0),
+        Faith(value: 790000000.0),
+      ],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "DURCHBRUCH: Die globale Allianz ist unerschütterlich. Limit 80.000.000!"),
@@ -95,21 +103,25 @@ final Stage stage25 = Stage(
       name: "Allianz operativ führen",
       description: "WARTUNG: Tägliche Abstimmung der weltweiten Kirchenleitung.",
       duration: 60000.0,
-      cost: [Time(value: 10.0), Wisdom(value: 10000.0)],
-      award: [Faith(value: 2000.0), Publicity(value: 5000.0)],
+      cost: [Time(value: 10.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.15),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.31),
+      ],
     ),
     Task(
       name: "Währungskrise (Krise)",
       description: "KRISE: Instabile Märkte bedrohen die globalen Rücklagen der Allianz!",
       duration: 30000.0,
       timeToSolve: 80000.0,
-      cost: [Wisdom(value: 20000.0), Money(value: 10000000.0)],
+      cost: [Wisdom(value: 630000.0), Money(value: 340000000.0)],
+      bypassReservationResources: {"Wisdom", "Money"},
       modifier: [
         MessageModifier(message: "STABILISIERT: Kluge Umschichtungen haben den Staatsbankrott abgewendet."),
         RemoveTask(task: "Währungskrise (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Money(value: 100000000.0), Publicity(value: 20000.0)]),
+        SubtractRes(ressources: [Money(value: 800000000.0), Publicity(value: 48000000.0)]),
         MessageModifier(message: "FINANZKOLLAPS: Massive Verluste schränken die globale Handlungsfähigkeit ein!"),
         RemoveTask(task: "Währungskrise (Krise)"),
         AddTask(task: "Währungskrise (Krise)"),

@@ -43,7 +43,7 @@ final Stage stage13 = Stage(
           "euch hängen, sondern an Christus.",
       duration: 30000.0,
       cost: [Time(value: 6.0), Money(value: 10000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0201)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0214)],
     ),
     Task(
       name: "DNA-Transfer Workshop",
@@ -52,7 +52,10 @@ final Stage stage13 = Stage(
           "Menschen physisch an einen Ort zu bringen.",
       duration: 25000.0,
       cost: [Time(value: 5.0), Wisdom(value: 200.0), Faith(value: 200.0)],
-      award: [Faith(value: 300.0), Wisdom(value: 400.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.075),
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.04),
+      ],
       modifier: [AddTask(task: "Internationale Konferenz")],
     ),
     Task(
@@ -80,7 +83,7 @@ final Stage stage13 = Stage(
           "gemeinsamen Kernwerte über Landesgrenzen hinweg (Limit 50.000).",
       duration: 60000.0,
       isMilestone: true,
-      cost: [Money(value: 200000.0), Publicity(value: 1000.0), Wisdom(value: 2000.0)],
+      cost: [Money(value: 540000.0), Publicity(value: 52000.0), Wisdom(value: 10000.0)],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "DURCHBRUCH: Globale Einheit erreicht! Limit auf 50.000 erhöht."),
@@ -93,8 +96,11 @@ final Stage stage13 = Stage(
       name: "Internationale Allianz pflegen",
       description: "WARTUNG: Unterstützung der weltweiten Partnernetzwerke.",
       duration: 30000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 500.0)],
-      award: [Faith(value: 200.0), Publicity(value: 100.0)],
+      cost: [Time(value: 4.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.06),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.01),
+      ],
     ),
     Task(
       name: "Theologische Grundsatzfrage (Krise)",

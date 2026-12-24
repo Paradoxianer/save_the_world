@@ -50,14 +50,17 @@ final Stage stage15 = Stage(
           "braucht Menschen, die mit ihm weitergehen.",
       duration: 30000.0,
       cost: [Time(value: 6.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0155), Faith(value: 100.0)],
+      award: [
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.016),
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.054),
+      ],
     ),
     Task(
       name: "Weltweite Kampagne planen",
       description: "BEFÄHIGUNG: Vorbereitung einer globalen Aktion für Gerechtigkeit.",
       duration: 30000.0,
-      cost: [Wisdom(value: 1000.0), Publicity(value: 500.0)],
-      award: [Wisdom(value: 200.0)],
+      cost: [Wisdom(value: 2900.0), Publicity(value: 18000.0)],
+      award: [Wisdom(value: 1000.0)],
       modifier: [
         AddTask(task: "Weltweite Kampagne starten"),
         RemoveTask(task: "Weltweite Kampagne planen"),
@@ -68,7 +71,7 @@ final Stage stage15 = Stage(
       description: "MEILENSTEIN: Ein globales Signal, das Millionen erreicht (Limit 250.000).",
       duration: 80000.0,
       isMilestone: true,
-      cost: [Money(value: 1000000.0), Publicity(value: 5000.0), Faith(value: 2000.0)],
+      cost: [Money(value: 3600000.0), Publicity(value: 450000.0), Faith(value: 430000.0)],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "IMPULS: Die Welt hat zugehört. Die Bewegung wächst! Limit 250.000."),
@@ -84,8 +87,8 @@ final Stage stage15 = Stage(
           "kaum zu erreichen wäre. Der Preis läuft dauerhaft mit: Glaube blutet aus, solange diese "
           "Ausrichtung besteht.",
       duration: 30000.0,
-      cost: [Time(value: 6.0), Publicity(value: 500.0)],
-      award: [Money(value: 300000.0), Publicity(value: 2000.0)],
+      cost: [Time(value: 6.0), Publicity(value: 18000.0)],
+      award: [Money(value: 500000.0), Publicity(value: 37000.0)],
       modifier: [
         MessageModifier(message: "KURSWECHSEL: Die Bewegung tritt jetzt öffentlich als Aktivistenorganisation auf."),
         AutoExecuteModifier(
@@ -103,8 +106,11 @@ final Stage stage15 = Stage(
       name: "Globale Anliegen vertreten",
       description: "WARTUNG: Stetige Arbeit an den Zielen der Bewegung.",
       duration: 30000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 500.0)],
-      award: [Publicity(value: 200.0), Faith(value: 100.0)],
+      cost: [Time(value: 4.0)],
+      award: [
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.014),
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.06),
+      ],
     ),
     Task(
       name: "Korruption durch das große Geld",
@@ -114,14 +120,14 @@ final Stage stage15 = Stage(
       duration: 20000.0,
       timeToSolve: 90000.0,
       bypassReservationResources: {"Wisdom", "Faith"},
-      cost: [Wisdom(value: 750.0), Faith(value: 500.0)],
-      award: [Wisdom(value: 200.0)],
+      cost: [Wisdom(value: 1400.0), Faith(value: 11000.0)],
+      award: [Wisdom(value: 430.0)],
       modifier: [
         MessageModifier(message: "OFFENGELEGT: Volle Transparenz über alle Mittel stellt das Vertrauen wieder her."),
         RemoveTask(task: "Korruption durch das große Geld"),
       ],
       missed: [
-        SubtractRes(ressources: [Money(value: 100000.0), Publicity(value: 5000.0), Faith(value: 300.0)]),
+        SubtractRes(ressources: [Money(value: 300000.0), Publicity(value: 22000.0), Faith(value: 26000.0)]),
         MessageModifier(message: "SKANDAL: Berichte über Misswirtschaft schockieren Öffentlichkeit und eigene Leute."),
         RemoveTask(task: "Korruption durch das große Geld"),
         AddTask(task: "Finanzielle Transparenz schaffen"), // Folge-Task bei Misserfolg
@@ -132,7 +138,7 @@ final Stage stage15 = Stage(
       description: "FOLGE-KRISE: Repariere den Vertrauensschaden mit offengelegten Finanzberichten und "
           "unabhängiger Prüfung.",
       duration: 25000.0,
-      cost: [Money(value: 50000.0), Wisdom(value: 1000.0)],
+      cost: [Money(value: 250000.0), Wisdom(value: 2900.0)],
       modifier: [
         RemoveTask(task: "Finanzielle Transparenz schaffen"),
       ],
@@ -144,14 +150,15 @@ final Stage stage15 = Stage(
           "Klarheit, kein PR-Statement, kann diese Frage beantworten.",
       duration: 18000.0,
       timeToSolve: 55000.0,
-      cost: [Time(value: 10.0), Faith(value: 300.0)],
-      award: [Faith(value: 150.0)],
+      cost: [Time(value: 10.0), Faith(value: 8100.0)],
+      bypassReservationResources: {"Faith"},
+      award: [Faith(value: 5300.0)],
       modifier: [
         MessageModifier(message: "NEU AUSGERICHTET: Die Bewegung besinnt sich glaubwürdig auf ihren Ursprung."),
         RemoveTask(task: "Wer sind wir eigentlich noch?"),
       ],
       missed: [
-        SubtractRes(ressources: [Faith(value: 800.0), Member(value: 5000.0)]),
+        SubtractRes(ressources: [Faith(value: 26000.0), Member(value: 1500.0)]),
         MessageModifier(message: "ENTFREMDET: Enttäuschte Mitglieder wenden sich ab - die Bewegung hat ihre Mitte verloren."),
         RemoveTask(task: "Wer sind wir eigentlich noch?"),
         AddTask(task: "Wer sind wir eigentlich noch?"),

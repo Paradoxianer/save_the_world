@@ -6,6 +6,7 @@ class Time extends Ressource {
     double? value,
     super.multiplierResourceName,
     super.multiplierValue,
+    super.base,
   }) : super(
           name: "Time",
           description: "wieviel Zeit du hast",
@@ -20,6 +21,7 @@ class Time extends Ressource {
       value: (json['value'] as num?)?.toDouble(),
       multiplierResourceName: json['multiplierResourceName'] as String?,
       multiplierValue: (json['multiplierValue'] as num?)?.toDouble(),
+      base: (json['base'] as num?)?.toDouble() ?? 0.0,
     );
   }
 

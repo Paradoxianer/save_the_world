@@ -47,7 +47,10 @@ final Stage stage26 = Stage(
           "hört die Welt nicht mehr viele Stimmen, sondern eine Botschaft.",
       duration: 30000.0,
       cost: [Time(value: 8.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00667), Faith(value: 2000.0)],
+      award: [
+        Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00654),
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.072),
+      ],
     ),
     Task(
       name: "Weltweites Gebet für Einheit",
@@ -55,8 +58,8 @@ final Stage stage26 = Stage(
           "selbst für die Einheit seiner Nachfolger gebetet hat: \"dass sie alle eins seien... damit die "
           "Welt glaube\" (Johannes 17,21).",
       duration: 100000.0,
-      cost: [Faith(value: 20000.0), Wisdom(value: 10000.0)],
-      award: [Faith(value: 5000.0)],
+      cost: [Faith(value: 18000000.0), Wisdom(value: 2500000.0)],
+      award: [Faith(value: 6200000.0)],
       modifier: [
         AddTask(task: "Ein gemeinsames Bekenntnis zu Jesus ablegen"),
         RemoveTask(task: "Weltweites Gebet für Einheit"),
@@ -69,7 +72,7 @@ final Stage stage26 = Stage(
           "160.000.000).",
       duration: 450000.0,
       isMilestone: true,
-      cost: [Wisdom(value: 100000.0), Time(value: 16.0), Faith(value: 70000.0)],
+      cost: [Wisdom(value: 91000000.0), Time(value: 16.0), Faith(value: 1600000000.0)],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "EINHEIT: Das gemeinsame Bekenntnis trägt über alle Grenzen hinweg. Limit 160.000.000!"),
@@ -83,8 +86,11 @@ final Stage stage26 = Stage(
       description: "WARTUNG: Stetige Begleitung der regionalen Gemeinschaften, damit aus dem Bekenntnis "
           "gelebte Liebe wird und keine bloße Erklärung bleibt.",
       duration: 60000.0,
-      cost: [Time(value: 10.0), Wisdom(value: 10000.0)],
-      award: [Faith(value: 5000.0), Wisdom(value: 2000.0)],
+      cost: [Time(value: 10.0), Wisdom(value: 260000.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.22),
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.016),
+      ],
     ),
     Task(
       name: "Weltweites Logistik-Netzwerk",
@@ -92,7 +98,7 @@ final Stage stage26 = Stage(
           "aber rein logistisches Wachstum ohne geistliche Rückbindung zehrt bei dieser Größe schnell am "
           "Glauben.",
       duration: 200000.0,
-      cost: [Money(value: 500000000.0), Wisdom(value: 60000.0)],
+      cost: [Money(value: 6700000000.0), Wisdom(value: 4900000.0)],
       modifier: [
         MessageModifier(message: "LOGISTIK: Eure Flotten erreichen nun jeden Winkel der Erde. Publicity automatisiert."),
         AutoExecuteModifier(
@@ -112,7 +118,7 @@ final Stage stage26 = Stage(
           "trotzdem nötig.",
       duration: 20000.0,
       cost: [Time(value: 8.0)],
-      award: [Faith(value: 500.0)],
+      award: [Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.24)],
     ),
     Task(
       name: "Die Liebe erkaltet (Krise)",
@@ -122,15 +128,16 @@ final Stage stage26 = Stage(
           "(Matthäus 24,12).",
       duration: 30000.0,
       timeToSolve: 90000.0,
-      cost: [Faith(value: 15000.0), Wisdom(value: 10000.0)],
-      award: [Faith(value: 2000.0)],
+      cost: [Faith(value: 8900000.0), Wisdom(value: 1200000.0)],
+      bypassReservationResources: {"Faith", "Wisdom"},
+      award: [Faith(value: 2700000.0)],
       modifier: [
         MessageModifier(message: "\"Daran wird jedermann erkennen, dass ihr meine Jünger seid, wenn ihr Liebe untereinander habt\" (Johannes 13,35) - gelebte Liebe über Lagergrenzen hinweg heilt den Riss."),
         RemoveTask(task: "Die Liebe erkaltet (Krise)"),
       ],
       missed: [
         SubtractRes(ressources: [
-          Faith(value: 20000.0),
+          Faith(value: 21000000.0),
           Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.05),
         ]),
         MessageModifier(message: "KASKADE: Aus Rivalität wird offener Bruch - ganze Teile der Bewegung sagen sich los!"),
@@ -144,15 +151,16 @@ final Stage stage26 = Stage(
           "alle eins seien\" (Johannes 17,21) - kann die Spaltung noch aufhalten.",
       duration: 40000.0,
       timeToSolve: 100000.0,
-      cost: [Faith(value: 40000.0), Wisdom(value: 20000.0)],
-      award: [Faith(value: 5000.0)],
+      cost: [Faith(value: 12000000.0), Wisdom(value: 1600000.0)],
+      bypassReservationResources: {"Faith", "Wisdom"},
+      award: [Faith(value: 3500000.0)],
       modifier: [
         MessageModifier(message: "EINHEIT WIEDERHERGESTELLT: Über alle Lagergrenzen hinweg wird die Liebe neu sichtbar."),
         RemoveTask(task: "Große Spaltung (Krise)"),
       ],
       missed: [
         SubtractRes(ressources: [
-          Faith(value: 30000.0),
+          Faith(value: 32000000.0),
           Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.25),
         ]),
         MessageModifier(message: "ZERBROCHEN: Ganze Teile der Bewegung sagen sich endgültig los."),

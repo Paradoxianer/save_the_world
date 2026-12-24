@@ -50,8 +50,8 @@ final Stage stage20 = Stage(
           "11,22-26) - starke Netzwerke behalten ihre besten Leiter nicht für sich, sondern geben sie "
           "dorthin, wo gerade etwas aufbricht.",
       duration: 30000.0,
-      cost: [Time(value: 8.0), Money(value: 200000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00744)],
+      cost: [Time(value: 8.0), Money(value: 4900000.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00839)],
     ),
     Task(
       name: "Ein Aufsichtsgremium einsetzen, das dich wirklich stoppen kann",
@@ -60,8 +60,8 @@ final Stage stage20 = Stage(
           "schafft Spendervertrauen, aber Strukturen ohne geistliche Tiefe erstarren irgendwann zu bloßer "
           "Bürokratie.",
       duration: 25000.0,
-      cost: [Money(value: 300000.0), Wisdom(value: 2000.0)],
-      award: [Wisdom(value: 300.0)],
+      cost: [Money(value: 78000000.0), Wisdom(value: 190000.0)],
+      award: [Wisdom(value: 48000.0)],
       modifier: [
         MessageModifier(message: "SYSTEM: Das Gremium ist eingesetzt und beginnt, die Finanzen zu professionalisieren."),
         AutoExecuteModifier(
@@ -81,14 +81,22 @@ final Stage stage20 = Stage(
           "Gremium allein nie sehen würde.",
       duration: 18000.0,
       cost: [Time(value: 6.0)],
-      award: [Faith(value: 450.0), Wisdom(value: 300.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.09),
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0066),
+      ],
     ),
     Task(
       name: "Globale Allianz gründen",
       description: "MEILENSTEIN: Formierung einer Allianz über alle Kontinente (Limit 5.000.000).",
       duration: 80000.0,
       isMilestone: true,
-      cost: [Money(value: 12000000.0), Wisdom(value: 15000.0), Publicity(value: 8000.0), Faith(value: 5000.0)],
+      cost: [
+        Money(value: 350000000.0),
+        Wisdom(value: 3000000.0),
+        Publicity(value: 32000000.0),
+        Faith(value: 38000000.0),
+      ],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "WACHSTUM: Die Allianz steht! Limit auf 5.000.000 erhöht."),
@@ -103,8 +111,11 @@ final Stage stage20 = Stage(
           "Sprachen sind das eine, aber jetzt wollen auch das Aufsichtsgremium und die geistlichen "
           "Begleiter ehrlich eingebunden werden, nicht nur informiert.",
       duration: 35000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 1000.0)],
-      award: [Faith(value: 200.0), Publicity(value: 200.0)],
+      cost: [Time(value: 4.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.06),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.095),
+      ],
     ),
     Task(
       name: "Wer kommt nach dir? (Krise)",
@@ -113,14 +124,14 @@ final Stage stage20 = Stage(
       duration: 20000.0,
       timeToSolve: 90000.0,
       bypassReservationResources: {"Wisdom", "Faith"},
-      cost: [Wisdom(value: 1000.0), Faith(value: 1000.0)],
-      award: [Wisdom(value: 500.0)],
+      cost: [Wisdom(value: 48000.0), Faith(value: 350000.0)],
+      award: [Wisdom(value: 14000.0)],
       modifier: [
         MessageModifier(message: "GEREGELT: Ein erster, echter Nachfolgeplan steht."),
         RemoveTask(task: "Wer kommt nach dir? (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Faith(value: 3000.0), Publicity(value: 15000.0)]),
+        SubtractRes(ressources: [Faith(value: 840000.0), Publicity(value: 2700000.0)]),
         MessageModifier(message: "KASKADE: Ohne geregelte Nachfolge brechen offene Machtkämpfe aus!"),
         RemoveTask(task: "Wer kommt nach dir? (Krise)"),
         AddTask(task: "Machtkampf um die Nachfolge (Krise)"), // Kaskade
@@ -133,14 +144,14 @@ final Stage stage20 = Stage(
       duration: 30000.0,
       timeToSolve: 110000.0,
       bypassReservationResources: {"Money", "Wisdom", "Faith"},
-      cost: [Money(value: 1000000.0), Wisdom(value: 2000.0), Faith(value: 2000.0)],
-      award: [Wisdom(value: 1000.0)],
+      cost: [Money(value: 25000000.0), Wisdom(value: 62000.0), Faith(value: 460000.0)],
+      award: [Wisdom(value: 19000.0)],
       modifier: [
         MessageModifier(message: "BEIGELEGT: Eine gemeinsam getragene Übergangslösung hält die Allianz zusammen."),
         RemoveTask(task: "Machtkampf um die Nachfolge (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 100000.0), Faith(value: 4000.0)]),
+        SubtractRes(ressources: [Member(value: 75000.0), Faith(value: 1300000.0)]),
         MessageModifier(message: "ZERBROCHEN: Ganze Fraktionen spalten sich in der ungelösten Machtfrage ab."),
         RemoveTask(task: "Machtkampf um die Nachfolge (Krise)"),
         AddTask(task: "Machtkampf um die Nachfolge (Krise)"),

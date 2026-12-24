@@ -41,15 +41,18 @@ final Stage stage8 = Stage(
           "trägt, statt vieler einzelner Gemeinden unter einem Dach.",
       duration: 15000.0,
       cost: [Time(value: 4.0), Faith(value: 300.0)],
-      award: [Faith(value: 500.0), Publicity(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00709)],
+      award: [Faith(value: 500.0), Publicity(value: 50.0), Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.00694)],
       modifier: [AddTask(task: "Filialnetzwerk unter einer Vision vereinen")],
     ),
     Task(
       name: "Budget erstellen",
       description: "Auch eine gemeinsame Vision braucht Geld, um an jedem Standort umgesetzt zu werden.",
       duration: 15000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 100.0)],
-      award: [Money(value: 500.0), Wisdom(value: 20.0)],
+      cost: [Time(value: 4.0), Wisdom(value: 20.0)],
+      award: [
+        Money(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.62),
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.025),
+      ],
       modifier: [AddTask(task: "Budget verteidigen")],
     ),
     Task(
@@ -57,7 +60,10 @@ final Stage stage8 = Stage(
       description: "Überzeuge die Gremien von den notwendigen Ausgaben.",
       duration: 10000.0,
       cost: [Time(value: 2.0), Faith(value: 50.0)],
-      award: [Wisdom(value: 30.0), Money(value: 1000.0)],
+      award: [
+        Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.038),
+        Money(value: 1.0, multiplierResourceName: "Member", multiplierValue: 1.2),
+      ],
       modifier: [AddTask(task: "Filialnetzwerk unter einer Vision vereinen")],
     ),
     Task(
@@ -79,8 +85,11 @@ final Stage stage8 = Stage(
       name: "Filialnetzwerk betreuen",
       description: "WARTUNG: Sorge für geistliche Einheit zwischen den Standorten.",
       duration: 25000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 50.0)],
-      award: [Faith(value: 100.0), Publicity(value: 100.0)],
+      cost: [Time(value: 4.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.12),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.12),
+      ],
     ),
     Task(
       name: "Kassendifferenz finden",

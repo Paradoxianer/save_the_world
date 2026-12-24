@@ -22,16 +22,11 @@ final Stage stage3 = Stage(
   activeTasks: ["Bibellesen", "Beten", "Kollekte", "Schlafen", "Öffentlicher Gottesdienst", "Vom Burnout erholen"],
   allTasks: [
     ...fsjQuestline,
-    Task(name: "Schlafen", duration: 8000.0, cost: [Time(value: 8.0)], award: [Time(value: 24.0)]),
+    baseSleep,
     burnoutRecovery,
-    Task(name: "Bibellesen", duration: 3000.0, cost: [Time(value: 1.0)], award: [Faith(value: 15.0)]),
-    Task(name: "Beten", duration: 4000.0, cost: [Time(value: 1.0)], award: [Faith(value: 15.0)]),
-    Task(
-      name: "Kollekte",
-      duration: 3000.0,
-      cost: [Time(value: 1.0)],
-      modifier: [MultiplyRes(targetResName: "Money", factorResName: "Member", multiplier: 0.7)],
-    ),
+    baseBible,
+    basePrayer,
+    collectMoney,
     Task(
       name: "Öffentlicher Gottesdienst",
       description: "Jeden Sonntag für die ganze Stadt.",

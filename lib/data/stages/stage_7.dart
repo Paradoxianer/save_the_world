@@ -32,7 +32,7 @@ final Stage stage7 = Stage(
           "beliebige Gnade, oder zu viel Fokus auf Wunder ohne Fundament. Ein bewusster Blick auf die eigene "
           "Verkündigung hält die Balance zwischen Gesetzlichkeit, Gnade und dem Wirken des Heiligen Geistes.",
       duration: 12000.0,
-      cost: [Time(value: 6.0), Wisdom(value: 80.0)],
+      cost: [Time(value: 6.0), Wisdom(value: 60.0)],
       award: [Wisdom(value: 60.0), Faith(value: 20.0)],
       modifier: [
         AddTask(task: "Satellitengemeinden gründen"),
@@ -44,7 +44,7 @@ final Stage stage7 = Stage(
       description: "WARTUNG: Gesetzlichkeit, Gnade und Raum für den Heiligen Geist bleiben nur im Gleichgewicht, "
           "wenn immer wieder bewusst nachjustiert wird - keiner der drei darf die anderen verdrängen.",
       duration: 15000.0,
-      cost: [Time(value: 5.0), Wisdom(value: 40.0)],
+      cost: [Time(value: 5.0), Wisdom(value: 15.0)],
       award: [Faith(value: 25.0), Wisdom(value: 15.0)],
     ),
     Task(
@@ -98,7 +98,7 @@ final Stage stage7 = Stage(
       name: "Satellitengemeinden koordinieren",
       description: "WARTUNG: Unterstützung der verschiedenen Standorte im Dienst.",
       duration: 25000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 100.0)],
+      cost: [Time(value: 4.0), Wisdom(value: 50.0)],
       award: [Faith(value: 50.0), Wisdom(value: 50.0)],
     ),
   ],

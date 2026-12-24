@@ -25,9 +25,9 @@ final Stage stage2 = Stage(
   randomTasks: ["Rechnung nicht bezahlt"],
   allTasks: [
     ...fsjQuestline,
-    Task(name: "Schlafen", duration: 8000.0, cost: [Time(value: 8.0)], award: [Time(value: 24.0)]),
-    Task(name: "Bibellesen", duration: 3000.0, cost: [Time(value: 1.0)], award: [Faith(value: 15.0)]),
-    Task(name: "Beten", duration: 4000.0, cost: [Time(value: 1.0)], award: [Faith(value: 15.0)]),
+    baseSleep,
+    baseBible,
+    basePrayer,
     Task(
       name: "Kollekte",
       description: "Regelmäßige Spenden der Mitglieder.",
@@ -84,7 +84,7 @@ final Stage stage2 = Stage(
       description: "Du gibst den ersten Kleingruppen eigene ehrenamtliche Leiter - bei dieser Größe kennst du "
           "noch jeden persönlich, das kostet dich nichts außer der Berufung selbst.",
       duration: 10000.0,
-      cost: [Time(value: 3.0), Wisdom(value: 10.0)],
+      cost: [Time(value: 3.0), Wisdom(value: 8.0)],
       award: [Wisdom(value: 8.0), Member(value: 0.5)],
     ),
     Task(

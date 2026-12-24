@@ -4,14 +4,19 @@ import 'package:save_the_world_flutter_app/globals.dart';
 import 'package:save_the_world_flutter_app/models/AddToRandom.model.dart';
 import 'package:save_the_world_flutter_app/models/addtask.model.dart';
 import 'package:save_the_world_flutter_app/models/autoexecute.model.dart';
+import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
+import 'package:save_the_world_flutter_app/models/member.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/modifier.model.dart';
 import 'package:save_the_world_flutter_app/models/removetask.model.dart';
+import 'package:save_the_world_flutter_app/models/ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/setmax.model.dart';
 import 'package:save_the_world_flutter_app/models/stage.model.dart';
 import 'package:save_the_world_flutter_app/models/starttaks.model.dart';
 import 'package:save_the_world_flutter_app/models/stoptaks.model.dart';
+import 'package:save_the_world_flutter_app/models/subtractres.model.dart';
 import 'package:save_the_world_flutter_app/models/task.model.dart';
 import 'package:save_the_world_flutter_app/models/task_activation.modifier.dart';
+import 'package:save_the_world_flutter_app/models/wisdome.ressource.model.dart';
 import 'package:save_the_world_flutter_app/stages.dart';
 
 /// Stage-Integritäts-Check: Das Sicherheitsnetz für den Task-Listen-Bau.
@@ -261,6 +266,44 @@ void main() {
           }
         }
       }
+      expect(errors, isEmpty, reason: '\n  ${errors.join("\n  ")}');
+    });
+
+    test('Wiederholbare Aufgaben kosten nie mehr Weisheit, als sie bringen', () {
+      // Weisheit ist die knappste Ressource. Eine Wartung, die sie verbraucht,
+      // ist eine Falle: Wer fleißig alles erledigt, steht vor der nächsten
+      // Krise mit leeren Händen da.
+      final errors = <String>[];
+      double wisdom(List<Ressource> list) =>
+          list.where((r) => r.name == Wisdom().name).fold(0.0, (sum, r) => sum + r.value);
+      final game = Game.getInstance()..isLoading = true;
+      game.initRes();
+      final thresholds = levels.keys.toList();
+      for (final stage in allStages.skip(2)) {
+        Game.ressources[Member().name]!.setValue(thresholds[stage.level - 1].toDouble());
+        for (final t in stage.allTasks) {
+          final removesItself = t.myModifier.any((m) => m is RemoveTask && m.nameOfTask == t.name);
+          final isUpkeep = !t.once &&
+              !removesItself &&
+              t.timeToSolve.isInfinite &&
+              !t.myModifier.any((m) => m is AutoExecuteModifier) &&
+              // Freischalten und Lösen von Krisen ist eine Gegenleistung.
+              !t.myModifier.any((m) => m is AddTask || m is RemoveTask);
+          if (isUpkeep && wisdom(t.cost) > wisdom(t.award) + 1e-9) {
+            errors.add("Stage ${stage.level}: '${t.name}' kostet ${wisdom(t.cost)} und bringt ${wisdom(t.award)}.");
+          }
+        }
+      }
+      expect(errors, isEmpty, reason: '\n  ${errors.join("\n  ")}');
+    });
+
+    test('Wer eine Krise verpasst, hatte eine sichtbare Frist', () {
+      final errors = [
+        for (final stage in allStages)
+          for (final t in stage.allTasks)
+            if (t.missed.whereType<SubtractRes>().isNotEmpty && t.timeToSolve.isInfinite)
+              "Stage ${stage.level}: '${t.name}' droht mit einer Strafe, die nie eintreten kann.",
+      ];
       expect(errors, isEmpty, reason: '\n  ${errors.join("\n  ")}');
     });
 

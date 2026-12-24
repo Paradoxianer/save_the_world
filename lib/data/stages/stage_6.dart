@@ -108,7 +108,7 @@ final Stage stage6 = Stage(
           "halten die Ausrichtung auf Gott aufrecht statt auf den eigenen Ruf. Läuft NICHT von selbst weiter, "
           "anders als der Ruhm-Abzug oben - du musst aktiv dranbleiben.",
       duration: 10000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 20.0)],
+      cost: [Time(value: 4.0)],
       award: [Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.015)],
     ),
     Task(
@@ -130,7 +130,7 @@ final Stage stage6 = Stage(
       name: "Team leiten & koordinieren",
       description: "WARTUNG: Unterstützung der Hauptamtlichen im Dienst.",
       duration: 20000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 50.0)],
+      cost: [Time(value: 4.0), Wisdom(value: 20.0)],
       award: [Wisdom(value: 20.0), Faith(value: 20.0)],
     ),
   ],

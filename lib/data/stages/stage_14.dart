@@ -58,7 +58,7 @@ final Stage stage14 = Stage(
           "gehen selbst hinaus, statt nur in den eigenen Räumen zu bleiben.",
       duration: 40000.0,
       cost: [Money(value: 100000.0), Publicity(value: 500.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0358), Publicity(value: 500.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.033), Publicity(value: 500.0)],
       modifier: [
         AddTask(task: "Logistik-Planung"), // Muss für die nächste Aktion neu geplant werden
         AddTask(task: "Die Gemeinde nach draußen mobilisieren"),
@@ -72,7 +72,7 @@ final Stage stage14 = Stage(
           "kommen und zu bleiben (Limit 100.000).",
       duration: 60000.0,
       isMilestone: true,
-      cost: [Money(value: 200000.0), Wisdom(value: 3000.0), Faith(value: 1000.0)],
+      cost: [Money(value: 210000.0), Wisdom(value: 24000.0), Faith(value: 200000.0)],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "AUFBRUCH: Aus Zuschauern werden Sendboten. Limit 100.000."),
@@ -86,8 +86,11 @@ final Stage stage14 = Stage(
       description: "WARTUNG: Die Bequemlichkeit voller Räume zieht immer wieder zurück ins Bleiben - "
           "aktives Ermutigen und Ausrüsten hält die Sendungskultur lebendig.",
       duration: 25000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 200.0)],
-      award: [Faith(value: 100.0), Member(value: 0.3)],
+      cost: [Time(value: 4.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.12),
+        Member(value: 0.3),
+      ],
     ),
     Task(
       name: "Die Bewegung wird bequem",

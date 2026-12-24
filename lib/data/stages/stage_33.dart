@@ -37,8 +37,8 @@ final Stage stage33 = Stage(
       name: "Das Finale Evangelium vorbereiten",
       description: "BEFÄHIGUNG: Die letzte, alles entscheidende Botschaft an die gesamte Menschheit formulieren.",
       duration: 200000.0,
-      cost: [Wisdom(value: 500000.0), Faith(value: 500000.0)],
-      award: [Wisdom(value: 100000.0)],
+      cost: [Wisdom(value: 330000000.0), Faith(value: 2500000000.0)],
+      award: [Wisdom(value: 110000000.0)],
       modifier: [
         AddTask(task: "Die frohe Botschaft vollenden"),
         RemoveTask(task: "Das Finale Evangelium vorbereiten"),
@@ -51,7 +51,7 @@ final Stage stage33 = Stage(
           "Völker, und dann wird das Ende kommen\" (Matthäus 24,14) (Limit 7.600.000.000).",
       duration: 1000000.0,
       isMilestone: true,
-      cost: [Faith(value: 1000000.0), Publicity(value: 1000000.0), Wisdom(value: 1000000.0)],
+      cost: [Faith(value: 270000000000.0), Publicity(value: 260000000000.0), Wisdom(value: 9400000000.0)],
       award: [Member(value: 1.0)],
       modifier: [
         MessageModifier(message: "VOLLBRACHT: Die Botschaft hat jedes Volk erreicht. Limit 7,6 Mrd - jetzt bleibt nur noch, zu warten und wachsam zu sein."),
@@ -67,8 +67,8 @@ final Stage stage33 = Stage(
           "durchlitten wurde, bleibt am Ende nur noch geduldiges, wachsames Warten in Gebet.",
       duration: 1800000.0,
       once: true,
-      cost: [Time(value: 16.0), Faith(value: 500000.0)],
-      award: [Faith(value: 1000000.0)],
+      cost: [Time(value: 16.0), Faith(value: 3800000000.0)],
+      award: [Faith(value: 890000000.0)],
       modifier: [
         GameWonModifier(),
         RemoveTask(task: "Auf die Wiederkunft warten"),
@@ -80,8 +80,11 @@ final Stage stage33 = Stage(
           "ich in dir\" (Johannes 17,23) - der Bund aus allen Völkern und Sprachen hält bis zuletzt "
           "zusammen, nicht durch Strukturen, sondern durch das, worum Jesus selbst gebetet hat.",
       duration: 100000.0,
-      cost: [Time(value: 10.0), Faith(value: 100000.0)],
-      award: [Publicity(value: 50000.0), Faith(value: 20000.0)],
+      cost: [Time(value: 10.0), Faith(value: 610000000.0)],
+      award: [
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.77),
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.22),
+      ],
     ),
     Task(
       name: "Finale theologische Anfechtung (Krise)",
@@ -90,13 +93,14 @@ final Stage stage33 = Stage(
           "ultimative Zweifel versucht die Weltkirche kurz vor dem Ziel zu spalten!",
       duration: 60000.0,
       timeToSolve: 120000.0,
-      cost: [Wisdom(value: 500000.0), Faith(value: 500000.0)],
+      cost: [Wisdom(value: 160000000.0), Faith(value: 1300000000.0)],
+      bypassReservationResources: {"Wisdom", "Faith"},
       modifier: [
         MessageModifier(message: "SIEGREICH: Die Wahrheit hat über die Lüge triumphiert."),
         RemoveTask(task: "Finale theologische Anfechtung (Krise)"),
       ],
       missed: [
-        SubtractRes(ressources: [Member(value: 1000000000.0), Faith(value: 1000000.0)]),
+        SubtractRes(ressources: [Member(value: 150000000.0), Faith(value: 3000000000.0)]),
         MessageModifier(message: "VERLUST: Milliarden Seelen sind im letzten Moment irregeführt worden!"),
         RemoveTask(task: "Finale theologische Anfechtung (Krise)"),
         AddTask(task: "Finale theologische Anfechtung (Krise)"),

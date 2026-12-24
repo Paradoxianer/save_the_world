@@ -190,5 +190,23 @@ void main() {
         }
       }
     });
+
+    // Die Läufe oben klicken ~70-mal pro Minute. Preise, die nur sie bezahlen
+    // können, sperren normale Spieler aus - und Preise, die auch der
+    // gemütliche Spieler schon beim Betreten der Stage bezahlt hat, sind keine
+    // (vor der Neuordnung der Preise war ab Stage 17 JEDER Meilenstein
+    // sofort gedeckt, 3- bis 1.000.000-fach).
+    for (final seed in [42, 7]) {
+      test('Gemütlicher Spieler (20 Klicks/min, Zufall $seed) kommt durch, Meilensteine bleiben ein Ziel', () {
+        const firstPricedStage = 15;
+        const lastPricedStage = 32; // Stage 33 endet mit "Auf die Wiederkunft warten"
+        final run = runContinuousPlaythrough(includeRandomEvents: true, random: Random(seed), relaxed: true);
+
+        expect(run.where((r) => r.reachedGoal).length, allStages.length, reason: run.last.toString());
+        final shares = [for (int i = firstPricedStage; i <= lastPricedStage; i++) run[i].milestoneShare!]..sort();
+        expect(shares.first, greaterThan(0.35), reason: 'ein Meilenstein ist geschenkt');
+        expect(shares[shares.length ~/ 2], inInclusiveRange(0.5, 0.9), reason: 'Meilenstein im Mittel zu früh/zu spät');
+      });
+    }
   });
 }

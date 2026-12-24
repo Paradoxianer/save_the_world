@@ -17,6 +17,10 @@ class Ressource extends GameElement {
   String? multiplierResourceName;
   double? multiplierValue;
 
+  /// Fester Grundbetrag, der zum Anteil dazukommt: Ein Gebet zählt so schon in
+  /// der Hausgemeinde und bleibt auch in der Weltkirche spürbar.
+  final double base;
+
   Ressource({
     super.name,
     super.description,
@@ -24,6 +28,7 @@ class Ressource extends GameElement {
     double? value,
     this.multiplierResourceName,
     this.multiplierValue,
+    this.base = 0.0,
     List<Modifier>? modifier,
     double min = 0.0,
     double max = 100.0,
@@ -33,18 +38,22 @@ class Ressource extends GameElement {
     if (value != null) _value = value;
   }
 
+  /// Der eingetragene Wert ohne Anteil und Grundbetrag - für den Export der
+  /// Definition. Zum Rechnen immer [value] nehmen.
+  double get definedValue => _value;
+
   double get value {
-    double base = _value;
+    double share = _value;
     if (multiplierResourceName != null && multiplierValue != null) {
       final factorRes = Game.ressources[multiplierResourceName!];
       if (factorRes != null) {
         // Glaube kann negativ werden - "10 % deines Glaubens" darf dann nicht
         // zur Gutschrift werden.
         final factor = factorRes.value < 0 ? 0.0 : factorRes.value;
-        base = _value * factor * multiplierValue!;
+        share = _value * factor * multiplierValue!;
       }
     }
-    return base;
+    return base + share;
   }
 
   set value(double val) {
@@ -89,16 +98,17 @@ class Ressource extends GameElement {
   factory Ressource.fromJson(Map<String, dynamic> json) {
     String name = json['name'] ?? "Unknown";
     double val = parseJsonDouble(json['value'], 0.0);
+    final double base = parseJsonDouble(json['base'], 0.0);
     
     Ressource res;
     switch (name) {
-      case "Faith": res = Faith(value: val); break;
-      case "Member": res = Member(value: val); break;
-      case "Money": res = Money(value: val); break;
-      case "Publicity": res = Publicity(value: val); break;
-      case "Time": res = Time(value: val); break;
-      case "Wisdom": res = Wisdom(value: val); break;
-      default: res = Ressource(name: name, value: val);
+      case "Faith": res = Faith(value: val, base: base); break;
+      case "Member": res = Member(value: val, base: base); break;
+      case "Money": res = Money(value: val, base: base); break;
+      case "Publicity": res = Publicity(value: val, base: base); break;
+      case "Time": res = Time(value: val, base: base); break;
+      case "Wisdom": res = Wisdom(value: val, base: base); break;
+      default: res = Ressource(name: name, value: val, base: base);
     }
     
     res.min = parseJsonDouble(json['min'], res.min);
@@ -117,6 +127,7 @@ class Ressource extends GameElement {
       'max': encodeJsonDouble(_max),
       'multiplierResourceName': multiplierResourceName,
       'multiplierValue': multiplierValue,
+      if (base != 0.0) 'base': base,
     };
   }
 

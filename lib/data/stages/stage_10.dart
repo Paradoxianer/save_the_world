@@ -68,14 +68,14 @@ final Stage stage10 = Stage(
           "ohne echte Anpassung bleibt die Botschaft fremd oder verwässert unterwegs.",
       duration: 20000.0,
       cost: [Time(value: 8.0), Money(value: 5000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0143), Faith(value: 100.0)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0122), Faith(value: 100.0)],
     ),
     Task(
       name: "Ausbildung international multiplizieren",
       description: "BEFÄHIGUNG: Bibel-, Propheten- und Lobpreisschule werden zum exportierbaren Modell - "
           "Leiter in neuen Ländern lernen nach demselben Fundament, statt dass jedes Land bei null anfängt.",
       duration: 25000.0,
-      cost: [Money(value: 15000.0), Wisdom(value: 500.0), Faith(value: 200.0)],
+      cost: [Money(value: 15000.0), Wisdom(value: 300.0), Faith(value: 200.0)],
       award: [Wisdom(value: 300.0), Publicity(value: 100.0)],
       modifier: [
         MessageModifier(message: "WACHSTUM: Tausende Leiter wurden weltweit nach demselben Fundament ausgebildet."),
@@ -99,8 +99,11 @@ final Stage stage10 = Stage(
       name: "Globalen Dienst aufrechterhalten",
       description: "WARTUNG: Sichere die Kontinuität der weltweiten Bewegung.",
       duration: 20000.0,
-      cost: [Time(value: 4.0), Wisdom(value: 100.0)],
-      award: [Faith(value: 50.0), Publicity(value: 20.0)],
+      cost: [Time(value: 4.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.06),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.011),
+      ],
     ),
     Task(
       name: "Medien-Skandal",

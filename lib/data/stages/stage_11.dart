@@ -46,7 +46,7 @@ final Stage stage11 = Stage(
           "Ort, an dem sie ohne Vorwissen fragen dürfen.",
       duration: 30000.0,
       cost: [Time(value: 6.0), Money(value: 2000.0)],
-      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0174)],
+      award: [Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.0225)],
     ),
     Task(
       name: "Anerkennung durch die Politik anhand der Bibel reflektieren",
@@ -56,7 +56,7 @@ final Stage stage11 = Stage(
           "diese Versuchung bewahrt die eigentliche Ausrichtung.",
       duration: 20000.0,
       cost: [Time(value: 3.0), Faith(value: 100.0)],
-      award: [Wisdom(value: 40.0)],
+      award: [Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.014)],
       modifier: [AddTask(task: "Liebevolles, aber kritisches Gespräch mit einem Politiker führen")],
     ),
     Task(
@@ -66,8 +66,11 @@ final Stage stage11 = Stage(
           "Liebe statt Verachtung. 'Seid bereit, jedem Rede und Antwort zu stehen... aber mit Sanftmut und "
           "Ehrfurcht' (1. Petrus 3,15-16).",
       duration: 18000.0,
-      cost: [Time(value: 3.0), Wisdom(value: 30.0)],
-      award: [Faith(value: 30.0), Publicity(value: 80.0)],
+      cost: [Time(value: 3.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.045),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.029),
+      ],
     ),
     Task(
       name: "Lobby-Arbeit aufbauen",
@@ -90,7 +93,7 @@ final Stage stage11 = Stage(
       description: "MEILENSTEIN: Ein Schlüssel-Event, das tausende Leiter zusammenbringt (Limit 10.000).",
       duration: 50000.0,
       isMilestone: true,
-      cost: [Money(value: 50000.0), Wisdom(value: 600.0), Publicity(value: 500.0)],
+      cost: [Money(value: 140000.0), Wisdom(value: 1500.0), Publicity(value: 3300.0)],
       award: [Member(value: 1.0)],
       modifier: [
         SetMax(ressource: "Member", newMax: 10000.0),
@@ -103,8 +106,11 @@ final Stage stage11 = Stage(
       name: "Konferenz-Netzwerk pflegen",
       description: "WARTUNG: Halte die Verbindungen, die auf der Konferenz entstanden sind.",
       duration: 20000.0,
-      cost: [Time(value: 2.0), Wisdom(value: 100.0)],
-      award: [Faith(value: 50.0), Publicity(value: 50.0)],
+      cost: [Time(value: 2.0)],
+      award: [
+        Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.03),
+        Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.018),
+      ],
     ),
     Task(
       name: "Vereinnahmt von der Politik",

@@ -143,7 +143,7 @@ final Stage stage5 = Stage(
         name: "Offiziersarbeit koordinieren",
         description: "WARTUNG: Unterstützung des Offiziers bei der Begleitung der Gemeinde.",
         duration: 20000.0,
-        cost: [Time(value: 4.0), Wisdom(value: 100.0)],
+        cost: [Time(value: 4.0), Wisdom(value: 50.0)],
         award: [Faith(value: 50.0), Wisdom(value: 50.0)],
       ),
       Task(

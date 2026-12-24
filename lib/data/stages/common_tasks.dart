@@ -62,7 +62,10 @@ final Task baseBible = Task(
   description: "Geistliches Fundament vertiefen.",
   duration: 3000.0,
   cost: [Time(value: 1.0)],
-  award: [Faith(value: 20.0), Wisdom(value: 10.0)],
+  award: [
+    Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.02, base: 20.0),
+    Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.002, base: 8.0),
+  ],
 );
 
 /// Gehört wie baseBible in JEDE Stage als aktive Kernaufgabe. Organisation
@@ -75,7 +78,7 @@ final Task basePrayer = Task(
   description: "Im Gebet für die Bewegung eintreten - das geistliche Fundament, das keine Organisation ersetzt.",
   duration: 4000.0,
   cost: [Time(value: 1.0)],
-  award: [Faith(value: 15.0)],
+  award: [Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.03, base: 15.0)],
 );
 
 // --- FINANZEN ---
@@ -88,7 +91,7 @@ final Task collectMoney = Task(
     Money(
       value: 1.0, 
       multiplierResourceName: "Member", 
-      multiplierValue: 0.5
+      multiplierValue: 0.6
     )
   ],
 );
@@ -99,7 +102,10 @@ final Task holySpiritWorking = Task(
   description: "Gottes Wirken hat Vorrang!",
   duration: 1000.0,
   timeToSolve: 8000.0,
-  award: [Faith(value: 50.0), Wisdom(value: 5.0)],
+  award: [
+    Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.1, base: 50.0),
+    Wisdom(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.005, base: 5.0),
+  ],
   // Ohne RemoveTask blieb der "Moment der Gnade" nach dem ersten Auftauchen
   // für immer als Gratis-Button stehen (Bot-Analyse: 38-41 % aller Klicks ab
   // Stage 5). Jetzt verschwindet er nach Reaktion oder Fristablauf und kann
@@ -107,7 +113,7 @@ final Task holySpiritWorking = Task(
   modifier: [RemoveTask(task: "Der Heilige Geist möchte wirken")],
   online: [MessageModifier(message: "GEISTLICH: Ein Moment der Gnade! Reagiere sofort.")],
   missed: [
-    SubtractRes(ressources: [Faith(value: 20.0)]),
+    SubtractRes(ressources: [Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.02, base: 20.0)]),
     MessageModifier(message: "Das Wirken Gottes wurde im Alltagsstress übersehen."),
     RemoveTask(task: "Der Heilige Geist möchte wirken"),
   ],
@@ -260,6 +266,10 @@ final Task Hochzeit = Task(
   duration: 5000.0,
   isMilestone: false,
   cost: [Time(value: 4.0), Faith(value: 2.0, multiplierResourceName: "Member", multiplierValue: 1.0)],
-  award: [Money(value: 0.0, multiplierResourceName: "Member", multiplierValue: 2.0), Publicity(value: 0.0, multiplierResourceName: "Member", multiplierValue: 2.0), Member(value: 0.0, multiplierResourceName: "Member", multiplierValue: 0.05)],
+  award: [
+    Money(value: 1.0, multiplierResourceName: "Member", multiplierValue: 2.0),
+    Publicity(value: 1.0, multiplierResourceName: "Member", multiplierValue: 2.0),
+    Member(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.05),
+  ],
   modifier: [RemoveTask(task: "Hochzeit")],
 );

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:save_the_world_flutter_app/models/faith.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/money.ressource.model.dart';
 import 'package:save_the_world_flutter_app/models/member.ressource.model.dart';
@@ -41,6 +42,16 @@ void main() {
       // Change dependency
       Game.ressources["Member"]?.value = 20.0;
       expect(dynamicAward.value, 60.0, reason: "Award should react to dependency change");
+    });
+
+    test('ein Grundbetrag kommt zum mitwachsenden Anteil dazu und übersteht das Speichern', () {
+      Game.mInstance = null;
+      Game.getInstance().isLoading = true;
+      Game.ressources["Member"] = Member(value: 100.0);
+      final award = Faith(value: 1.0, multiplierResourceName: "Member", multiplierValue: 0.1, base: 15.0);
+
+      expect(award.value, 25.0);
+      expect(Ressource.fromJson(award.toJson()).value, 25.0);
     });
   });
 }
