@@ -15,6 +15,10 @@ class StageDelta {
   final int clicks;
   final double finalMember;
 
+  /// Wann der Meilenstein geschafft war, als Anteil der Stage-Dauer. 1.0 heißt:
+  /// Die Gemeinde stieß vorher ans Limit und musste warten.
+  final double? milestoneShare;
+
   /// Länge der Aufgabenliste am Ende der Stage.
   final int visibleTasks;
   final String? deadlockReason;
@@ -24,6 +28,7 @@ class StageDelta {
     required this.durationMs,
     required this.clicks,
     required this.finalMember,
+    this.milestoneShare,
     required this.visibleTasks,
     this.deadlockReason,
   });
@@ -42,11 +47,13 @@ class StageDelta {
 /// Pro-Stage-Deltas zurück. Bricht bei einem Deadlock ab, weil eine spätere
 /// Stage ohne den Fortschritt der vorherigen ohnehin nicht aussagekräftig
 /// getestet werden kann. [temptations] bestimmt, ob der Bot den Versuchungen
-/// in Stage 18/19/21 widersteht oder ihnen nachgibt.
+/// in Stage 18/19/21 widersteht oder ihnen nachgibt. [relaxed] spielt gemütlich
+/// (siehe RelaxedPolicy).
 List<StageDelta> runContinuousPlaythrough({
   required bool includeRandomEvents,
   required Random? random,
   TemptationStyle temptations = TemptationStyle.resist,
+  bool relaxed = false,
 }) {
   Game.mInstance = null;
   final game = Game.getInstance();
@@ -61,7 +68,9 @@ List<StageDelta> runContinuousPlaythrough({
   game.initRes(); // echter Spielstart: Faith 100, Money 20, Time 24, Member 2, Wisdom 10, Member.max 20
 
   final sim = GameSimulator(game, random: random);
-  final policy = SmartPolicy(handleCrises: includeRandomEvents, temptations: temptations);
+  final decide = relaxed
+      ? RelaxedPolicy().call
+      : SmartPolicy(handleCrises: includeRandomEvents, temptations: temptations).call;
   final thresholds = levels.keys.toList();
 
   final results = <StageDelta>[];
@@ -70,6 +79,7 @@ List<StageDelta> runContinuousPlaythrough({
 
   for (int stageIndex = 0; stageIndex < allStages.length; stageIndex++) {
     final stage = allStages[stageIndex];
+    sim.resetStats();
     game.allTasks = stage.allTasks;
 
     final result = sim.runStage(
@@ -77,7 +87,7 @@ List<StageDelta> runContinuousPlaythrough({
       activeTaskNames: stage.activeTasks,
       randomTaskNames: stage.randomTasks,
       memberThreshold: thresholds[stageIndex].toDouble(),
-      decide: policy.call,
+      decide: decide,
       includeRandomEvents: includeRandomEvents,
     );
 
@@ -86,6 +96,8 @@ List<StageDelta> runContinuousPlaythrough({
       durationMs: result.durationMs - prevMs,
       clicks: result.clicks - prevClicks,
       finalMember: result.finalMember,
+      milestoneShare:
+          sim.milestoneAtMs == null ? null : (sim.milestoneAtMs! - prevMs) / (result.durationMs - prevMs),
       visibleTasks: Game.tasks.length,
       deadlockReason: result.deadlockReason,
     ));

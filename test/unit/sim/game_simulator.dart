@@ -116,6 +116,11 @@ class GameSimulator {
 
   bool isRunning(Task t) => runningTaskNames.contains(t.name);
 
+  bool hasOpenDeadline(Task t) => _deadlines.containsKey(t.name);
+
+  final Map<String, double> _lastStartMs = {};
+  double lastStartMs(Task t) => _lastStartMs[t.name] ?? double.negativeInfinity;
+
   bool canAfford(Task t) =>
       t.effectiveCost.every((c) => Game.ressources[c.name]?.canSubtract(c) ?? false);
 
@@ -155,6 +160,7 @@ class GameSimulator {
 
   void startTask(Task t) {
     if (isRunning(t) || !canAfford(t)) return;
+    _lastStartMs[t.name] = nowMs;
     final cost = t.effectiveCost;
     if (debugLogStarts) {
       final timeBefore = Game.ressources["Time"]?.value ?? 0.0;
@@ -178,7 +184,8 @@ class GameSimulator {
 
   void _handleComplete(Task t) {
     runningTaskNames.remove(t.name);
-    if (!Game.tasks.contains(t)) return; // zwischenzeitlich entfernt
+    // Auch wenn die Aufgabe inzwischen verschwunden ist, zahlt sie wie im
+    // echten Spiel noch aus - die Arbeit war ja schon getan.
     if (t.once) game.markOnceCompleted(t.name);
     if (t.isMilestone) milestoneAtMs = nowMs;
     final before = _snapshot();

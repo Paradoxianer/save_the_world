@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:save_the_world_flutter_app/models/addtask.model.dart';
 import 'package:save_the_world_flutter_app/models/autoexecute.model.dart';
 import 'package:save_the_world_flutter_app/models/game.ressource.model.dart';
@@ -370,13 +372,22 @@ class SmartPolicy {
     // dahin vom Dauer-Button "Der Heilige Geist möchte wirken".
     final saveFor = {...reserved};
     if (handleCrises) {
-      for (final t in idle.where((x) => x.timeToSolve != double.infinity)) {
-        if (temptations == TemptationStyle.giveInAndIgnore && _isConsequence(t)) continue;
-        if (!affordableWithSoftFloor(t)) {
-          saveFor.addAll(_gatherFor(sim, idle, t));
-        } else if (_respectsReservation(t, reserved)) {
-          sim.startTask(t);
-        }
+      final open = idle
+          .where((x) => x.timeToSolve != double.infinity)
+          // Den FSJler einmal zu bezahlen genügt, danach läuft keine Frist
+          // mehr - weitere Zahlungen sind eine normale Aufgabe (PRIO 5).
+          .where((x) => sim.hasOpenDeadline(x))
+          .where((x) => temptations != TemptationStyle.giveInAndIgnore || !_isConsequence(x))
+          .toList();
+      // Erst lösen, was sofort geht, dann für den Rest sammeln - sonst
+      // verbraucht das Sammeln bei begrenzter Klickzahl jeden Klick und selbst
+      // kostenlose Momente wie "Der Heilige Geist möchte wirken" verstreichen.
+      final payable = open.where(affordableWithSoftFloor).toList();
+      for (final t in payable) {
+        if (_respectsReservation(t, reserved)) sim.startTask(t);
+      }
+      for (final t in open.where((t) => !payable.contains(t))) {
+        saveFor.addAll(_gatherFor(sim, idle, t));
       }
     }
 
@@ -405,6 +416,130 @@ class SmartPolicy {
       if (_respectsReservation(t, saveFor) && affordableWithSoftFloor(t)) sim.startTask(t);
     }
   }
+}
+
+/// Gemütlicher Spieler: tut immer nur EINE Sache, und zwar die wichtigste.
+/// SmartPolicy startet pro Runde alles, was geht (~70 Klicks/min) - das schafft
+/// kein Mensch, und Preise, die nur sie bezahlen kann, würden normale Spieler
+/// ausbremsen. Diese Spielweise prüft, dass man auch mit [clickGapMs] Abstand
+/// (20 Klicks/min) gut vorankommt.
+class RelaxedPolicy {
+  static const double clickGapMs = 3000.0;
+  double _nextClickMs = 0.0;
+
+  void call(GameSimulator sim) {
+    if (sim.nowMs < _nextClickMs) return;
+    final pick = _choose(sim);
+    if (pick == null) return;
+    sim.startTask(pick);
+    _nextClickMs = sim.nowMs + clickGapMs;
+  }
+
+  Task? _choose(GameSimulator sim) {
+    final startable = Game.tasks.where((t) => t.enabled && !sim.isRunning(t)).toList();
+    // Der nächste Schritt zum Meilenstein darf eine Frist auslösen (Stage 28:
+    // "Gespräche mit anderen christlichen Organisationen suchen"), alles
+    // andere mit solchen Folgen lässt der Spieler liegen.
+    final goalStep = _nextGoalStep(sim, startable);
+    final idle = startable.where((t) => t == goalStep || !_spawnsCrisis(t, sim.game.allTasks)).toList();
+    final affordable = idle.where(affordableWithSoftFloor).toList();
+    Task? first(Iterable<Task> tasks) => tasks.isEmpty ? null : tasks.first;
+
+    if ((Game.ressources["Time"]?.value ?? 0.0) < 14.0) {
+      final rest = first(affordable.where((t) => t.name == "Schlafen")) ??
+          first(affordable.where((t) => _survivalTasks.contains(t.name)));
+      if (rest != null) return rest;
+    }
+
+    final crises = idle.where(sim.hasOpenDeadline).toList();
+    final crisis = first(affordable.where(crises.contains));
+    if (crisis != null) return crisis;
+
+    // Läuft eine Frist, für die noch etwas fehlt, geht das vor.
+    for (final crisis in crises) {
+      final source = _bestSourceFor(crisis, affordable);
+      if (source != null) return source;
+    }
+
+    if (goalStep != null) {
+      if (affordable.contains(goalStep)) return goalStep;
+      if (_missingFor(goalStep).difference({"Time"}).isEmpty) {
+        // Es fehlt nur noch Zeit - ausruhen statt sie anderweitig auszugeben.
+        return first(affordable.where((t) => t.name == "Schlafen"));
+      }
+    }
+
+    // Was offene Krisen noch brauchen, geht nicht für anderes drauf.
+    final saving = {for (final t in crises) ..._missingFor(t)}..remove("Time");
+    final member = Game.ressources["Member"]!;
+    final growth = member.value >= member.max
+        ? <Task>[]
+        : (idle
+            .where((t) => t.award.any((a) => a.name == "Member" && a.value >= 1.0))
+            .where((t) => !t.effectiveCost.any((c) => saving.contains(c.name)))
+            .toList()
+          ..sort((a, b) => _award(b, "Member").compareTo(_award(a, "Member"))));
+    if (growth.isNotEmpty && affordable.contains(growth.first)) return growth.first;
+
+    for (final wish in [if (goalStep != null) goalStep, ...growth.take(1)]) {
+      final source = _bestSourceFor(wish, affordable);
+      if (source != null) return source;
+    }
+
+    // Nichts drängt: reihum, was schon am längsten nicht dran war.
+    affordable.sort((a, b) => sim.lastStartMs(a).compareTo(sim.lastStartMs(b)));
+    return first(affordable);
+  }
+
+  Task? _nextGoalStep(GameSimulator sim, List<Task> idle) {
+    final open = sim.game.allTasks.where((t) => !sim.game.completedOnceTasks.contains(t.name));
+    final goals = [
+      ...open.where((t) => t.isMilestone),
+      ...open.where((t) => t.myModifier.any((m) => m is GameWonModifier)),
+    ];
+    if (goals.isEmpty) return null;
+    final step = nextStepToward(
+        goals.first.name, idle.map((t) => t.name).toSet(), buildUnlockGraph(sim.game.allTasks));
+    final matches = idle.where((t) => t.name == step);
+    return matches.isEmpty ? null : matches.first;
+  }
+
+  Set<String> _missingFor(Task t) => {
+        for (final c in t.effectiveCost)
+          if (Game.ressources[c.name]!.value - c.value < (_softFloor[c.name] ?? 0.0)) c.name,
+      };
+
+  /// Die bezahlbare Aufgabe, die [wish] am schnellsten näher bringt: Geld und
+  /// Ansehen kommen später fast von selbst, bei Glauben zählt jeder Klick.
+  /// Verglichen wird, welchen Teil der Lücke ein Klick schließt - unabhängig
+  /// davon, in welcher Reihenfolge die Kosten notiert sind.
+  Task? _bestSourceFor(Task wish, List<Task> affordable) {
+    Task? best;
+    double bestShare = 0.0;
+    for (final cost in wish.effectiveCost) {
+      final gap = cost.value + (_softFloor[cost.name] ?? 0.0) - Game.ressources[cost.name]!.value;
+      if (gap <= 0) continue;
+      for (final t in affordable.where((t) => _netPositiveFor(t, cost.name))) {
+        final share = min(1.0, _yield(t, cost.name) / gap);
+        if (share <= bestShare) continue;
+        best = t;
+        bestShare = share;
+      }
+    }
+    return best;
+  }
+
+  /// Ertrag je Aufwand: ein Klick plus die Zeit, die später erschlafen werden
+  /// muss. So liest der Spieler lieber dreimal in der Bibel (Zeit 1), als eine
+  /// große Aufgabe für Zeit 10 zu starten.
+  double _yield(Task t, String resource) {
+    double cost(String name) =>
+        t.effectiveCost.where((c) => c.name == name).fold(0.0, (sum, c) => sum + c.value);
+    return (_award(t, resource) - cost(resource)) / (1.0 + cost("Time") / 8.0);
+  }
+
+  double _award(Task t, String resource) =>
+      t.award.where((a) => a.name == resource).fold(0.0, (sum, a) => sum + a.value);
 }
 
 /// Alte Namen bleiben als dünne Aliase erhalten, damit bestehende Aufrufer
